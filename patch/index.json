@@ -1,0 +1,9 @@
+{
+    "infos": [
+      {
+        "firstLine": "globalThis.Parser = {};",
+        "scriptName": "parser.js",
+        "patch": "parser.json"
+      }
+    ]
+  }

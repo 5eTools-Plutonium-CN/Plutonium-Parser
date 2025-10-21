@@ -1,0 +1,24 @@
+{
+    "translations": [
+      {
+        "original": "Please input your name",
+        "context": "function:validateUserInput",
+        "replacement": "请输入您的姓名"
+      },
+      {
+        "original": "walking",
+        "context": "Parser.SPEED_TO_PROGRESSIVE",
+        "replacement": "步行"
+      }
+    ],
+    "modifications": [
+      {
+        "target": {
+          "name": "calculateTotal",
+          "params": ["price", "count"],
+          "bodyStart": "let total = price * count;"
+        },
+        "replacement": "function calculateTotal(price, count) { const discount = 0.9; return price * count * discount; }"
+      }
+    ]
+  }
