@@ -1,0 +1,14 @@
+{
+    "translations": [
+      {
+        "original": "5e.tools",
+        "context": "ConfigConsts.LOC_HOSTNAME_CANCER",
+        "replacement": "5e.kiwee.top"
+      },
+      {
+        "type": "template",
+        "quasis": ["https://5e.tools/", ""],
+        "replacementPattern": "https://5e.kiwee.top/${expr0}"
+      }
+    ]
+  }

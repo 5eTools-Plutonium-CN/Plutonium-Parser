@@ -1,0 +1,233 @@
+{
+  "translations": [
+    {
+      "original": "Feats",
+      "context": "ImporterFeat._defaultFolderPath",
+      "replacement": "专长"
+    },
+    {
+      "original": "Spells",
+      "context": "ImporterSpell._defaultFolderPath",
+      "replacement": "法术"
+    },
+    {
+      "original": "Creature Features",
+      "context": "ImporterCreatureFeature._defaultFolderPath",
+      "replacement": "生物特性"
+    },
+    {
+      "original": "Creatures",
+      "context": "ImporterCreature._defaultFolderPath",
+      "replacement": "生物"
+    },
+    {
+      "original": "Items",
+      "context": "ImporterItem._defaultFolderPath",
+      "replacement": "物品"
+    },
+    {
+      "original": "Species",
+      "context": "ImporterRace._defaultFolderPath",
+      "replacement": "种族"
+    },
+    {
+      "original": "Species & Subspecies",
+      "context": "ImportListRace",
+      "replacement": "种族&子种族"
+    },
+    {
+      "original": "Species Features",
+      "context": "ImporterRaceFeature._defaultFolderPath",
+      "replacement": "物种特性"
+    },
+    {
+      "original": "Classes",
+      "context": "ImporterClass._defaultFolderPath",
+      "replacement": "职业"
+    },
+    {
+      "original": "Class & Subclass Features",
+      "context": "ImporterClassSubclassFeature._defaultFolderPath",
+      "replacement": "职业&子职特性"
+    },
+    {
+      "original": "Classes & Subclasses",
+      "context": "ImportListClass._defaultFolderPath",
+      "replacement": "职业&子职"
+    },
+    {
+      "original": "Backgrounds",
+      "context": "ImporterBackground._defaultFolderPath",
+      "replacement": "背景"
+    },
+    {
+      "original": "Background Features",
+      "context": "ImporterBackgroundFeature._defaultFolderPath",
+      "replacement": "背景特性"
+    },
+    {
+      "original": "Rules",
+      "context": "ImporterVariantrule._defaultFolderPath",
+      "replacement": "规则"
+    },
+    {
+      "original": "Languages",
+      "context": "ImporterLanguage._defaultFolderPath",
+      "replacement": "语言"
+    },
+    {
+      "original": "Tables",
+      "context": "ImporterRollableTable._defaultFolderPath",
+      "replacement": "表格"
+    },
+    {
+      "original": "Psionics",
+      "context": "ImporterPsionic._defaultFolderPath",
+      "replacement": "灵能"
+    },
+    {
+      "original": "Other Options and Features",
+      "context": "ImporterOptionalfeature._defaultFolderPath",
+      "replacement": "其他选项和特性"
+    },
+    {
+      "original": "Other Option or Feature",
+      "context": "ImportListOptionalfeature",
+      "replacement": "其他选项或特性"
+    },
+    {
+      "original": "Other Options & Features",
+      "context": "ImportListOptionalfeature",
+      "replacement": "其他选项和特性"
+    },
+    {
+      "original": "Conditions & Diseases",
+      "context": "ImporterConditionDisease._defaultFolderPath",
+      "replacement": "状态&疾病"
+    },
+    {
+      "original": "Cults & Supernatural Boons",
+      "context": "ImporterCultBoon._defaultFolderPath",
+      "replacement": "宗教&超自然恩惠"
+    },
+    {
+      "original": "Actions",
+      "context": "ImporterAction._defaultFolderPath",
+      "replacement": "动作"
+    },
+    {
+      "original": "Objects",
+      "context": "ImporterObject._defaultFolderPath",
+      "replacement": "物件"
+    },
+    {
+      "original": "Vehicles",
+      "context": "ImporterVehicle._defaultFolderPath",
+      "replacement": "载具"
+    },
+    {
+      "original": "Vehicles Upgrades",
+      "context": "ImporterVehicleUpgrade._defaultFolderPath",
+      "replacement": "载具升级"
+    },
+    {
+      "original": "Adventures",
+      "context": "ImporterAdventure._defaultFolderPath",
+      "replacement": "冒险"
+    },
+    {
+      "original": "Books",
+      "context": "ImporterBook._defaultFolderPath",
+      "replacement": "书籍"
+    },
+    {
+      "original": "Supernatural Gifts and Rewards",
+      "context": "ImporterReward._defaultFolderPath",
+      "replacement": "超自然赠礼"
+    },
+    {
+      "original": "Supernatural Gift or Reward",
+      "context": "ImportListReward",
+      "replacement": "超自然赠礼"
+    },
+    {
+      "original": "Supernatural Gifts & Rewards",
+      "context": "ImportListReward",
+      "replacement": "超自然赠礼"
+    },
+    {
+      "original": "Character Creation Options",
+      "context": "ImporterCharCreationOption._defaultFolderPath",
+      "replacement": "角色创建选项"
+    },
+    {
+      "original": "Deities",
+      "context": "ImporterDeity._defaultFolderPath",
+      "replacement": "神祇"
+    },
+    {
+      "original": "Recipes",
+      "context": "ImporterRecipe._defaultFolderPath",
+      "replacement": "食谱"
+    },
+    {
+      "original": "",
+      "context": "ImporterMap._defaultFolderPath",
+      "replacement": ""
+    },
+    {
+      "original": "Facilities",
+      "context": "ImporterFacility._defaultFolderPath",
+      "replacement": "据点"
+    },
+    {
+      "original": "Hazards",
+      "context": "ImporterHazard._defaultFolderPath",
+      "replacement": "危害"
+    },
+    {
+      "original": "Traps",
+      "context": "ImporterTrap._defaultFolderPath",
+      "replacement": "陷阱"
+    },
+    {
+      "original": "Decks",
+      "context": "ImporterDeck._defaultFolderPath",
+      "replacement": "牌组"
+    },
+    {
+      "original": "Object Features",
+      "context": "ImporterObjectFeature._defaultFolderPath",
+      "replacement": "物件特性"
+    },
+
+    {
+      "original": "Trap Features",
+      "context": "ImporterTrapFeature._defaultFolderPath",
+      "replacement": "陷阱特性"
+    },
+        {
+      "original": "Vehicle Features",
+      "context": "ImporterVehicleFeature._defaultFolderPath",
+      "replacement": "载具特性"
+    },
+    {
+      "original": "Vehicle Upgrades",
+      "context": "ImportListVehicleUpgrade",
+      "replacement": "载具升级"
+    }
+  ],
+  "modifications": [
+    {
+      "target": {
+        "name": "pSerialAwaitMap",
+        "params": [
+          "additionType",
+          "additionMeta"
+        ],
+        "bodyStart": "switch (additionType) {"
+      },
+      "replacement": "async ([additionType, additionMeta]) => {\n  switch (additionType) {\n    case \"innate\":\n    case \"known\":\n    case \"prepared\":\n    case \"expanded\": {\n      cpy[additionType] = await this._pGetMigratedBlock_pGetMigratedAdditionMeta({additionMeta});\n      break;\n    }\n\n    case \"name\":\n    case \"ENG_name\":\n    case \"ability\":\n    case \"resourceName\": break;\n\n    default: throw new Error(`Unhandled spell addition type \"${additionType}\"`);\n  }\n}"
+    }
+  ]
+}

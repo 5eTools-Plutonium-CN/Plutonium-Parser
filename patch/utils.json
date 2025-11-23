@@ -1,0 +1,24 @@
+{
+    "translations": [
+      {
+        "original": "5e.tools",
+        "context": "ConfigConsts.LOC_HOSTNAME_CANCER",
+        "replacement": "5e.kiwee.top"
+      },
+      {
+        "type": "template",
+        "quasis": ["https://5e.tools/", ""],
+        "replacementPattern": "https://5e.kiwee.top/${expr0}"
+      }
+    ],
+    "modifications": [
+      {
+        "target": {
+          "name": "calculateTotal",
+          "params": ["price", "count"],
+          "bodyStart": "let total = price * count;"
+        },
+        "replacement": "function calculateTotal(price, count) { const discount = 0.9; return price * count * discount; }"
+      }
+    ]
+  }

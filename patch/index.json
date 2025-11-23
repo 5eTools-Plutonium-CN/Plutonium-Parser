@@ -4,6 +4,21 @@
         "firstLine": "globalThis.Parser = {};",
         "scriptName": "parser.js",
         "patch": "parser.json"
+      },
+      {
+        "firstLine": "globalThis.IS_DEPLOYED = undefined;",
+        "scriptName": "utils.js",
+        "patch": "utils.json"
+      },
+      {
+        "firstLine": "class _DataLoaderConst {",
+        "scriptName": "fvtt.js",
+        "patch": "fvtt.json"
+      },
+      {
+        "firstLine": "class UtilHandlebars {",
+        "scriptName": "util-handlebars.js",
+        "patch": "util-handlebars.json"
       }
     ]
   }

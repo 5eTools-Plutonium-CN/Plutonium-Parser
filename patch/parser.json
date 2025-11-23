@@ -1,24 +1,286 @@
 {
-    "translations": [
-      {
-        "original": "Please input your name",
-        "context": "function:validateUserInput",
-        "replacement": "请输入您的姓名"
-      },
-      {
-        "original": "walking",
-        "context": "Parser.SPEED_TO_PROGRESSIVE",
-        "replacement": "步行"
-      }
-    ],
-    "modifications": [
-      {
-        "target": {
-          "name": "calculateTotal",
-          "params": ["price", "count"],
-          "bodyStart": "let total = price * count;"
-        },
-        "replacement": "function calculateTotal(price, count) { const discount = 0.9; return price * count * discount; }"
-      }
-    ]
-  }
+  "translations": [
+    {
+      "original": "Bestiary",
+      "context": "Parser.CAT_ID_TO_FULL",
+      "replacement": "怪物"
+    },
+    {
+      "original": "Spell",
+      "context": "Parser.CAT_ID_TO_FULL",
+      "replacement": "法术"
+    },
+    {
+      "original": "Background",
+      "context": "Parser.CAT_ID_TO_FULL",
+      "replacement": "背景"
+    },
+    {
+      "original": "Item",
+      "context": "Parser.CAT_ID_TO_FULL",
+      "replacement": "物品"
+    },
+    {
+      "original": "Class",
+      "context": "Parser.CAT_ID_TO_FULL",
+      "replacement": "职业"
+    },
+    {
+      "original": "Condition",
+      "context": "Parser.CAT_ID_TO_FULL",
+      "replacement": "状态"
+    },
+    {
+      "original": "Feat",
+      "context": "Parser.CAT_ID_TO_FULL",
+      "replacement": "专长"
+    },
+    {
+      "original": "Eldritch Invocation",
+      "context": "Parser.CAT_ID_TO_FULL",
+      "replacement": "魔能祈唤"
+    },
+    {
+      "original": "Psionic",
+      "context": "Parser.CAT_ID_TO_FULL",
+      "replacement": "灵能"
+    },
+    {
+      "original": "Species",
+      "context": "Parser.CAT_ID_TO_FULL",
+      "replacement": "种族"
+    },
+    {
+      "original": "Other Reward",
+      "context": "Parser.CAT_ID_TO_FULL",
+      "replacement": "其他奖励"
+    },
+    {
+      "original": "Rule",
+      "context": "Parser.CAT_ID_TO_FULL",
+      "replacement": "规则"
+    },
+    {
+      "original": "Adventure",
+      "context": "Parser.CAT_ID_TO_FULL",
+      "replacement": "冒险"
+    },
+    {
+      "original": "Deity",
+      "context": "Parser.CAT_ID_TO_FULL",
+      "replacement": "神祗"
+    },
+    {
+      "original": "Object",
+      "context": "Parser.CAT_ID_TO_FULL",
+      "replacement": "物件"
+    },
+    {
+      "original": "Trap",
+      "context": "Parser.CAT_ID_TO_FULL",
+      "replacement": "陷阱"
+    },
+    {
+      "original": "Hazard",
+      "context": "Parser.CAT_ID_TO_FULL",
+      "replacement": "危险"
+    },
+    {
+      "original": "Quick Reference (2014)",
+      "context": "Parser.CAT_ID_TO_FULL",
+      "replacement": "快速参考(2014)"
+    },
+    {
+      "original": "Cult",
+      "context": "Parser.CAT_ID_TO_FULL",
+      "replacement": "教派"
+    },
+    {
+      "original": "Boon",
+      "context": "Parser.CAT_ID_TO_FULL",
+      "replacement": "恩惠"
+    },
+    {
+      "original": "Disease",
+      "context": "Parser.CAT_ID_TO_FULL",
+      "replacement": "疾病"
+    },
+    {
+      "original": "Metamagic",
+      "context": "Parser.CAT_ID_TO_FULL",
+      "replacement": "超魔"
+    },
+    {
+      "original": "Maneuver; Battle Master",
+      "context": "Parser.CAT_ID_TO_FULL",
+      "replacement": "战技; 战斗大师"
+    },
+    {
+      "original": "Table",
+      "context": "Parser.CAT_ID_TO_FULL",
+      "replacement": "表格"
+    },
+    {
+      "original": "Maneuver; Cavalier",
+      "context": "Parser.CAT_ID_TO_FULL",
+      "replacement": "战技; 骑士"
+    },
+    {
+      "original": "Arcane Shot",
+      "context": "Parser.CAT_ID_TO_FULL",
+      "replacement": "奥术射击"
+    },
+    {
+      "original": "Optional Feature",
+      "context": "Parser.CAT_ID_TO_FULL",
+      "replacement": "可选特性"
+    },
+    {
+      "original": "Fighting Style",
+      "context": "Parser.CAT_ID_TO_FULL",
+      "replacement": "战斗风格"
+    },
+    {
+      "original": "Class Feature",
+      "context": "Parser.CAT_ID_TO_FULL",
+      "replacement": "职业特性"
+    },
+    {
+      "original": "Vehicle",
+      "context": "Parser.CAT_ID_TO_FULL",
+      "replacement": "载具"
+    },
+    {
+      "original": "Pact Boon",
+      "context": "Parser.CAT_ID_TO_FULL",
+      "replacement": "魔契恩泽"
+    },
+    {
+      "original": "Elemental Discipline",
+      "context": "Parser.CAT_ID_TO_FULL",
+      "replacement": "法门"
+    },
+    {
+      "original": "Infusion",
+      "context": "Parser.CAT_ID_TO_FULL",
+      "replacement": "注法"
+    },
+    {
+      "original": "Ship Upgrade",
+      "context": "Parser.CAT_ID_TO_FULL",
+      "replacement": "船只升级"
+    },
+    {
+      "original": "Infernal War Machine Upgrade",
+      "context": "Parser.CAT_ID_TO_FULL",
+      "replacement": "地狱战争机器升级"
+    },
+    {
+      "original": "Onomancy Resonant",
+      "context": "Parser.CAT_ID_TO_FULL",
+      "replacement": "命名共鸣"
+    },
+    {
+      "original": "Rune Knight Rune",
+      "context": "Parser.CAT_ID_TO_FULL",
+      "replacement": "符文骑士符文"
+    },
+    {
+      "original": "Alchemical Formula",
+      "context": "Parser.CAT_ID_TO_FULL",
+      "replacement": "炼金配方"
+    },
+    {
+      "original": "Maneuver",
+      "context": "Parser.CAT_ID_TO_FULL",
+      "replacement": "战技"
+    },
+    {
+      "original": "Subclass",
+      "context": "Parser.CAT_ID_TO_FULL",
+      "replacement": "子职业"
+    },
+    {
+      "original": "Subclass Feature",
+      "context": "Parser.CAT_ID_TO_FULL",
+      "replacement": "子职业特性"
+    },
+    {
+      "original": "Action",
+      "context": "Parser.CAT_ID_TO_FULL",
+      "replacement": "动作"
+    },
+    {
+      "original": "Language",
+      "context": "Parser.CAT_ID_TO_FULL",
+      "replacement": "语言"
+    },
+    {
+      "original": "Book",
+      "context": "Parser.CAT_ID_TO_FULL",
+      "replacement": "书籍"
+    },
+    {
+      "original": "Page",
+      "context": "Parser.CAT_ID_TO_FULL",
+      "replacement": "页面"
+    },
+    {
+      "original": "Legendary Group",
+      "context": "Parser.CAT_ID_TO_FULL",
+      "replacement": "传奇生物组"
+    },
+    {
+      "original": "Character Creation Option",
+      "context": "Parser.CAT_ID_TO_FULL",
+      "replacement": "角色创建选项"
+    },
+    {
+      "original": "Recipe",
+      "context": "Parser.CAT_ID_TO_FULL",
+      "replacement": "食谱"
+    },
+    {
+      "original": "Status",
+      "context": "Parser.CAT_ID_TO_FULL",
+      "replacement": "状态"
+    },
+    {
+      "original": "Deck",
+      "context": "Parser.CAT_ID_TO_FULL",
+      "replacement": "套牌"
+    },
+    {
+      "original": "Card",
+      "context": "Parser.CAT_ID_TO_FULL",
+      "replacement": "卡牌"
+    },
+    {
+      "original": "Facility",
+      "context": "Parser.CAT_ID_TO_FULL",
+      "replacement": "设施"
+    },
+    {
+      "original": "Skill",
+      "context": "Parser.CAT_ID_TO_FULL",
+      "replacement": "技能"
+    },
+    {
+      "original": "Sense",
+      "context": "Parser.CAT_ID_TO_FULL",
+      "replacement": "感官"
+    },
+    {
+      "original": "Item Mastery",
+      "context": "Parser.CAT_ID_TO_FULL",
+      "replacement": "物品精通"
+    },
+    {
+      "original": "walking",
+      "context": "Parser.SPEED_TO_PROGRESSIVE",
+      "replacement": "步行"
+    }
+  ],
+  "modifications": [
+  ]
+}
