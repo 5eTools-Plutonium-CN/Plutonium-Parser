@@ -3,8 +3,8 @@ const path = require('path');
 
 // 读取原始文件
 const PROJECT_ROOT = path.resolve(__dirname, '..');
-const originalFilePath = path.join(PROJECT_ROOT, 'plutonium_origin/js/Bundle.js');
-const outputDir = path.join(PROJECT_ROOT, 'output');
+const originalFilePath = path.join(PROJECT_ROOT, 'plutonium-cn/js/Bundle.js');
+const outputDir = path.join(PROJECT_ROOT, 'plutonium-cn/js/splited');
 const patchIndexPath = path.join(PROJECT_ROOT, 'patch/index.json');
 
 // 确保输出目录存在
