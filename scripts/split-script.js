@@ -7,240 +7,182 @@ const target5etDir = path.join(PROJECT_ROOT, 'plutonium-cn/js/5et');
 const originalFilePath = path.join(PROJECT_ROOT, 'plutonium_origin/js/Bundle.js');
 const outputDir = path.join(PROJECT_ROOT, 'plutonium-cn/js/splited');
 const patchIndexPath = path.join(PROJECT_ROOT, 'patch/index.json');
+const splitManifestPath = path.join(outputDir, 'manifest.json');
 
-function normalizeComparableCodeLine(line) {
-  if (!line) return '';
+const VALID_MODES = new Set(['5et', 'art-js', 'shared', 'fvtt']);
 
-  let normalized = line.trim().replace(/^export\s+(?:default\s+)?/, '').trim();
-
-  const classAssignmentMatch = /^(?:const|let|var)\s+[A-Za-z0-9_$]+\$?\d*\s*=\s*(class\s+[A-Za-z0-9_$]+\b.*)$/.exec(normalized);
-  if (classAssignmentMatch) return classAssignmentMatch[1];
-
-  normalized = normalized.replace(
-    /^((?:const|let|var)\s+)([A-Za-z0-9_$]+)\$\d+(\b.*)$/,
-    (...m) => `${m[1]}${m[2]}${m[3]}`,
-  );
-
-  return normalized;
+function normalizeLine(line) {
+  return (line || '').trim();
 }
 
-function getFirstCodeLine(lines) {
-  let isInBlockComment = false;
+function copy5etScripts() {
+  try {
+    fs.ensureDirSync(target5etDir);
+    fs.copySync(mirrorJsDir, target5etDir, {overwrite: true});
+    console.log(`已复制 5etools 脚本: ${mirrorJsDir} -> ${target5etDir}`);
+  } catch (error) {
+    console.error('复制 5etools 脚本失败:', error.message);
+    process.exit(1);
+  }
+}
 
-  for (const line of lines) {
-    const trimmed = line.trim();
+function loadRules() {
+  let rules;
 
-    if (!trimmed || trimmed === '"use strict";') continue;
+  try {
+    rules = fs.readJsonSync(patchIndexPath);
+  } catch (error) {
+    console.error('无法读取 patch/index.json:', error.message);
+    process.exit(1);
+  }
 
-    if (isInBlockComment) {
-      if (trimmed.includes('*/')) isInBlockComment = false;
-      continue;
+  if (!Array.isArray(rules)) {
+    console.error('patch/index.json 必须是数组。');
+    process.exit(1);
+  }
+
+  const ruleMap = new Map();
+
+  rules.forEach((rule, index) => {
+    const line = normalizeLine(rule?.line);
+    const mode = rule?.mode;
+    const file = rule?.file || '';
+
+    if (!line) {
+      console.error(`patch/index.json 第 ${index + 1} 项缺少 line。`);
+      process.exit(1);
     }
 
-    if (trimmed.startsWith('/*')) {
-      if (!trimmed.includes('*/')) isInBlockComment = true;
-      continue;
+    if (!VALID_MODES.has(mode)) {
+      console.error(`patch/index.json 第 ${index + 1} 项的 mode 无效: ${mode}`);
+      process.exit(1);
     }
 
-    if (trimmed.startsWith('//')) continue;
+    if (ruleMap.has(line)) {
+      console.error(`patch/index.json 存在重复 line: ${line}`);
+      process.exit(1);
+    }
 
-    return trimmed;
-  }
+    ruleMap.set(line, {
+      line,
+      mode,
+      file,
+    });
+  });
 
-  return '';
+  console.log(`成功读取 patch/index.json，共 ${ruleMap.size} 条规则`);
+  return ruleMap;
 }
 
-function escapeRegex(str) {
-  return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-}
+function getSegments(lines, ruleMap) {
+  const matchedStarts = [];
 
-function getAnchorPattern(codeLine) {
-  if (!codeLine) return null;
+  lines.forEach((line, index) => {
+    const matchedRule = ruleMap.get(normalizeLine(line));
+    if (!matchedRule) return;
 
-  let normalized = normalizeComparableCodeLine(codeLine);
+    matchedStarts.push({
+      lineIndex: index,
+      rule: matchedRule,
+    });
+  });
 
-  if (/^class\s+/.test(normalized)) {
-    const match = /^class\s+([A-Za-z0-9_$]+)/.exec(normalized);
-    if (!match) return null;
-
-    return new RegExp(`^(?:let\\s+[A-Za-z0-9_$]+\\$?\\d*\\s*=\\s+)?class\\s+${escapeRegex(match[1])}\\b`);
+  if (!matchedStarts.length) {
+    return [
+      {
+        kind: 'vendor',
+        mode: 'vendor',
+        file: 'Bundle.vendor.js',
+        line: '',
+        lines,
+      },
+    ];
   }
 
-  if (/^(?:const|let|var)\s+/.test(normalized)) {
-    const match = /^(?:const|let|var)\s+([A-Za-z0-9_$]+)/.exec(normalized);
-    if (!match) return null;
+  const segments = [];
 
-    return new RegExp(`^(?:const|let|var)\\s+${escapeRegex(match[1])}(?:\\$\\d+)?\\b`);
+  if (matchedStarts[0].lineIndex > 0) {
+    segments.push({
+      kind: 'vendor',
+      mode: 'vendor',
+      file: 'Bundle.vendor.js',
+      line: '',
+      lines: lines.slice(0, matchedStarts[0].lineIndex),
+    });
   }
 
-  if (/^globalThis\./.test(normalized)) {
-    return new RegExp(`^${escapeRegex(normalized)}`);
-  }
+  matchedStarts.forEach((startMeta, index) => {
+    const endIndex = matchedStarts[index + 1]?.lineIndex ?? lines.length;
+    segments.push({
+      kind: 'rule',
+      mode: startMeta.rule.mode,
+      file: startMeta.rule.file,
+      line: startMeta.rule.line,
+      lines: lines.slice(startMeta.lineIndex, endIndex),
+    });
+  });
 
-  return new RegExp(`^${escapeRegex(normalized)}`);
+  return segments.filter(segment => segment.lines.length);
 }
 
-function buildIndexAnchors(patchIndex) {
-  if (!patchIndex?.infos) return [];
+function writeSegments(segments) {
+  fs.ensureDirSync(outputDir);
+  fs.emptyDirSync(outputDir);
 
-  return patchIndex.infos
-    .map(info => {
-      const firstCodeLine = (info.firstLine || '').trim();
-      const pattern = getAnchorPattern(firstCodeLine);
-      if (!pattern) return null;
+  const manifestEntries = [];
 
-      return {
-        scriptName: info.scriptName,
-        firstCodeLine,
-        pattern,
-      };
-    })
-    .filter(Boolean);
-}
+  segments.forEach((segment, index) => {
+    let outputFileName = null;
+    let outputFilePath = null;
 
-function splitByUseStrict(lines) {
-  const blocks = [];
-  let currentBlock = [];
+    if (segment.kind === 'vendor') {
+      outputFileName = 'part_1.js';
+      outputFilePath = path.join(outputDir, outputFileName);
+      fs.writeFileSync(outputFilePath, segment.lines.join('\n'));
+    } else if (segment.mode === 'fvtt') {
+      outputFileName = segment.file;
+      outputFilePath = path.join(outputDir, outputFileName);
+      fs.ensureDirSync(path.dirname(outputFilePath));
+      fs.writeFileSync(outputFilePath, segment.lines.join('\n'));
+    }
 
-  lines.forEach(line => {
-    if (line.trim() === '"use strict";') {
-      if (currentBlock.length > 0) {
-        blocks.push(currentBlock);
-        currentBlock = [];
-      }
-      currentBlock.push(line);
+    manifestEntries.push({
+      order: index + 1,
+      outputFileName,
+      kind: segment.kind,
+      mode: segment.mode,
+      file: segment.file,
+      line: segment.line,
+      includeInBundle: segment.kind === 'vendor' || segment.mode === 'fvtt',
+    });
+
+    if (segment.kind === 'vendor') {
+      console.log(`Created vendor segment: ${outputFilePath}`);
       return;
     }
 
-    currentBlock.push(line);
+    if (segment.mode === 'fvtt') {
+      console.log(`Created fvtt segment: ${outputFilePath} -> line=${segment.line.substring(0, 80)}`);
+      return;
+    }
+
+    console.log(`Skipped non-fvtt segment: mode=${segment.mode}, file=${segment.file}, line=${segment.line.substring(0, 80)}`);
   });
 
-  if (currentBlock.length > 0) blocks.push(currentBlock);
-  if (blocks.length === 0 && lines.length > 0) blocks.push(lines);
-
-  return blocks;
+  fs.writeJsonSync(splitManifestPath, manifestEntries, {spaces: 2});
+  console.log(`已写入分块清单: ${splitManifestPath}`);
+  console.log(`Splitting complete. Total segments: ${segments.length}`);
 }
 
-function splitBlockByAnchors(blockLines, anchors) {
-  const startIndexes = [];
+function main() {
+  copy5etScripts();
 
-  for (let i = 0; i < blockLines.length; i++) {
-    const trimmed = blockLines[i].trim();
-    if (!trimmed || trimmed === '"use strict";') continue;
+  const ruleMap = loadRules();
+  const fileContent = fs.readFileSync(originalFilePath, 'utf8');
+  const lines = fileContent.split('\n');
+  const segments = getSegments(lines, ruleMap);
 
-    const matchedAnchor = anchors.find(anchor => anchor.pattern.test(trimmed));
-    if (!matchedAnchor) continue;
-
-    if (startIndexes.length && startIndexes[startIndexes.length - 1] === i) continue;
-    startIndexes.push(i);
-  }
-
-  if (startIndexes.length <= 1) return [blockLines];
-
-  const result = [];
-  const sortedIndexes = [...new Set(startIndexes)].sort((a, b) => a - b);
-
-  if (sortedIndexes[0] > 0) {
-    result.push(blockLines.slice(0, sortedIndexes[0]));
-  }
-
-  for (let i = 0; i < sortedIndexes.length; i++) {
-    const start = sortedIndexes[i];
-    const end = sortedIndexes[i + 1] ?? blockLines.length;
-    result.push(blockLines.slice(start, end));
-  }
-
-  return result.filter(part => part.length > 0);
+  writeSegments(segments);
 }
 
-function getFlatBlocks(lines, anchors) {
-  return splitByUseStrict(lines)
-    .flatMap(block => splitBlockByAnchors(block, anchors));
-}
-
-function isExisting5etTarget(scriptName) {
-  return scriptName.startsWith('../5et/');
-}
-
-function isExternalReferenceTarget(scriptName) {
-  return scriptName.includes('/');
-}
-
-function isNamedSplitedTarget(scriptName) {
-  return !scriptName.includes('/') && scriptName.endsWith('.js');
-}
-
-// 先同步 5etools mirror 脚本到 5et 目录
-try {
-  fs.ensureDirSync(target5etDir);
-  fs.copySync(mirrorJsDir, target5etDir, { overwrite: true });
-  console.log(`已复制 5etools 脚本: ${mirrorJsDir} -> ${target5etDir}`);
-} catch (error) {
-  console.error('复制 5etools 脚本失败:', error.message);
-  process.exit(1);
-}
-
-fs.ensureDirSync(outputDir);
-fs.emptyDirSync(outputDir);
-
-let patchIndex = null;
-try {
-  patchIndex = fs.readJsonSync(patchIndexPath);
-  console.log('成功读取patch/index.json');
-} catch (error) {
-  console.error('无法读取patch/index.json:', error.message);
-}
-
-const indexAnchors = buildIndexAnchors(patchIndex);
-console.log(`已构建 index 锚点: ${indexAnchors.length} 个`);
-
-const fileContent = fs.readFileSync(originalFilePath, 'utf8');
-const lines = fileContent.split('\n');
-const blocks = getFlatBlocks(lines, indexAnchors);
-
-blocks.forEach((block, index) => {
-  const firstLine = getFirstCodeLine(block);
-  if (!firstLine) {
-    console.log(`跳过空白/注释残片: part_${index + 1}.js`);
-    return;
-  }
-
-  let fileName = `part_${index + 1}.js`;
-  let isMatched5etTarget = false;
-  let isMatchedExternalReferenceTarget = false;
-  let isMatchedNamedSplitedTarget = false;
-
-  if (patchIndex && patchIndex.infos) {
-    const matchedInfo = patchIndex.infos.find(info =>
-      info.firstLine
-      && normalizeComparableCodeLine(firstLine) === normalizeComparableCodeLine(info.firstLine.trim()),
-    );
-
-    if (matchedInfo && matchedInfo.scriptName) {
-      const matchedScriptName = matchedInfo.scriptName.trim();
-      isMatched5etTarget = isExisting5etTarget(matchedScriptName);
-      isMatchedExternalReferenceTarget = isExternalReferenceTarget(matchedScriptName);
-      isMatchedNamedSplitedTarget = isNamedSplitedTarget(matchedScriptName);
-
-      if (isMatched5etTarget || isMatchedNamedSplitedTarget) fileName = matchedScriptName;
-
-      console.log(`找到匹配: ${firstLine.substring(0, 80)}... -> ${matchedScriptName}`);
-    }
-  }
-
-  if (isMatched5etTarget) {
-    console.log(`跳过生成: ${fileName}，使用已有 5et 汉化脚本`);
-    return;
-  }
-
-  if (isMatchedExternalReferenceTarget && !isMatchedNamedSplitedTarget) {
-    console.log(`不写入外部目标: ${fileName}，仅将其作为分块锚点并保留为 splited/part`);
-  }
-
-  const outputFilePath = path.resolve(outputDir, fileName);
-  fs.ensureDirSync(path.dirname(outputFilePath));
-  fs.writeFileSync(outputFilePath, block.join('\n'));
-  console.log(`Created file: ${outputFilePath}`);
-});
-
-console.log(`Splitting complete. Total blocks processed: ${blocks.length}`);
+main();

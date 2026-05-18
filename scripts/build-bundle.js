@@ -4,57 +4,11 @@ const {execFileSync} = require('child_process');
 
 const PROJECT_ROOT = path.resolve(__dirname, '..');
 const splitScriptPath = path.join(PROJECT_ROOT, 'scripts/split-script.js');
+const checkOrderScriptPath = path.join(PROJECT_ROOT, 'scripts/check-bundle-order.js');
 const importFilePath = path.join(PROJECT_ROOT, 'patch/import.js');
 const splitedDir = path.join(PROJECT_ROOT, 'plutonium-cn/js/splited');
+const splitManifestPath = path.join(splitedDir, 'manifest.json');
 const targetBundlePath = path.join(PROJECT_ROOT, 'plutonium-cn/js/Bundle.js');
-
-function getFirstCodeLine(lines) {
-  let isInBlockComment = false;
-
-  for (const line of lines) {
-    const trimmed = line.trim();
-
-    if (!trimmed || trimmed === '"use strict";') continue;
-
-    if (isInBlockComment) {
-      if (trimmed.includes('*/')) isInBlockComment = false;
-      continue;
-    }
-
-    if (trimmed.startsWith('/*')) {
-      if (!trimmed.includes('*/')) isInBlockComment = true;
-      continue;
-    }
-
-    if (trimmed.startsWith('//')) continue;
-    if (trimmed.startsWith('import ')) continue;
-
-    return trimmed;
-  }
-
-  return '';
-}
-
-function getFirstCodeLineFromFile(filePath) {
-  const content = fs.readFileSync(filePath, 'utf8');
-  return getFirstCodeLine(content.split('\n'));
-}
-
-function normalizeComparableCodeLine(line) {
-  if (!line) return '';
-
-  let normalized = line.trim().replace(/^export\s+(?:default\s+)?/, '').trim();
-
-  const classAssignmentMatch = /^(?:const|let|var)\s+[A-Za-z0-9_$]+\$?\d*\s*=\s*(class\s+[A-Za-z0-9_$]+\b.*)$/.exec(normalized);
-  if (classAssignmentMatch) normalized = classAssignmentMatch[1];
-
-  normalized = normalized.replace(
-    /^((?:const|let|var)\s+)([A-Za-z0-9_$]+)\$\d+(\b.*)$/,
-    (...m) => `${m[1]}${m[2]}${m[3]}`,
-  );
-
-  return normalized;
-}
 
 function getImportStatements(importContent) {
   const statements = [];
@@ -88,24 +42,6 @@ function getImportStatements(importContent) {
   }
 
   return statements;
-}
-
-function getImportedModulePaths(importContent) {
-  const out = [];
-  const statements = getImportStatements(importContent);
-
-  for (const statement of statements) {
-    const sideEffectMatch = /^\s*import\s+['"]([^'"]+)['"];?\s*$/.exec(statement);
-    if (sideEffectMatch) {
-      out.push(sideEffectMatch[1]);
-      continue;
-    }
-
-    const fromMatch = /\sfrom\s+['"]([^'"]+)['"];?\s*$/.exec(statement);
-    if (fromMatch) out.push(fromMatch[1]);
-  }
-
-  return [...new Set(out)];
 }
 
 function getImportedIdentifiers(importContent) {
@@ -165,16 +101,17 @@ function rewriteImportedSuffixedRefs(content, importedIdentifiers) {
   return content.replace(re, (...m) => m[1]);
 }
 
-function sortPartFiles(fileNames) {
-  return [...fileNames].sort((a, b) => {
-    const matchA = /^part_(\d+)\.js$/.exec(a);
-    const matchB = /^part_(\d+)\.js$/.exec(b);
+function loadManifestEntries() {
+  if (!fs.existsSync(splitManifestPath)) {
+    throw new Error(`未找到分块清单: ${splitManifestPath}`);
+  }
 
-    if (matchA && matchB) return Number(matchA[1]) - Number(matchB[1]);
-    if (matchA) return -1;
-    if (matchB) return 1;
-    return a.localeCompare(b);
-  });
+  const entries = fs.readJsonSync(splitManifestPath, {throws: false});
+  if (!Array.isArray(entries) || !entries.length) {
+    throw new Error(`分块清单为空或格式错误: ${splitManifestPath}`);
+  }
+
+  return [...entries].sort((a, b) => a.order - b.order);
 }
 
 function main() {
@@ -182,62 +119,41 @@ function main() {
   execFileSync(process.execPath, [splitScriptPath], {stdio: 'inherit'});
 
   const importContent = fs.readFileSync(importFilePath, 'utf8');
-  const importedModulePaths = getImportedModulePaths(importContent);
   const importedIdentifiers = getImportedIdentifiers(importContent);
+  const manifestEntries = loadManifestEntries();
 
-  const importedFirstLines = new Set(
-    importedModulePaths
-      .map(importPath => path.resolve(path.dirname(targetBundlePath), importPath))
-      .filter(filePath => {
-        const isExists = fs.existsSync(filePath);
-        if (!isExists) console.warn(`import.js 引用的文件不存在，跳过过滤: ${filePath}`);
-        return isExists;
-      })
-      .map(filePath => normalizeComparableCodeLine(getFirstCodeLineFromFile(filePath)))
-      .filter(Boolean),
-  );
-
-  const splitFiles = sortPartFiles(
-    fs.readdirSync(splitedDir).filter(fileName => fileName.endsWith('.js')),
-  );
-
-  const localForageFileName = splitFiles.find(fileName => fileName === 'part_1.js');
-  if (!localForageFileName) {
-    throw new Error('未找到 localForage 分块 part_1.js');
+  const vendorEntry = manifestEntries.find(entry => entry.kind === 'vendor');
+  if (!vendorEntry) {
+    throw new Error('未找到 vendor 分块。');
   }
 
-  const localForageContent = fs.readFileSync(path.join(splitedDir, localForageFileName), 'utf8').trimEnd();
-  const keptParts = [];
-
-  for (const fileName of splitFiles) {
-    if (fileName === localForageFileName) continue;
-
-    const filePath = path.join(splitedDir, fileName);
-    const content = rewriteImportedSuffixedRefs(
-      fs.readFileSync(filePath, 'utf8').trimEnd(),
-      importedIdentifiers,
-    );
-    const firstCodeLine = normalizeComparableCodeLine(getFirstCodeLine(content.split('\n')));
-
-    if (firstCodeLine && importedFirstLines.has(firstCodeLine)) {
-      console.log(`跳过已由 import.js 引用覆盖的分块: ${fileName}`);
-      continue;
-    }
-
-    keptParts.push(content);
-    console.log(`保留未被 import.js 引用的分块: ${fileName}`);
+  if (!vendorEntry.outputFileName) {
+    throw new Error('vendor 分块缺少输出文件名。');
   }
+
+  const vendorContent = fs.readFileSync(path.join(splitedDir, vendorEntry.outputFileName), 'utf8').trimEnd();
+
+  const fvttContents = manifestEntries
+    .filter(entry => entry.mode === 'fvtt' && entry.outputFileName)
+    .map(entry => {
+      const filePath = path.join(splitedDir, entry.outputFileName);
+      const content = fs.readFileSync(filePath, 'utf8').trimEnd();
+      console.log(`保留 fvtt 分块: ${entry.outputFileName} -> ${entry.file}`);
+      return rewriteImportedSuffixedRefs(content, importedIdentifiers);
+    });
 
   const outputSections = [
-    localForageContent,
+    vendorContent,
     importContent.trim(),
-    ...keptParts,
+    ...fvttContents,
   ].filter(Boolean);
 
   const outputContent = `${outputSections.join('\n\n')}\n`;
   fs.writeFileSync(targetBundlePath, outputContent);
 
   console.log(`已生成 Bundle.js: ${targetBundlePath}`);
+  console.log('执行 Bundle.js 顺序校验 ...');
+  execFileSync(process.execPath, [checkOrderScriptPath], {stdio: 'inherit'});
 }
 
 main();

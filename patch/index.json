@@ -1,269 +1,60 @@
-{
-  "infos": [
-    {
-      "firstLine": "globalThis.Parser = {};",
-      "scriptName": "../5et/parser.js",
-      "patch": "parser.json"
-    },
-    {
-      "firstLine": "globalThis.IS_DEPLOYED = undefined;",
-      "scriptName": "../5et/utils.js",
-      "patch": "utils.json"
-    },
-    {
-      "firstLine": "class Prx {",
-      "scriptName": "../5et/utils-ui.js",
-      "patch": ""
-    },
-    {
-      "firstLine": "let UtilsChangelog$1 = class UtilsChangelog {",
-      "scriptName": "../5et/utils-changelog.js",
-      "patch": ""
-    },
-    {
-      "firstLine": "class _DataLoaderConst {",
-      "scriptName": "../5et/utils-dataloader.js",
-      "patch": ""
-    },
-    {
-      "firstLine": "globalThis.Renderer = function () {",
-      "scriptName": "../5et/render.js",
-      "patch": ""
-    },
-    {
-      "firstLine": "Renderer.dice = class {",
-      "scriptName": "../5et/render-dice.js",
-      "patch": ""
-    },
-    {
-      "firstLine": "let RendererMarkdown$1 = class RendererMarkdown {",
-      "scriptName": "../5et/render-markdown.js",
-      "patch": ""
-    },
-    {
-      "firstLine": "let Hist$1 = class Hist {",
-      "scriptName": "../5et/hist.js",
-      "patch": ""
-    },
-    {
-      "firstLine": "let SortUtil$1 = class SortUtil {",
-      "scriptName": "../../art-js/Util.js",
-      "patch": ""
-    },
-    {
-      "firstLine": "class DownloadHelper {",
-      "scriptName": "../../art-js/DownloadHelper.js",
-      "patch": ""
-    },
-    {
-      "firstLine": "class ArtBrowser {",
-      "scriptName": "../../art-js/ArtBrowser.js",
-      "patch": ""
-    },
-    {
-      "firstLine": "class Const {",
-      "scriptName": "../../art-js/Const.js",
-      "patch": ""
-    },
-    {
-      "firstLine": "class SharedConsts {",
-      "scriptName": "../../shared/SharedConsts.js",
-      "patch": ""
-    },
-    {
-      "firstLine": "class Util {",
-      "scriptName": "util-foundry.js",
-      "patch": ""
-    },
-    {
-      "firstLine": "class SharedUtilVersions {",
-      "scriptName": "../../shared/SharedUtilVersions.js",
-      "patch": ""
-    },
-    {
-      "firstLine": "class UtilVersions {",
-      "scriptName": "util-versions.js",
-      "patch": ""
-    },
-    {
-      "firstLine": "const BASE_TITLE = \"Art Browser\";",
-      "scriptName": "art-browser-1-foundry.js",
-      "patch": ""
-    },
-    {
-      "firstLine": "class ArtBrowserApp extends HandlebarsApplicationMixin$n(ApplicationV2$n) {",
-      "scriptName": "art-browser-2-app.js",
-      "patch": ""
-    },
-    {
-      "firstLine": "class UtilHandlebars {",
-      "scriptName": "util-handlebars.js",
-      "patch": "util-handlebars.json"
-    },
-    {
-      "firstLine": "class UtilsAdditionalSpells {",
-      "scriptName": "../5et/utils/utils-additionalspells.js",
-      "patch": ""
-    },
-    {
-      "firstLine": "class BrewDocContentMigrator {",
-      "scriptName": "../5et/utils-brew/utils-brew-content-migrator.js",
-      "patch": ""
-    },
-    {
-      "firstLine": "class UtilsFoundryItem {",
-      "scriptName": "../5et/foundry/foundry-utils.js",
-      "patch": ""
-    },
-    {
-      "firstLine": "let PageFilterClassesBase$1 = class PageFilterClassesBase extends PageFilterBase {",
-      "scriptName": "../5et/filter-classes.js",
-      "patch": ""
-    },
-    {
-      "firstLine": "let BlocklistUtil$1 = class BlocklistUtil {",
-      "scriptName": "../5et/blocklist-ui.js",
-      "patch": ""
-    },
-    {
-      "firstLine": "let PageFilterActions$1 = class PageFilterActions extends PageFilterBase {",
-      "scriptName": "../5et/filter-actions.js",
-      "patch": ""
-    },
-    {
-      "firstLine": "let PageFilterBackgrounds$1 = class PageFilterBackgrounds extends PageFilterBase {",
-      "scriptName": "../5et/filter-backgrounds.js",
-      "patch": ""
-    },
-    {
-      "firstLine": "let PageFilterBastions$1 = class PageFilterBastions extends PageFilterBase {",
-      "scriptName": "../5et/filter-bastions.js",
-      "patch": ""
-    },
-    {
-      "firstLine": "let PageFilterBestiary$1 = class PageFilterBestiary extends PageFilterBase {",
-      "scriptName": "../5et/filter-bestiary.js",
-      "patch": ""
-    },
-    {
-      "firstLine": "let PageFilterCharCreationOptions$1 = class PageFilterCharCreationOptions extends PageFilterBase {",
-      "scriptName": "../5et/filter-charcreationoptions.js",
-      "patch": ""
-    },
-    {
-      "firstLine": "let FilterCommon$1 = class FilterCommon {",
-      "scriptName": "../5et/filter-common.js",
-      "patch": ""
-    },
-    {
-      "firstLine": "globalThis.FILTER_BOX_EVNT_VALCHANGE = EVNT_VALCHANGE;",
-      "scriptName": "../5et/filter.js",
-      "patch": ""
-    },
-    {
-      "firstLine": "let PageFilterConditionsDiseases$1 = class PageFilterConditionsDiseases extends PageFilterBase {",
-      "scriptName": "../5et/filter-conditionsdiseases.js",
-      "patch": ""
-    },
-    {
-      "firstLine": "const SUB_HASH_PREFIX_LENGTH = 4;",
-      "scriptName": "../5et/filter/filter-constants.js",
-      "patch": ""
-    },
-    {
-      "firstLine": "let PageFilterCultsBoons$1 = class PageFilterCultsBoons extends PageFilterBase {",
-      "scriptName": "../5et/filter-cultsboons.js",
-      "patch": ""
-    },
-    {
-      "firstLine": "let PageFilterDecks$1 = class PageFilterDecks extends PageFilterBase {",
-      "scriptName": "../5et/filter-decks.js",
-      "patch": ""
-    },
-    {
-      "firstLine": "let PageFilterDeities$1 = class PageFilterDeities extends PageFilterBase {",
-      "scriptName": "../5et/filter-deities.js",
-      "patch": ""
-    },
-    {
-      "firstLine": "let PageFilterFeats$1 = class PageFilterFeats extends PageFilterBase {",
-      "scriptName": "../5et/filter-feats.js",
-      "patch": ""
-    },
-    {
-      "firstLine": "class PageFilterEquipment extends PageFilterBase {",
-      "scriptName": "../5et/filter-items.js",
-      "patch": ""
-    },
-    {
-      "firstLine": "let PageFilterLanguages$1 = class PageFilterLanguages extends PageFilterBase {",
-      "scriptName": "../5et/filter-languages.js",
-      "patch": ""
-    },
-    {
-      "firstLine": "let PageFilterObjects$1 = class PageFilterObjects extends PageFilterBase {",
-      "scriptName": "../5et/filter-objects.js",
-      "patch": ""
-    },
-    {
-      "firstLine": "let PageFilterOptionalFeatures$1 = class PageFilterOptionalFeatures extends PageFilterBase {",
-      "scriptName": "../5et/filter-optionalfeatures.js",
-      "patch": ""
-    },
-    {
-      "firstLine": "let PageFilterPsionics$1 = class PageFilterPsionics extends PageFilterBase {",
-      "scriptName": "../5et/filter-psionics.js",
-      "patch": ""
-    },
-    {
-      "firstLine": "let PageFilterRaces$1 = class PageFilterRaces extends PageFilterBase {",
-      "scriptName": "../5et/filter-races.js",
-      "patch": ""
-    },
-    {
-      "firstLine": "let PageFilterRecipes$1 = class PageFilterRecipes extends PageFilterBase {",
-      "scriptName": "../5et/filter-recipes.js",
-      "patch": ""
-    },
-    {
-      "firstLine": "let PageFilterRewards$1 = class PageFilterRewards extends PageFilterBase {",
-      "scriptName": "../5et/filter-rewards.js",
-      "patch": ""
-    },
-    {
-      "firstLine": "class VariantClassFilter extends Filter {",
-      "scriptName": "../5et/filter-spells.js",
-      "patch": ""
-    },
-    {
-      "firstLine": "let PageFilterTables$1 = class PageFilterTables extends PageFilterBase {",
-      "scriptName": "../5et/filter-tables.js",
-      "patch": ""
-    },
-    {
-      "firstLine": "let PageFilterTrapsHazards$1 = class PageFilterTrapsHazards extends PageFilterBase {",
-      "scriptName": "../5et/filter-trapshazards.js",
-      "patch": ""
-    },
-    {
-      "firstLine": "let PageFilterVariantRules$1 = class PageFilterVariantRules extends PageFilterBase {",
-      "scriptName": "../5et/filter-variantrules.js",
-      "patch": ""
-    },
-    {
-      "firstLine": "let PageFilterVehicles$1 = class PageFilterVehicles extends PageFilterBase {",
-      "scriptName": "../5et/filter-vehicles.js",
-      "patch": ""
-    },
-    {
-      "firstLine": "class ListHelpers {",
-      "scriptName": "../5et/list2.js",
-      "patch": ""
-    },
-    {
-      "firstLine": "class UtilsBlocklist {",
-      "scriptName": "../5et/utils-blocklist/utils-blocklist.js",
-      "patch": ""
-    }
-  ]
-}
+[
+  {"line":"globalThis.Parser = {};","mode":"5et","file":"5et/parser.js"},
+  {"line":"globalThis.IS_DEPLOYED = undefined;","mode":"5et","file":"5et/utils.js"},
+  {"line":"class Prx {","mode":"5et","file":"5et/utils-ui.js"},
+  {"line":"let UtilsChangelog$1 = class UtilsChangelog {","mode":"5et","file":"5et/utils-changelog.js"},
+  {"line":"globalThis.Renderer = function () {","mode":"5et","file":"5et/render.js"},
+  {"line":"Renderer.dice = class {","mode":"5et","file":"5et/render-dice.js"},
+  {"line":"let RendererMarkdown$1 = class RendererMarkdown {","mode":"5et","file":"5et/render-markdown.js"},
+  {"line":"let Hist$1 = class Hist {","mode":"5et","file":"5et/hist.js"},
+  {"line":"const SUB_HASH_PREFIX_LENGTH = 4;","mode":"5et","file":"5et/filter/filter-constants.js"},
+  {"line":"class UtilsBlocklist {","mode":"5et","file":"5et/utils-blocklist/utils-blocklist.js"},
+  {"line":"globalThis.FILTER_BOX_EVNT_VALCHANGE = EVNT_VALCHANGE;","mode":"5et","file":"5et/filter.js"},
+  {"line":"let PageFilterClassesBase$1 = class PageFilterClassesBase extends PageFilterBase {","mode":"5et","file":"5et/filter-classes.js"},
+  {"line":"let BlocklistUtil$1 = class BlocklistUtil {","mode":"5et","file":"5et/blocklist-ui.js"},
+  {"line":"let PageFilterActions$1 = class PageFilterActions extends PageFilterBase {","mode":"5et","file":"5et/filter-actions.js"},
+  {"line":"let PageFilterBackgrounds$1 = class PageFilterBackgrounds extends PageFilterBase {","mode":"5et","file":"5et/filter-backgrounds.js"},
+  {"line":"let PageFilterBastions$1 = class PageFilterBastions extends PageFilterBase {","mode":"5et","file":"5et/filter-bastions.js"},
+  {"line":"let PageFilterBestiary$1 = class PageFilterBestiary extends PageFilterBase {","mode":"5et","file":"5et/filter-bestiary.js"},
+  {"line":"let PageFilterCharCreationOptions$1 = class PageFilterCharCreationOptions extends PageFilterBase {","mode":"5et","file":"5et/filter-charcreationoptions.js"},
+  {"line":"let FilterCommon$1 = class FilterCommon {","mode":"5et","file":"5et/filter-common.js"},
+  {"line":"let PageFilterConditionsDiseases$1 = class PageFilterConditionsDiseases extends PageFilterBase {","mode":"5et","file":"5et/filter-conditionsdiseases.js"},
+  {"line":"let PageFilterCultsBoons$1 = class PageFilterCultsBoons extends PageFilterBase {","mode":"5et","file":"5et/filter-cultsboons.js"},
+  {"line":"let PageFilterDecks$1 = class PageFilterDecks extends PageFilterBase {","mode":"5et","file":"5et/filter-decks.js"},
+  {"line":"let PageFilterDeities$1 = class PageFilterDeities extends PageFilterBase {","mode":"5et","file":"5et/filter-deities.js"},
+  {"line":"let PageFilterFeats$1 = class PageFilterFeats extends PageFilterBase {","mode":"5et","file":"5et/filter-feats.js"},
+  {"line":"class PageFilterEquipment extends PageFilterBase {","mode":"5et","file":"5et/filter-items.js"},
+  {"line":"let PageFilterLanguages$1 = class PageFilterLanguages extends PageFilterBase {","mode":"5et","file":"5et/filter-languages.js"},
+  {"line":"let PageFilterObjects$1 = class PageFilterObjects extends PageFilterBase {","mode":"5et","file":"5et/filter-objects.js"},
+  {"line":"let PageFilterOptionalFeatures$1 = class PageFilterOptionalFeatures extends PageFilterBase {","mode":"5et","file":"5et/filter-optionalfeatures.js"},
+  {"line":"let PageFilterPsionics$1 = class PageFilterPsionics extends PageFilterBase {","mode":"5et","file":"5et/filter-psionics.js"},
+  {"line":"let PageFilterRaces$1 = class PageFilterRaces extends PageFilterBase {","mode":"5et","file":"5et/filter-races.js"},
+  {"line":"let PageFilterRecipes$1 = class PageFilterRecipes extends PageFilterBase {","mode":"5et","file":"5et/filter-recipes.js"},
+  {"line":"let PageFilterRewards$1 = class PageFilterRewards extends PageFilterBase {","mode":"5et","file":"5et/filter-rewards.js"},
+  {"line":"class VariantClassFilter extends Filter {","mode":"5et","file":"5et/filter-spells.js"},
+  {"line":"let PageFilterTables$1 = class PageFilterTables extends PageFilterBase {","mode":"5et","file":"5et/filter-tables.js"},
+  {"line":"let PageFilterTrapsHazards$1 = class PageFilterTrapsHazards extends PageFilterBase {","mode":"5et","file":"5et/filter-trapshazards.js"},
+  {"line":"let PageFilterVariantRules$1 = class PageFilterVariantRules extends PageFilterBase {","mode":"5et","file":"5et/filter-variantrules.js"},
+  {"line":"let PageFilterVehicles$1 = class PageFilterVehicles extends PageFilterBase {","mode":"5et","file":"5et/filter-vehicles.js"},
+  {"line":"class ListHelpers {","mode":"5et","file":"5et/list2.js"},
+  {"line":"class UtilsFoundryItem {","mode":"5et","file":"5et/foundry/foundry-utils.js"},
+  {"line":"class BrewDocContentMigrator {","mode":"5et","file":"5et/utils-brew/utils-brew-content-migrator.js"},
+  {"line":"class _DataLoaderConst {","mode":"5et","file":"5et/utils-dataloader.js"},
+
+  {"line":"class SharedConsts {","mode":"shared","file":"shared/SharedConsts.js"},
+  {"line":"class Util {","mode":"fvtt","file":"fvtt/util-foundry.js"},
+  {"line":"class SharedUtilVersions {","mode":"shared","file":"shared/SharedUtilVersions.js"},
+  {"line":"class UtilVersions {","mode":"fvtt","file":"fvtt/util-versions.js"},
+
+  {"line":"class Const {","mode":"art-js","file":"art-js/Const.js"},
+  {"line":"let SortUtil$1 = class SortUtil {","mode":"art-js","file":"art-js/Util.js"},
+  {"line":"class DownloadHelper {","mode":"art-js","file":"art-js/DownloadHelper.js"},
+  {"line":"class ArtBrowser {","mode":"art-js","file":"art-js/ArtBrowser.js"},
+  {"line":"const BASE_TITLE = \"Art Browser\";","mode":"fvtt","file":"fvtt/art-browser.js"},
+
+  {"line":"class UtilHandlebars {","mode":"fvtt","file":"fvtt/util-handlebars.js"},
+  {"line":"class UtilsAdditionalSpells {","mode":"5et","file":"5et/utils/utils-additionalspells.js"},
+  {"line":"class DataPrimerAdditionalSpells extends DataPrimerBase {","mode":"fvtt","file":"fvtt/data-primer-additionalspells.js"},
+  {"line":"const TOOLTIP_NOTHING = `Failed to generate a result! This is normally due to all potential matches being filtered out. You may want to adjust your filters to be more permissive.`;","mode":"5et","file":"5et/lootgen/lootgen-output.js"},
+  {"line":"class UtilImporter {","mode":"fvtt","file":"fvtt/lootgen-fvtt.js"}
+]
