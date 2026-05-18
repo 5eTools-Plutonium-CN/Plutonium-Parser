@@ -1,60 +1,387 @@
 [
-  {"line":"globalThis.Parser = {};","mode":"5et","file":"5et/parser.js"},
-  {"line":"globalThis.IS_DEPLOYED = undefined;","mode":"5et","file":"5et/utils.js"},
-  {"line":"class Prx {","mode":"5et","file":"5et/utils-ui.js"},
-  {"line":"let UtilsChangelog$1 = class UtilsChangelog {","mode":"5et","file":"5et/utils-changelog.js"},
-  {"line":"globalThis.Renderer = function () {","mode":"5et","file":"5et/render.js"},
-  {"line":"Renderer.dice = class {","mode":"5et","file":"5et/render-dice.js"},
-  {"line":"let RendererMarkdown$1 = class RendererMarkdown {","mode":"5et","file":"5et/render-markdown.js"},
-  {"line":"let Hist$1 = class Hist {","mode":"5et","file":"5et/hist.js"},
-  {"line":"const SUB_HASH_PREFIX_LENGTH = 4;","mode":"5et","file":"5et/filter/filter-constants.js"},
-  {"line":"class UtilsBlocklist {","mode":"5et","file":"5et/utils-blocklist/utils-blocklist.js"},
-  {"line":"globalThis.FILTER_BOX_EVNT_VALCHANGE = EVNT_VALCHANGE;","mode":"5et","file":"5et/filter.js"},
-  {"line":"let PageFilterClassesBase$1 = class PageFilterClassesBase extends PageFilterBase {","mode":"5et","file":"5et/filter-classes.js"},
-  {"line":"let BlocklistUtil$1 = class BlocklistUtil {","mode":"5et","file":"5et/blocklist-ui.js"},
-  {"line":"let PageFilterActions$1 = class PageFilterActions extends PageFilterBase {","mode":"5et","file":"5et/filter-actions.js"},
-  {"line":"let PageFilterBackgrounds$1 = class PageFilterBackgrounds extends PageFilterBase {","mode":"5et","file":"5et/filter-backgrounds.js"},
-  {"line":"let PageFilterBastions$1 = class PageFilterBastions extends PageFilterBase {","mode":"5et","file":"5et/filter-bastions.js"},
-  {"line":"let PageFilterBestiary$1 = class PageFilterBestiary extends PageFilterBase {","mode":"5et","file":"5et/filter-bestiary.js"},
-  {"line":"let PageFilterCharCreationOptions$1 = class PageFilterCharCreationOptions extends PageFilterBase {","mode":"5et","file":"5et/filter-charcreationoptions.js"},
-  {"line":"let FilterCommon$1 = class FilterCommon {","mode":"5et","file":"5et/filter-common.js"},
-  {"line":"let PageFilterConditionsDiseases$1 = class PageFilterConditionsDiseases extends PageFilterBase {","mode":"5et","file":"5et/filter-conditionsdiseases.js"},
-  {"line":"let PageFilterCultsBoons$1 = class PageFilterCultsBoons extends PageFilterBase {","mode":"5et","file":"5et/filter-cultsboons.js"},
-  {"line":"let PageFilterDecks$1 = class PageFilterDecks extends PageFilterBase {","mode":"5et","file":"5et/filter-decks.js"},
-  {"line":"let PageFilterDeities$1 = class PageFilterDeities extends PageFilterBase {","mode":"5et","file":"5et/filter-deities.js"},
-  {"line":"let PageFilterFeats$1 = class PageFilterFeats extends PageFilterBase {","mode":"5et","file":"5et/filter-feats.js"},
-  {"line":"class PageFilterEquipment extends PageFilterBase {","mode":"5et","file":"5et/filter-items.js"},
-  {"line":"let PageFilterLanguages$1 = class PageFilterLanguages extends PageFilterBase {","mode":"5et","file":"5et/filter-languages.js"},
-  {"line":"let PageFilterObjects$1 = class PageFilterObjects extends PageFilterBase {","mode":"5et","file":"5et/filter-objects.js"},
-  {"line":"let PageFilterOptionalFeatures$1 = class PageFilterOptionalFeatures extends PageFilterBase {","mode":"5et","file":"5et/filter-optionalfeatures.js"},
-  {"line":"let PageFilterPsionics$1 = class PageFilterPsionics extends PageFilterBase {","mode":"5et","file":"5et/filter-psionics.js"},
-  {"line":"let PageFilterRaces$1 = class PageFilterRaces extends PageFilterBase {","mode":"5et","file":"5et/filter-races.js"},
-  {"line":"let PageFilterRecipes$1 = class PageFilterRecipes extends PageFilterBase {","mode":"5et","file":"5et/filter-recipes.js"},
-  {"line":"let PageFilterRewards$1 = class PageFilterRewards extends PageFilterBase {","mode":"5et","file":"5et/filter-rewards.js"},
-  {"line":"class VariantClassFilter extends Filter {","mode":"5et","file":"5et/filter-spells.js"},
-  {"line":"let PageFilterTables$1 = class PageFilterTables extends PageFilterBase {","mode":"5et","file":"5et/filter-tables.js"},
-  {"line":"let PageFilterTrapsHazards$1 = class PageFilterTrapsHazards extends PageFilterBase {","mode":"5et","file":"5et/filter-trapshazards.js"},
-  {"line":"let PageFilterVariantRules$1 = class PageFilterVariantRules extends PageFilterBase {","mode":"5et","file":"5et/filter-variantrules.js"},
-  {"line":"let PageFilterVehicles$1 = class PageFilterVehicles extends PageFilterBase {","mode":"5et","file":"5et/filter-vehicles.js"},
-  {"line":"class ListHelpers {","mode":"5et","file":"5et/list2.js"},
-  {"line":"class UtilsFoundryItem {","mode":"5et","file":"5et/foundry/foundry-utils.js"},
-  {"line":"class BrewDocContentMigrator {","mode":"5et","file":"5et/utils-brew/utils-brew-content-migrator.js"},
-  {"line":"class _DataLoaderConst {","mode":"5et","file":"5et/utils-dataloader.js"},
-
-  {"line":"class SharedConsts {","mode":"shared","file":"shared/SharedConsts.js"},
-  {"line":"class Util {","mode":"fvtt","file":"fvtt/util-foundry.js"},
-  {"line":"class SharedUtilVersions {","mode":"shared","file":"shared/SharedUtilVersions.js"},
-  {"line":"class UtilVersions {","mode":"fvtt","file":"fvtt/util-versions.js"},
-
-  {"line":"class Const {","mode":"art-js","file":"art-js/Const.js"},
-  {"line":"let SortUtil$1 = class SortUtil {","mode":"art-js","file":"art-js/Util.js"},
-  {"line":"class DownloadHelper {","mode":"art-js","file":"art-js/DownloadHelper.js"},
-  {"line":"class ArtBrowser {","mode":"art-js","file":"art-js/ArtBrowser.js"},
-  {"line":"const BASE_TITLE = \"Art Browser\";","mode":"fvtt","file":"fvtt/art-browser.js"},
-
-  {"line":"class UtilHandlebars {","mode":"fvtt","file":"fvtt/util-handlebars.js"},
-  {"line":"class UtilsAdditionalSpells {","mode":"5et","file":"5et/utils/utils-additionalspells.js"},
-  {"line":"class DataPrimerAdditionalSpells extends DataPrimerBase {","mode":"fvtt","file":"fvtt/data-primer-additionalspells.js"},
-  {"line":"const TOOLTIP_NOTHING = `Failed to generate a result! This is normally due to all potential matches being filtered out. You may want to adjust your filters to be more permissive.`;","mode":"5et","file":"5et/lootgen/lootgen-output.js"},
-  {"line":"class UtilImporter {","mode":"fvtt","file":"fvtt/lootgen-fvtt.js"}
+  {
+    "line": "globalThis.Parser = {};",
+    "mode": "5et",
+    "file": "5et/parser.js",
+    "rewrite": true,
+    "bundle": "import './5et/parser.js'"
+  },
+  {
+    "line": "globalThis.IS_DEPLOYED = undefined;",
+    "mode": "5et",
+    "file": "5et/utils.js",
+    "rewrite": true,
+    "bundle": "import './5et/utils.js'"
+  },
+  {
+    "line": "class Prx {",
+    "mode": "5et",
+    "file": "5et/utils-ui.js",
+    "rewrite": true,
+    "bundle": "import './5et/utils-ui.js'"
+  },
+  {
+    "line": "let UtilsChangelog$1 = class UtilsChangelog {",
+    "mode": "5et",
+    "file": "5et/utils-changelog.js",
+    "rewrite": true,
+    "bundle": "import './5et/utils-changelog.js'"
+  },
+  {
+    "line": "globalThis.Renderer = function () {",
+    "mode": "5et",
+    "file": "5et/render.js",
+    "rewrite": true,
+    "bundle": "import './5et/render.js'"
+  },
+  {
+    "line": "Renderer.dice = class {",
+    "mode": "5et",
+    "file": "5et/render-dice.js",
+    "rewrite": true,
+    "bundle": "import './5et/render-dice.js'"
+  },
+  {
+    "line": "let RendererMarkdown$1 = class RendererMarkdown {",
+    "mode": "5et",
+    "file": "5et/render-markdown.js",
+    "rewrite": true,
+    "bundle": "import './5et/render-markdown.js'"
+  },
+  {
+    "line": "let Hist$1 = class Hist {",
+    "mode": "5et",
+    "file": "5et/hist.js",
+    "rewrite": true,
+    "bundle": "import './5et/hist.js'"
+  },
+  {
+    "line": "const SUB_HASH_PREFIX_LENGTH = 4;",
+    "mode": "5et",
+    "file": "5et/filter/filter-constants.js",
+    "rewrite": true,
+    "bundle": "import {EVNT_VALCHANGE, PILL_STATE__NO} from \"./5et/filter/filter-constants.js\";"
+  },
+  {
+    "line": "class UtilsBlocklist {",
+    "mode": "5et",
+    "file": "5et/utils-blocklist/utils-blocklist.js",
+    "rewrite": true,
+    "bundle": "import {UtilsBlocklist} from './5et/utils-blocklist/utils-blocklist.js'"
+  },
+  {
+    "line": "globalThis.FILTER_BOX_EVNT_VALCHANGE = EVNT_VALCHANGE;",
+    "mode": "5et",
+    "file": "5et/filter.js",
+    "rewrite": true,
+    "bundle": "import './5et/filter.js'"
+  },
+  {
+    "line": "let PageFilterClassesBase$1 = class PageFilterClassesBase extends PageFilterBase {",
+    "mode": "5et",
+    "file": "5et/filter-classes.js",
+    "rewrite": true,
+    "bundle": "import './5et/filter-classes.js'"
+  },
+  {
+    "line": "let BlocklistUtil$1 = class BlocklistUtil {",
+    "mode": "5et",
+    "file": "5et/blocklist-ui.js",
+    "rewrite": true,
+    "bundle": "import './5et/blocklist-ui.js'"
+  },
+  {
+    "line": "let PageFilterActions$1 = class PageFilterActions extends PageFilterBase {",
+    "mode": "5et",
+    "file": "5et/filter-actions.js",
+    "rewrite": true,
+    "bundle": "import './5et/filter-actions.js'"
+  },
+  {
+    "line": "let PageFilterBackgrounds$1 = class PageFilterBackgrounds extends PageFilterBase {",
+    "mode": "5et",
+    "file": "5et/filter-backgrounds.js",
+    "rewrite": true,
+    "bundle": "import './5et/filter-backgrounds.js'"
+  },
+  {
+    "line": "let PageFilterBastions$1 = class PageFilterBastions extends PageFilterBase {",
+    "mode": "5et",
+    "file": "5et/filter-bastions.js",
+    "rewrite": true,
+    "bundle": "import './5et/filter-bastions.js'"
+  },
+  {
+    "line": "let PageFilterBestiary$1 = class PageFilterBestiary extends PageFilterBase {",
+    "mode": "5et",
+    "file": "5et/filter-bestiary.js",
+    "rewrite": true,
+    "bundle": "import './5et/filter-bestiary.js'"
+  },
+  {
+    "line": "let PageFilterCharCreationOptions$1 = class PageFilterCharCreationOptions extends PageFilterBase {",
+    "mode": "5et",
+    "file": "5et/filter-charcreationoptions.js",
+    "rewrite": true,
+    "bundle": "import './5et/filter-charcreationoptions.js'"
+  },
+  {
+    "line": "let FilterCommon$1 = class FilterCommon {",
+    "mode": "5et",
+    "file": "5et/filter-common.js",
+    "rewrite": true,
+    "bundle": "import './5et/filter-common.js'"
+  },
+  {
+    "line": "let PageFilterConditionsDiseases$1 = class PageFilterConditionsDiseases extends PageFilterBase {",
+    "mode": "5et",
+    "file": "5et/filter-conditionsdiseases.js",
+    "rewrite": true,
+    "bundle": "import './5et/filter-conditionsdiseases.js'"
+  },
+  {
+    "line": "let PageFilterCultsBoons$1 = class PageFilterCultsBoons extends PageFilterBase {",
+    "mode": "5et",
+    "file": "5et/filter-cultsboons.js",
+    "rewrite": true,
+    "bundle": "import './5et/filter-cultsboons.js'"
+  },
+  {
+    "line": "let PageFilterDecks$1 = class PageFilterDecks extends PageFilterBase {",
+    "mode": "5et",
+    "file": "5et/filter-decks.js",
+    "rewrite": true,
+    "bundle": "import './5et/filter-decks.js'"
+  },
+  {
+    "line": "let PageFilterDeities$1 = class PageFilterDeities extends PageFilterBase {",
+    "mode": "5et",
+    "file": "5et/filter-deities.js",
+    "rewrite": true,
+    "bundle": "import './5et/filter-deities.js'"
+  },
+  {
+    "line": "let PageFilterFeats$1 = class PageFilterFeats extends PageFilterBase {",
+    "mode": "5et",
+    "file": "5et/filter-feats.js",
+    "rewrite": true,
+    "bundle": "import './5et/filter-feats.js'"
+  },
+  {
+    "line": "class PageFilterEquipment extends PageFilterBase {",
+    "mode": "5et",
+    "file": "5et/filter-items.js",
+    "rewrite": true,
+    "bundle": "import './5et/filter-items.js'"
+  },
+  {
+    "line": "let PageFilterLanguages$1 = class PageFilterLanguages extends PageFilterBase {",
+    "mode": "5et",
+    "file": "5et/filter-languages.js",
+    "rewrite": true,
+    "bundle": "import './5et/filter-languages.js'"
+  },
+  {
+    "line": "let PageFilterObjects$1 = class PageFilterObjects extends PageFilterBase {",
+    "mode": "5et",
+    "file": "5et/filter-objects.js",
+    "rewrite": true,
+    "bundle": "import './5et/filter-objects.js'"
+  },
+  {
+    "line": "let PageFilterOptionalFeatures$1 = class PageFilterOptionalFeatures extends PageFilterBase {",
+    "mode": "5et",
+    "file": "5et/filter-optionalfeatures.js",
+    "rewrite": true,
+    "bundle": "import './5et/filter-optionalfeatures.js'"
+  },
+  {
+    "line": "let PageFilterPsionics$1 = class PageFilterPsionics extends PageFilterBase {",
+    "mode": "5et",
+    "file": "5et/filter-psionics.js",
+    "rewrite": true,
+    "bundle": "import './5et/filter-psionics.js'"
+  },
+  {
+    "line": "let PageFilterRaces$1 = class PageFilterRaces extends PageFilterBase {",
+    "mode": "5et",
+    "file": "5et/filter-races.js",
+    "rewrite": true,
+    "bundle": "import './5et/filter-races.js'"
+  },
+  {
+    "line": "let PageFilterRecipes$1 = class PageFilterRecipes extends PageFilterBase {",
+    "mode": "5et",
+    "file": "5et/filter-recipes.js",
+    "rewrite": true,
+    "bundle": "import './5et/filter-recipes.js'"
+  },
+  {
+    "line": "let PageFilterRewards$1 = class PageFilterRewards extends PageFilterBase {",
+    "mode": "5et",
+    "file": "5et/filter-rewards.js",
+    "rewrite": true,
+    "bundle": "import './5et/filter-rewards.js'"
+  },
+  {
+    "line": "class VariantClassFilter extends Filter {",
+    "mode": "5et",
+    "file": "5et/filter-spells.js",
+    "rewrite": true,
+    "bundle": "import './5et/filter-spells.js'"
+  },
+  {
+    "line": "let PageFilterTables$1 = class PageFilterTables extends PageFilterBase {",
+    "mode": "5et",
+    "file": "5et/filter-tables.js",
+    "rewrite": true,
+    "bundle": "import './5et/filter-tables.js'"
+  },
+  {
+    "line": "let PageFilterTrapsHazards$1 = class PageFilterTrapsHazards extends PageFilterBase {",
+    "mode": "5et",
+    "file": "5et/filter-trapshazards.js",
+    "rewrite": true,
+    "bundle": "import './5et/filter-trapshazards.js'"
+  },
+  {
+    "line": "let PageFilterVariantRules$1 = class PageFilterVariantRules extends PageFilterBase {",
+    "mode": "5et",
+    "file": "5et/filter-variantrules.js",
+    "rewrite": true,
+    "bundle": "import './5et/filter-variantrules.js'"
+  },
+  {
+    "line": "let PageFilterVehicles$1 = class PageFilterVehicles extends PageFilterBase {",
+    "mode": "5et",
+    "file": "5et/filter-vehicles.js",
+    "rewrite": true,
+    "bundle": "import './5et/filter-vehicles.js'"
+  },
+  {
+    "line": "class ListHelpers {",
+    "mode": "5et",
+    "file": "5et/list2.js",
+    "rewrite": true,
+    "bundle": "import './5et/list2.js'"
+  },
+  {
+    "line": "class UtilsFoundryItem {",
+    "mode": "5et",
+    "file": "5et/foundry/foundry-utils.js",
+    "rewrite": true,
+    "bundle": "import {UtilsFoundryItem } from './5et/foundry/foundry-utils.js'"
+  },
+  {
+    "line": "class BrewDocContentMigrator {",
+    "mode": "5et",
+    "file": "5et/utils-brew/utils-brew-content-migrator.js",
+    "rewrite": true,
+    "bundle": "import {BrewDocContentMigrator} from \"./5et/utils-brew/utils-brew-content-migrator.js\";"
+  },
+  {
+    "line": "class _DataLoaderConst {",
+    "mode": "5et",
+    "file": "5et/utils-dataloader.js",
+    "rewrite": true,
+    "bundle": "import './5et/utils-dataloader.js'"
+  },
+  {
+    "line": "class SharedConsts {",
+    "mode": "shared",
+    "file": "shared/SharedConsts.js",
+    "rewrite": true,
+    "bundle": "import '../shared/SharedConsts.js'"
+  },
+  {
+    "line": "class Util {",
+    "mode": "fvtt",
+    "file": "fvtt/util-foundry.js",
+    "rewrite": false,
+    "bundle": ""
+  },
+  {
+    "line": "class SharedUtilVersions {",
+    "mode": "shared",
+    "file": "shared/SharedUtilVersions.js",
+    "rewrite": true,
+    "bundle": "import {SharedUtilVersions} from '../shared/SharedUtilVersions.js'"
+  },
+  {
+    "line": "class UtilVersions {",
+    "mode": "fvtt",
+    "file": "fvtt/util-versions.js",
+    "rewrite": false,
+    "bundle": ""
+  },
+  {
+    "line": "class Const {",
+    "mode": "art-js",
+    "file": "art-js/Const.js",
+    "rewrite": true,
+    "bundle": "import {Const} from '../art-js/Const.js'"
+  },
+  {
+    "line": "let SortUtil$1 = class SortUtil {",
+    "mode": "art-js",
+    "file": "art-js/Util.js",
+    "rewrite": true,
+    "bundle": "import {StorageUtil} from '../art-js/Util.js'"
+  },
+  {
+    "line": "class DownloadHelper {",
+    "mode": "art-js",
+    "file": "art-js/DownloadHelper.js",
+    "rewrite": true,
+    "bundle": "import {DownloadHelper} from '../art-js/DownloadHelper.js'"
+  },
+  {
+    "line": "class ArtBrowser {",
+    "mode": "art-js",
+    "file": "art-js/ArtBrowser.js",
+    "rewrite": true,
+    "bundle": "import {ArtBrowser} from '../art-js/ArtBrowser.js'"
+  },
+  {
+    "line": "const BASE_TITLE = \"Art Browser\";",
+    "mode": "fvtt",
+    "file": "fvtt/art-browser.js",
+    "rewrite": false,
+    "bundle": ""
+  },
+  {
+    "line": "class UtilHandlebars {",
+    "mode": "fvtt",
+    "file": "fvtt/util-handlebars.js",
+    "rewrite": false,
+    "bundle": ""
+  },
+  {
+    "line": "class UtilsAdditionalSpells {",
+    "mode": "5et",
+    "file": "5et/utils/utils-additionalspells.js",
+    "rewrite": true,
+    "bundle": "import {UtilsAdditionalSpells} from './5et/utils/utils-additionalspells.js'"
+  },
+  {
+    "line": "class DataPrimerAdditionalSpells extends DataPrimerBase {",
+    "mode": "fvtt",
+    "file": "fvtt/data-primer-additionalspells.js",
+    "rewrite": false,
+    "bundle": ""
+  },
+  {
+    "line": "const TOOLTIP_NOTHING = `Failed to generate a result! This is normally due to all potential matches being filtered out. You may want to adjust your filters to be more permissive.`;",
+    "mode": "5et",
+    "file": "5et/lootgen/lootgen-output.js",
+    "rewrite": true,
+    "bundle": "import {\n\tLootGenOutput,\n\tLootGenOutputGemsArtObjects,\n\tLootGenOutputDragonMundaneItems,\n\tLootGenOutputMagicItems,\n} from './5et/lootgen/lootgen-output.js';"
+  },
+  {
+    "line": "class UtilImporter {",
+    "mode": "fvtt",
+    "file": "fvtt/lootgen-fvtt.js",
+    "rewrite": false,
+    "bundle": ""
+  }
 ]

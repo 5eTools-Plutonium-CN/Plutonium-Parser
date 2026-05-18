@@ -7,7 +7,7 @@ const target5etDir = path.join(PROJECT_ROOT, 'plutonium-cn/js/5et');
 const originalFilePath = path.join(PROJECT_ROOT, 'plutonium_origin/js/Bundle.js');
 const outputDir = path.join(PROJECT_ROOT, 'plutonium-cn/js/splited');
 const patchIndexPath = path.join(PROJECT_ROOT, 'patch/index.json');
-const splitManifestPath = path.join(outputDir, 'manifest.json');
+const splitManifestPath = path.join(PROJECT_ROOT, 'patch/manifest.json');
 
 const VALID_MODES = new Set(['5et', 'art-js', 'shared', 'fvtt']);
 
@@ -19,7 +19,6 @@ function copy5etScripts() {
   try {
     fs.ensureDirSync(target5etDir);
     fs.copySync(mirrorJsDir, target5etDir, {overwrite: true});
-    console.log(`已复制 5etools 脚本: ${mirrorJsDir} -> ${target5etDir}`);
   } catch (error) {
     console.error('复制 5etools 脚本失败:', error.message);
     process.exit(1);
@@ -41,12 +40,15 @@ function loadRules() {
     process.exit(1);
   }
 
-  const ruleMap = new Map();
+  const normalizedRules = [];
+  const seenLines = new Set();
 
   rules.forEach((rule, index) => {
     const line = normalizeLine(rule?.line);
     const mode = rule?.mode;
     const file = rule?.file || '';
+    const rewrite = !!rule?.rewrite;
+    const bundle = typeof rule?.bundle === 'string' ? rule.bundle : '';
 
     if (!line) {
       console.error(`patch/index.json 第 ${index + 1} 项缺少 line。`);
@@ -58,28 +60,49 @@ function loadRules() {
       process.exit(1);
     }
 
-    if (ruleMap.has(line)) {
+    if (seenLines.has(line)) {
       console.error(`patch/index.json 存在重复 line: ${line}`);
       process.exit(1);
     }
 
-    ruleMap.set(line, {
+    seenLines.add(line);
+    normalizedRules.push({
       line,
       mode,
       file,
+      rewrite,
+      bundle,
     });
   });
 
-  console.log(`成功读取 patch/index.json，共 ${ruleMap.size} 条规则`);
-  return ruleMap;
+  return normalizedRules;
 }
 
-function getSegments(lines, ruleMap) {
+function getSegments(lines, rules) {
+  const ruleLookup = new Map(rules.map(rule => [rule.line, rule]));
+  const ruleIndexLookup = new Map(rules.map((rule, index) => [rule.line, index]));
   const matchedStarts = [];
+  let nextRuleIndex = 0;
 
   lines.forEach((line, index) => {
-    const matchedRule = ruleMap.get(normalizeLine(line));
+    const normalizedLine = normalizeLine(line);
+    if (!normalizedLine) return;
+
+    const matchedRule = ruleLookup.get(normalizedLine);
     if (!matchedRule) return;
+
+    const foundRuleIndex = ruleIndexLookup.get(normalizedLine);
+    if (foundRuleIndex == null) return;
+
+    if (foundRuleIndex < nextRuleIndex) {
+      const expectedRule = rules[nextRuleIndex];
+      console.warn(
+        `规则顺序匹配失败: line ${index + 1} 命中 "${normalizedLine.substring(0, 80)}"` +
+        `${expectedRule ? `，期望下一个规则是 "${expectedRule.line.substring(0, 80)}"` : '，但规则已经提前耗尽'}`,
+      );
+    }
+
+    nextRuleIndex = foundRuleIndex + 1;
 
     matchedStarts.push({
       lineIndex: index,
@@ -156,31 +179,19 @@ function writeSegments(segments) {
       includeInBundle: segment.kind === 'vendor' || segment.mode === 'fvtt',
     });
 
-    if (segment.kind === 'vendor') {
-      console.log(`Created vendor segment: ${outputFilePath}`);
-      return;
-    }
-
-    if (segment.mode === 'fvtt') {
-      console.log(`Created fvtt segment: ${outputFilePath} -> line=${segment.line.substring(0, 80)}`);
-      return;
-    }
-
-    console.log(`Skipped non-fvtt segment: mode=${segment.mode}, file=${segment.file}, line=${segment.line.substring(0, 80)}`);
+    void outputFilePath;
   });
 
   fs.writeJsonSync(splitManifestPath, manifestEntries, {spaces: 2});
-  console.log(`已写入分块清单: ${splitManifestPath}`);
-  console.log(`Splitting complete. Total segments: ${segments.length}`);
 }
 
 function main() {
   copy5etScripts();
 
-  const ruleMap = loadRules();
+  const rules = loadRules();
   const fileContent = fs.readFileSync(originalFilePath, 'utf8');
   const lines = fileContent.split('\n');
-  const segments = getSegments(lines, ruleMap);
+  const segments = getSegments(lines, rules);
 
   writeSegments(segments);
 }

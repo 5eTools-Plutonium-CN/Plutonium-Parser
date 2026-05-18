@@ -5,9 +5,9 @@ const {execFileSync} = require('child_process');
 const PROJECT_ROOT = path.resolve(__dirname, '..');
 const splitScriptPath = path.join(PROJECT_ROOT, 'scripts/split-script.js');
 const checkOrderScriptPath = path.join(PROJECT_ROOT, 'scripts/check-bundle-order.js');
-const importFilePath = path.join(PROJECT_ROOT, 'patch/import.js');
+const patchIndexPath = path.join(PROJECT_ROOT, 'patch/index.json');
 const splitedDir = path.join(PROJECT_ROOT, 'plutonium-cn/js/splited');
-const splitManifestPath = path.join(splitedDir, 'manifest.json');
+const splitManifestPath = path.join(PROJECT_ROOT, 'patch/manifest.json');
 const targetBundlePath = path.join(PROJECT_ROOT, 'plutonium-cn/js/Bundle.js');
 
 function getImportStatements(importContent) {
@@ -114,12 +114,22 @@ function loadManifestEntries() {
   return [...entries].sort((a, b) => a.order - b.order);
 }
 
+function loadRewriteRules() {
+  const rules = fs.readJsonSync(patchIndexPath, {throws: false});
+  if (!Array.isArray(rules)) {
+    throw new Error(`patch/index.json 格式错误: ${patchIndexPath}`);
+  }
+
+  return rules.filter(rule => rule?.rewrite && typeof rule?.bundle === 'string' && rule.bundle.trim());
+}
+
 function main() {
   console.log('执行 split-script.js ...');
   execFileSync(process.execPath, [splitScriptPath], {stdio: 'inherit'});
 
-  const importContent = fs.readFileSync(importFilePath, 'utf8');
-  const importedIdentifiers = getImportedIdentifiers(importContent);
+  const rewriteRules = loadRewriteRules();
+  const bundleRewriteBlock = rewriteRules.map(rule => rule.bundle.trimEnd()).join('\n');
+  const importedIdentifiers = getImportedIdentifiers(bundleRewriteBlock);
   const manifestEntries = loadManifestEntries();
 
   const vendorEntry = manifestEntries.find(entry => entry.kind === 'vendor');
@@ -144,7 +154,7 @@ function main() {
 
   const outputSections = [
     vendorContent,
-    importContent.trim(),
+    bundleRewriteBlock.trim(),
     ...fvttContents,
   ].filter(Boolean);
 

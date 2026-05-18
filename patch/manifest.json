@@ -1,0 +1,506 @@
+[
+  {
+    "order": 1,
+    "outputFileName": "part_1.js",
+    "kind": "vendor",
+    "mode": "vendor",
+    "file": "Bundle.vendor.js",
+    "line": "",
+    "includeInBundle": true
+  },
+  {
+    "order": 2,
+    "outputFileName": null,
+    "kind": "rule",
+    "mode": "5et",
+    "file": "5et/parser.js",
+    "line": "globalThis.Parser = {};",
+    "includeInBundle": false
+  },
+  {
+    "order": 3,
+    "outputFileName": null,
+    "kind": "rule",
+    "mode": "5et",
+    "file": "5et/utils.js",
+    "line": "globalThis.IS_DEPLOYED = undefined;",
+    "includeInBundle": false
+  },
+  {
+    "order": 4,
+    "outputFileName": null,
+    "kind": "rule",
+    "mode": "5et",
+    "file": "5et/utils-ui.js",
+    "line": "class Prx {",
+    "includeInBundle": false
+  },
+  {
+    "order": 5,
+    "outputFileName": null,
+    "kind": "rule",
+    "mode": "5et",
+    "file": "5et/utils-changelog.js",
+    "line": "let UtilsChangelog$1 = class UtilsChangelog {",
+    "includeInBundle": false
+  },
+  {
+    "order": 6,
+    "outputFileName": null,
+    "kind": "rule",
+    "mode": "5et",
+    "file": "5et/render.js",
+    "line": "globalThis.Renderer = function () {",
+    "includeInBundle": false
+  },
+  {
+    "order": 7,
+    "outputFileName": null,
+    "kind": "rule",
+    "mode": "5et",
+    "file": "5et/render-dice.js",
+    "line": "Renderer.dice = class {",
+    "includeInBundle": false
+  },
+  {
+    "order": 8,
+    "outputFileName": null,
+    "kind": "rule",
+    "mode": "5et",
+    "file": "5et/render-markdown.js",
+    "line": "let RendererMarkdown$1 = class RendererMarkdown {",
+    "includeInBundle": false
+  },
+  {
+    "order": 9,
+    "outputFileName": null,
+    "kind": "rule",
+    "mode": "5et",
+    "file": "5et/hist.js",
+    "line": "let Hist$1 = class Hist {",
+    "includeInBundle": false
+  },
+  {
+    "order": 10,
+    "outputFileName": null,
+    "kind": "rule",
+    "mode": "5et",
+    "file": "5et/filter/filter-constants.js",
+    "line": "const SUB_HASH_PREFIX_LENGTH = 4;",
+    "includeInBundle": false
+  },
+  {
+    "order": 11,
+    "outputFileName": null,
+    "kind": "rule",
+    "mode": "5et",
+    "file": "5et/utils-blocklist/utils-blocklist.js",
+    "line": "class UtilsBlocklist {",
+    "includeInBundle": false
+  },
+  {
+    "order": 12,
+    "outputFileName": null,
+    "kind": "rule",
+    "mode": "5et",
+    "file": "5et/filter.js",
+    "line": "globalThis.FILTER_BOX_EVNT_VALCHANGE = EVNT_VALCHANGE;",
+    "includeInBundle": false
+  },
+  {
+    "order": 13,
+    "outputFileName": null,
+    "kind": "rule",
+    "mode": "5et",
+    "file": "5et/filter-classes.js",
+    "line": "let PageFilterClassesBase$1 = class PageFilterClassesBase extends PageFilterBase {",
+    "includeInBundle": false
+  },
+  {
+    "order": 14,
+    "outputFileName": null,
+    "kind": "rule",
+    "mode": "5et",
+    "file": "5et/blocklist-ui.js",
+    "line": "let BlocklistUtil$1 = class BlocklistUtil {",
+    "includeInBundle": false
+  },
+  {
+    "order": 15,
+    "outputFileName": null,
+    "kind": "rule",
+    "mode": "5et",
+    "file": "5et/filter-actions.js",
+    "line": "let PageFilterActions$1 = class PageFilterActions extends PageFilterBase {",
+    "includeInBundle": false
+  },
+  {
+    "order": 16,
+    "outputFileName": null,
+    "kind": "rule",
+    "mode": "5et",
+    "file": "5et/filter-backgrounds.js",
+    "line": "let PageFilterBackgrounds$1 = class PageFilterBackgrounds extends PageFilterBase {",
+    "includeInBundle": false
+  },
+  {
+    "order": 17,
+    "outputFileName": null,
+    "kind": "rule",
+    "mode": "5et",
+    "file": "5et/filter-bastions.js",
+    "line": "let PageFilterBastions$1 = class PageFilterBastions extends PageFilterBase {",
+    "includeInBundle": false
+  },
+  {
+    "order": 18,
+    "outputFileName": null,
+    "kind": "rule",
+    "mode": "5et",
+    "file": "5et/filter-bestiary.js",
+    "line": "let PageFilterBestiary$1 = class PageFilterBestiary extends PageFilterBase {",
+    "includeInBundle": false
+  },
+  {
+    "order": 19,
+    "outputFileName": null,
+    "kind": "rule",
+    "mode": "5et",
+    "file": "5et/filter-charcreationoptions.js",
+    "line": "let PageFilterCharCreationOptions$1 = class PageFilterCharCreationOptions extends PageFilterBase {",
+    "includeInBundle": false
+  },
+  {
+    "order": 20,
+    "outputFileName": null,
+    "kind": "rule",
+    "mode": "5et",
+    "file": "5et/filter-common.js",
+    "line": "let FilterCommon$1 = class FilterCommon {",
+    "includeInBundle": false
+  },
+  {
+    "order": 21,
+    "outputFileName": null,
+    "kind": "rule",
+    "mode": "5et",
+    "file": "5et/filter-conditionsdiseases.js",
+    "line": "let PageFilterConditionsDiseases$1 = class PageFilterConditionsDiseases extends PageFilterBase {",
+    "includeInBundle": false
+  },
+  {
+    "order": 22,
+    "outputFileName": null,
+    "kind": "rule",
+    "mode": "5et",
+    "file": "5et/filter-cultsboons.js",
+    "line": "let PageFilterCultsBoons$1 = class PageFilterCultsBoons extends PageFilterBase {",
+    "includeInBundle": false
+  },
+  {
+    "order": 23,
+    "outputFileName": null,
+    "kind": "rule",
+    "mode": "5et",
+    "file": "5et/filter-decks.js",
+    "line": "let PageFilterDecks$1 = class PageFilterDecks extends PageFilterBase {",
+    "includeInBundle": false
+  },
+  {
+    "order": 24,
+    "outputFileName": null,
+    "kind": "rule",
+    "mode": "5et",
+    "file": "5et/filter-deities.js",
+    "line": "let PageFilterDeities$1 = class PageFilterDeities extends PageFilterBase {",
+    "includeInBundle": false
+  },
+  {
+    "order": 25,
+    "outputFileName": null,
+    "kind": "rule",
+    "mode": "5et",
+    "file": "5et/filter-feats.js",
+    "line": "let PageFilterFeats$1 = class PageFilterFeats extends PageFilterBase {",
+    "includeInBundle": false
+  },
+  {
+    "order": 26,
+    "outputFileName": null,
+    "kind": "rule",
+    "mode": "5et",
+    "file": "5et/filter-items.js",
+    "line": "class PageFilterEquipment extends PageFilterBase {",
+    "includeInBundle": false
+  },
+  {
+    "order": 27,
+    "outputFileName": null,
+    "kind": "rule",
+    "mode": "5et",
+    "file": "5et/filter-languages.js",
+    "line": "let PageFilterLanguages$1 = class PageFilterLanguages extends PageFilterBase {",
+    "includeInBundle": false
+  },
+  {
+    "order": 28,
+    "outputFileName": null,
+    "kind": "rule",
+    "mode": "5et",
+    "file": "5et/filter-objects.js",
+    "line": "let PageFilterObjects$1 = class PageFilterObjects extends PageFilterBase {",
+    "includeInBundle": false
+  },
+  {
+    "order": 29,
+    "outputFileName": null,
+    "kind": "rule",
+    "mode": "5et",
+    "file": "5et/filter-optionalfeatures.js",
+    "line": "let PageFilterOptionalFeatures$1 = class PageFilterOptionalFeatures extends PageFilterBase {",
+    "includeInBundle": false
+  },
+  {
+    "order": 30,
+    "outputFileName": null,
+    "kind": "rule",
+    "mode": "5et",
+    "file": "5et/filter-psionics.js",
+    "line": "let PageFilterPsionics$1 = class PageFilterPsionics extends PageFilterBase {",
+    "includeInBundle": false
+  },
+  {
+    "order": 31,
+    "outputFileName": null,
+    "kind": "rule",
+    "mode": "5et",
+    "file": "5et/filter-races.js",
+    "line": "let PageFilterRaces$1 = class PageFilterRaces extends PageFilterBase {",
+    "includeInBundle": false
+  },
+  {
+    "order": 32,
+    "outputFileName": null,
+    "kind": "rule",
+    "mode": "5et",
+    "file": "5et/filter-recipes.js",
+    "line": "let PageFilterRecipes$1 = class PageFilterRecipes extends PageFilterBase {",
+    "includeInBundle": false
+  },
+  {
+    "order": 33,
+    "outputFileName": null,
+    "kind": "rule",
+    "mode": "5et",
+    "file": "5et/filter-rewards.js",
+    "line": "let PageFilterRewards$1 = class PageFilterRewards extends PageFilterBase {",
+    "includeInBundle": false
+  },
+  {
+    "order": 34,
+    "outputFileName": null,
+    "kind": "rule",
+    "mode": "5et",
+    "file": "5et/filter-spells.js",
+    "line": "class VariantClassFilter extends Filter {",
+    "includeInBundle": false
+  },
+  {
+    "order": 35,
+    "outputFileName": null,
+    "kind": "rule",
+    "mode": "5et",
+    "file": "5et/filter-tables.js",
+    "line": "let PageFilterTables$1 = class PageFilterTables extends PageFilterBase {",
+    "includeInBundle": false
+  },
+  {
+    "order": 36,
+    "outputFileName": null,
+    "kind": "rule",
+    "mode": "5et",
+    "file": "5et/filter-trapshazards.js",
+    "line": "let PageFilterTrapsHazards$1 = class PageFilterTrapsHazards extends PageFilterBase {",
+    "includeInBundle": false
+  },
+  {
+    "order": 37,
+    "outputFileName": null,
+    "kind": "rule",
+    "mode": "5et",
+    "file": "5et/filter-variantrules.js",
+    "line": "let PageFilterVariantRules$1 = class PageFilterVariantRules extends PageFilterBase {",
+    "includeInBundle": false
+  },
+  {
+    "order": 38,
+    "outputFileName": null,
+    "kind": "rule",
+    "mode": "5et",
+    "file": "5et/filter-vehicles.js",
+    "line": "let PageFilterVehicles$1 = class PageFilterVehicles extends PageFilterBase {",
+    "includeInBundle": false
+  },
+  {
+    "order": 39,
+    "outputFileName": null,
+    "kind": "rule",
+    "mode": "5et",
+    "file": "5et/list2.js",
+    "line": "class ListHelpers {",
+    "includeInBundle": false
+  },
+  {
+    "order": 40,
+    "outputFileName": null,
+    "kind": "rule",
+    "mode": "5et",
+    "file": "5et/foundry/foundry-utils.js",
+    "line": "class UtilsFoundryItem {",
+    "includeInBundle": false
+  },
+  {
+    "order": 41,
+    "outputFileName": null,
+    "kind": "rule",
+    "mode": "5et",
+    "file": "5et/utils-brew/utils-brew-content-migrator.js",
+    "line": "class BrewDocContentMigrator {",
+    "includeInBundle": false
+  },
+  {
+    "order": 42,
+    "outputFileName": null,
+    "kind": "rule",
+    "mode": "5et",
+    "file": "5et/utils-dataloader.js",
+    "line": "class _DataLoaderConst {",
+    "includeInBundle": false
+  },
+  {
+    "order": 43,
+    "outputFileName": null,
+    "kind": "rule",
+    "mode": "shared",
+    "file": "shared/SharedConsts.js",
+    "line": "class SharedConsts {",
+    "includeInBundle": false
+  },
+  {
+    "order": 44,
+    "outputFileName": "fvtt/util-foundry.js",
+    "kind": "rule",
+    "mode": "fvtt",
+    "file": "fvtt/util-foundry.js",
+    "line": "class Util {",
+    "includeInBundle": true
+  },
+  {
+    "order": 45,
+    "outputFileName": null,
+    "kind": "rule",
+    "mode": "shared",
+    "file": "shared/SharedUtilVersions.js",
+    "line": "class SharedUtilVersions {",
+    "includeInBundle": false
+  },
+  {
+    "order": 46,
+    "outputFileName": "fvtt/util-versions.js",
+    "kind": "rule",
+    "mode": "fvtt",
+    "file": "fvtt/util-versions.js",
+    "line": "class UtilVersions {",
+    "includeInBundle": true
+  },
+  {
+    "order": 47,
+    "outputFileName": null,
+    "kind": "rule",
+    "mode": "art-js",
+    "file": "art-js/Const.js",
+    "line": "class Const {",
+    "includeInBundle": false
+  },
+  {
+    "order": 48,
+    "outputFileName": null,
+    "kind": "rule",
+    "mode": "art-js",
+    "file": "art-js/Util.js",
+    "line": "let SortUtil$1 = class SortUtil {",
+    "includeInBundle": false
+  },
+  {
+    "order": 49,
+    "outputFileName": null,
+    "kind": "rule",
+    "mode": "art-js",
+    "file": "art-js/DownloadHelper.js",
+    "line": "class DownloadHelper {",
+    "includeInBundle": false
+  },
+  {
+    "order": 50,
+    "outputFileName": null,
+    "kind": "rule",
+    "mode": "art-js",
+    "file": "art-js/ArtBrowser.js",
+    "line": "class ArtBrowser {",
+    "includeInBundle": false
+  },
+  {
+    "order": 51,
+    "outputFileName": "fvtt/art-browser.js",
+    "kind": "rule",
+    "mode": "fvtt",
+    "file": "fvtt/art-browser.js",
+    "line": "const BASE_TITLE = \"Art Browser\";",
+    "includeInBundle": true
+  },
+  {
+    "order": 52,
+    "outputFileName": "fvtt/util-handlebars.js",
+    "kind": "rule",
+    "mode": "fvtt",
+    "file": "fvtt/util-handlebars.js",
+    "line": "class UtilHandlebars {",
+    "includeInBundle": true
+  },
+  {
+    "order": 53,
+    "outputFileName": null,
+    "kind": "rule",
+    "mode": "5et",
+    "file": "5et/utils/utils-additionalspells.js",
+    "line": "class UtilsAdditionalSpells {",
+    "includeInBundle": false
+  },
+  {
+    "order": 54,
+    "outputFileName": "fvtt/data-primer-additionalspells.js",
+    "kind": "rule",
+    "mode": "fvtt",
+    "file": "fvtt/data-primer-additionalspells.js",
+    "line": "class DataPrimerAdditionalSpells extends DataPrimerBase {",
+    "includeInBundle": true
+  },
+  {
+    "order": 55,
+    "outputFileName": null,
+    "kind": "rule",
+    "mode": "5et",
+    "file": "5et/lootgen/lootgen-output.js",
+    "line": "const TOOLTIP_NOTHING = `Failed to generate a result! This is normally due to all potential matches being filtered out. You may want to adjust your filters to be more permissive.`;",
+    "includeInBundle": false
+  },
+  {
+    "order": 56,
+    "outputFileName": "fvtt/lootgen-fvtt.js",
+    "kind": "rule",
+    "mode": "fvtt",
+    "file": "fvtt/lootgen-fvtt.js",
+    "line": "class UtilImporter {",
+    "includeInBundle": true
+  }
+]
