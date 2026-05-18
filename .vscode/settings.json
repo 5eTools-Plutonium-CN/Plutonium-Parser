@@ -1,0 +1,8 @@
+{
+    "i18n-ally.localesPaths": [
+        "plu/lang",
+        "plutonium/lang",
+        "plutonium-cn/lang",
+        "plu/plutonium/lang"
+    ]
+}
