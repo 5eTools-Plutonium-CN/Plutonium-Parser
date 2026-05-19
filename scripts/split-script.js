@@ -113,7 +113,6 @@ function getSegments(lines, rules) {
   if (!matchedStarts.length) {
     return [
       {
-        kind: 'vendor',
         mode: 'vendor',
         file: 'Bundle.vendor.js',
         line: '',
@@ -126,7 +125,6 @@ function getSegments(lines, rules) {
 
   if (matchedStarts[0].lineIndex > 0) {
     segments.push({
-      kind: 'vendor',
       mode: 'vendor',
       file: 'Bundle.vendor.js',
       line: '',
@@ -137,7 +135,6 @@ function getSegments(lines, rules) {
   matchedStarts.forEach((startMeta, index) => {
     const endIndex = matchedStarts[index + 1]?.lineIndex ?? lines.length;
     segments.push({
-      kind: 'rule',
       mode: startMeta.rule.mode,
       file: startMeta.rule.file,
       line: startMeta.rule.line,
@@ -158,8 +155,8 @@ function writeSegments(segments) {
     let outputFileName = null;
     let outputFilePath = null;
 
-    if (segment.kind === 'vendor') {
-      outputFileName = 'part_1.js';
+    if (segment.mode === 'vendor') {
+      outputFileName = 'vendor.js';
       outputFilePath = path.join(outputDir, outputFileName);
       fs.writeFileSync(outputFilePath, segment.lines.join('\n'));
     } else if (segment.mode === 'fvtt') {
@@ -172,11 +169,10 @@ function writeSegments(segments) {
     manifestEntries.push({
       order: index + 1,
       outputFileName,
-      kind: segment.kind,
       mode: segment.mode,
       file: segment.file,
       line: segment.line,
-      includeInBundle: segment.kind === 'vendor' || segment.mode === 'fvtt',
+      includeInBundle: segment.mode === 'vendor' || segment.mode === 'fvtt',
     });
 
     void outputFilePath;

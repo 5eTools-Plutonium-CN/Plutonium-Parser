@@ -120,43 +120,52 @@ function loadRewriteRules() {
     throw new Error(`patch/index.json 格式错误: ${patchIndexPath}`);
   }
 
-  return rules.filter(rule => rule?.rewrite && typeof rule?.bundle === 'string' && rule.bundle.trim());
+  return rules;
 }
 
 function main() {
   console.log('执行 split-script.js ...');
   execFileSync(process.execPath, [splitScriptPath], {stdio: 'inherit'});
 
-  const rewriteRules = loadRewriteRules();
-  const bundleRewriteBlock = rewriteRules.map(rule => rule.bundle.trimEnd()).join('\n');
+  const rules = loadRewriteRules();
+  const ruleByLine = new Map(
+    rules
+      .filter(rule => rule?.line)
+      .map(rule => [rule.line, rule]),
+  );
+  const bundleRewriteBlock = rules
+    .filter(rule => rule?.rewrite && typeof rule?.bundle === 'string' && rule.bundle.trim())
+    .map(rule => rule.bundle.trimEnd())
+    .join('\n');
   const importedIdentifiers = getImportedIdentifiers(bundleRewriteBlock);
   const manifestEntries = loadManifestEntries();
+  const outputSections = manifestEntries.map(entry => {
+    if (entry.mode === 'vendor') {
+      if (!entry.outputFileName) {
+        throw new Error('vendor 分块缺少输出文件名。');
+      }
 
-  const vendorEntry = manifestEntries.find(entry => entry.kind === 'vendor');
-  if (!vendorEntry) {
-    throw new Error('未找到 vendor 分块。');
-  }
+      return fs.readFileSync(path.join(splitedDir, entry.outputFileName), 'utf8').trimEnd();
+    }
 
-  if (!vendorEntry.outputFileName) {
-    throw new Error('vendor 分块缺少输出文件名。');
-  }
+    if (entry.mode === 'fvtt') {
+      if (!entry.outputFileName) {
+        throw new Error(`fvtt 分块缺少输出文件名: ${entry.line || entry.file}`);
+      }
 
-  const vendorContent = fs.readFileSync(path.join(splitedDir, vendorEntry.outputFileName), 'utf8').trimEnd();
-
-  const fvttContents = manifestEntries
-    .filter(entry => entry.mode === 'fvtt' && entry.outputFileName)
-    .map(entry => {
       const filePath = path.join(splitedDir, entry.outputFileName);
       const content = fs.readFileSync(filePath, 'utf8').trimEnd();
       console.log(`保留 fvtt 分块: ${entry.outputFileName} -> ${entry.file}`);
       return rewriteImportedSuffixedRefs(content, importedIdentifiers);
-    });
+    }
 
-  const outputSections = [
-    vendorContent,
-    bundleRewriteBlock.trim(),
-    ...fvttContents,
-  ].filter(Boolean);
+    const rule = ruleByLine.get(entry.line);
+    if (rule?.rewrite && typeof rule.bundle === 'string' && rule.bundle.trim()) {
+      return rule.bundle.trimEnd();
+    }
+
+    return '';
+  }).filter(Boolean);
 
   const outputContent = `${outputSections.join('\n\n')}\n`;
   fs.writeFileSync(targetBundlePath, outputContent);

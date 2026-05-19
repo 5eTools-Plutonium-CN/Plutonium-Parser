@@ -1,8 +1,7 @@
 [
   {
     "order": 1,
-    "outputFileName": "part_1.js",
-    "kind": "vendor",
+    "outputFileName": "vendor.js",
     "mode": "vendor",
     "file": "Bundle.vendor.js",
     "line": "",
@@ -11,7 +10,6 @@
   {
     "order": 2,
     "outputFileName": null,
-    "kind": "rule",
     "mode": "5et",
     "file": "5et/parser.js",
     "line": "globalThis.Parser = {};",
@@ -20,7 +18,6 @@
   {
     "order": 3,
     "outputFileName": null,
-    "kind": "rule",
     "mode": "5et",
     "file": "5et/utils.js",
     "line": "globalThis.IS_DEPLOYED = undefined;",
@@ -29,7 +26,6 @@
   {
     "order": 4,
     "outputFileName": null,
-    "kind": "rule",
     "mode": "5et",
     "file": "5et/utils-ui.js",
     "line": "class Prx {",
@@ -38,7 +34,6 @@
   {
     "order": 5,
     "outputFileName": null,
-    "kind": "rule",
     "mode": "5et",
     "file": "5et/utils-changelog.js",
     "line": "let UtilsChangelog$1 = class UtilsChangelog {",
@@ -47,7 +42,6 @@
   {
     "order": 6,
     "outputFileName": null,
-    "kind": "rule",
     "mode": "5et",
     "file": "5et/render.js",
     "line": "globalThis.Renderer = function () {",
@@ -56,7 +50,6 @@
   {
     "order": 7,
     "outputFileName": null,
-    "kind": "rule",
     "mode": "5et",
     "file": "5et/render-dice.js",
     "line": "Renderer.dice = class {",
@@ -65,7 +58,6 @@
   {
     "order": 8,
     "outputFileName": null,
-    "kind": "rule",
     "mode": "5et",
     "file": "5et/render-markdown.js",
     "line": "let RendererMarkdown$1 = class RendererMarkdown {",
@@ -74,7 +66,6 @@
   {
     "order": 9,
     "outputFileName": null,
-    "kind": "rule",
     "mode": "5et",
     "file": "5et/hist.js",
     "line": "let Hist$1 = class Hist {",
@@ -83,7 +74,6 @@
   {
     "order": 10,
     "outputFileName": null,
-    "kind": "rule",
     "mode": "5et",
     "file": "5et/filter/filter-constants.js",
     "line": "const SUB_HASH_PREFIX_LENGTH = 4;",
@@ -92,7 +82,6 @@
   {
     "order": 11,
     "outputFileName": null,
-    "kind": "rule",
     "mode": "5et",
     "file": "5et/utils-blocklist/utils-blocklist.js",
     "line": "class UtilsBlocklist {",
@@ -101,7 +90,6 @@
   {
     "order": 12,
     "outputFileName": null,
-    "kind": "rule",
     "mode": "5et",
     "file": "5et/filter.js",
     "line": "globalThis.FILTER_BOX_EVNT_VALCHANGE = EVNT_VALCHANGE;",
@@ -110,7 +98,6 @@
   {
     "order": 13,
     "outputFileName": null,
-    "kind": "rule",
     "mode": "5et",
     "file": "5et/filter-classes.js",
     "line": "let PageFilterClassesBase$1 = class PageFilterClassesBase extends PageFilterBase {",
@@ -119,388 +106,785 @@
   {
     "order": 14,
     "outputFileName": null,
-    "kind": "rule",
+    "mode": "5et",
+    "file": "5et/filter-classes-raw.js",
+    "line": "class PageFilterClassesRaw extends PageFilterClassesBase {",
+    "includeInBundle": false
+  },
+  {
+    "order": 15,
+    "outputFileName": null,
     "mode": "5et",
     "file": "5et/blocklist-ui.js",
     "line": "let BlocklistUtil$1 = class BlocklistUtil {",
     "includeInBundle": false
   },
   {
-    "order": 15,
+    "order": 16,
     "outputFileName": null,
-    "kind": "rule",
     "mode": "5et",
     "file": "5et/filter-actions.js",
     "line": "let PageFilterActions$1 = class PageFilterActions extends PageFilterBase {",
     "includeInBundle": false
   },
   {
-    "order": 16,
+    "order": 17,
     "outputFileName": null,
-    "kind": "rule",
     "mode": "5et",
     "file": "5et/filter-backgrounds.js",
     "line": "let PageFilterBackgrounds$1 = class PageFilterBackgrounds extends PageFilterBase {",
     "includeInBundle": false
   },
   {
-    "order": 17,
+    "order": 18,
     "outputFileName": null,
-    "kind": "rule",
     "mode": "5et",
     "file": "5et/filter-bastions.js",
     "line": "let PageFilterBastions$1 = class PageFilterBastions extends PageFilterBase {",
     "includeInBundle": false
   },
   {
-    "order": 18,
+    "order": 19,
     "outputFileName": null,
-    "kind": "rule",
     "mode": "5et",
     "file": "5et/filter-bestiary.js",
     "line": "let PageFilterBestiary$1 = class PageFilterBestiary extends PageFilterBase {",
     "includeInBundle": false
   },
   {
-    "order": 19,
+    "order": 20,
     "outputFileName": null,
-    "kind": "rule",
     "mode": "5et",
     "file": "5et/filter-charcreationoptions.js",
     "line": "let PageFilterCharCreationOptions$1 = class PageFilterCharCreationOptions extends PageFilterBase {",
     "includeInBundle": false
   },
   {
-    "order": 20,
+    "order": 21,
     "outputFileName": null,
-    "kind": "rule",
     "mode": "5et",
     "file": "5et/filter-common.js",
     "line": "let FilterCommon$1 = class FilterCommon {",
     "includeInBundle": false
   },
   {
-    "order": 21,
+    "order": 22,
     "outputFileName": null,
-    "kind": "rule",
     "mode": "5et",
     "file": "5et/filter-conditionsdiseases.js",
     "line": "let PageFilterConditionsDiseases$1 = class PageFilterConditionsDiseases extends PageFilterBase {",
     "includeInBundle": false
   },
   {
-    "order": 22,
+    "order": 23,
     "outputFileName": null,
-    "kind": "rule",
     "mode": "5et",
     "file": "5et/filter-cultsboons.js",
     "line": "let PageFilterCultsBoons$1 = class PageFilterCultsBoons extends PageFilterBase {",
     "includeInBundle": false
   },
   {
-    "order": 23,
+    "order": 24,
     "outputFileName": null,
-    "kind": "rule",
     "mode": "5et",
     "file": "5et/filter-decks.js",
     "line": "let PageFilterDecks$1 = class PageFilterDecks extends PageFilterBase {",
     "includeInBundle": false
   },
   {
-    "order": 24,
+    "order": 25,
     "outputFileName": null,
-    "kind": "rule",
     "mode": "5et",
     "file": "5et/filter-deities.js",
     "line": "let PageFilterDeities$1 = class PageFilterDeities extends PageFilterBase {",
     "includeInBundle": false
   },
   {
-    "order": 25,
+    "order": 26,
     "outputFileName": null,
-    "kind": "rule",
     "mode": "5et",
     "file": "5et/filter-feats.js",
     "line": "let PageFilterFeats$1 = class PageFilterFeats extends PageFilterBase {",
     "includeInBundle": false
   },
   {
-    "order": 26,
+    "order": 27,
     "outputFileName": null,
-    "kind": "rule",
     "mode": "5et",
     "file": "5et/filter-items.js",
     "line": "class PageFilterEquipment extends PageFilterBase {",
     "includeInBundle": false
   },
   {
-    "order": 27,
+    "order": 28,
     "outputFileName": null,
-    "kind": "rule",
     "mode": "5et",
     "file": "5et/filter-languages.js",
     "line": "let PageFilterLanguages$1 = class PageFilterLanguages extends PageFilterBase {",
     "includeInBundle": false
   },
   {
-    "order": 28,
+    "order": 29,
     "outputFileName": null,
-    "kind": "rule",
     "mode": "5et",
     "file": "5et/filter-objects.js",
     "line": "let PageFilterObjects$1 = class PageFilterObjects extends PageFilterBase {",
     "includeInBundle": false
   },
   {
-    "order": 29,
+    "order": 30,
     "outputFileName": null,
-    "kind": "rule",
     "mode": "5et",
     "file": "5et/filter-optionalfeatures.js",
     "line": "let PageFilterOptionalFeatures$1 = class PageFilterOptionalFeatures extends PageFilterBase {",
     "includeInBundle": false
   },
   {
-    "order": 30,
+    "order": 31,
     "outputFileName": null,
-    "kind": "rule",
     "mode": "5et",
     "file": "5et/filter-psionics.js",
     "line": "let PageFilterPsionics$1 = class PageFilterPsionics extends PageFilterBase {",
     "includeInBundle": false
   },
   {
-    "order": 31,
+    "order": 32,
     "outputFileName": null,
-    "kind": "rule",
     "mode": "5et",
     "file": "5et/filter-races.js",
     "line": "let PageFilterRaces$1 = class PageFilterRaces extends PageFilterBase {",
     "includeInBundle": false
   },
   {
-    "order": 32,
+    "order": 33,
     "outputFileName": null,
-    "kind": "rule",
     "mode": "5et",
     "file": "5et/filter-recipes.js",
     "line": "let PageFilterRecipes$1 = class PageFilterRecipes extends PageFilterBase {",
     "includeInBundle": false
   },
   {
-    "order": 33,
+    "order": 34,
     "outputFileName": null,
-    "kind": "rule",
     "mode": "5et",
     "file": "5et/filter-rewards.js",
     "line": "let PageFilterRewards$1 = class PageFilterRewards extends PageFilterBase {",
     "includeInBundle": false
   },
   {
-    "order": 34,
+    "order": 35,
     "outputFileName": null,
-    "kind": "rule",
     "mode": "5et",
     "file": "5et/filter-spells.js",
     "line": "class VariantClassFilter extends Filter {",
     "includeInBundle": false
   },
   {
-    "order": 35,
+    "order": 36,
     "outputFileName": null,
-    "kind": "rule",
     "mode": "5et",
     "file": "5et/filter-tables.js",
     "line": "let PageFilterTables$1 = class PageFilterTables extends PageFilterBase {",
     "includeInBundle": false
   },
   {
-    "order": 36,
+    "order": 37,
     "outputFileName": null,
-    "kind": "rule",
     "mode": "5et",
     "file": "5et/filter-trapshazards.js",
     "line": "let PageFilterTrapsHazards$1 = class PageFilterTrapsHazards extends PageFilterBase {",
     "includeInBundle": false
   },
   {
-    "order": 37,
+    "order": 38,
     "outputFileName": null,
-    "kind": "rule",
     "mode": "5et",
     "file": "5et/filter-variantrules.js",
     "line": "let PageFilterVariantRules$1 = class PageFilterVariantRules extends PageFilterBase {",
     "includeInBundle": false
   },
   {
-    "order": 38,
+    "order": 39,
     "outputFileName": null,
-    "kind": "rule",
     "mode": "5et",
     "file": "5et/filter-vehicles.js",
     "line": "let PageFilterVehicles$1 = class PageFilterVehicles extends PageFilterBase {",
     "includeInBundle": false
   },
   {
-    "order": 39,
+    "order": 40,
     "outputFileName": null,
-    "kind": "rule",
     "mode": "5et",
     "file": "5et/list2.js",
     "line": "class ListHelpers {",
     "includeInBundle": false
   },
   {
-    "order": 40,
+    "order": 41,
     "outputFileName": null,
-    "kind": "rule",
     "mode": "5et",
     "file": "5et/foundry/foundry-utils.js",
     "line": "class UtilsFoundryItem {",
     "includeInBundle": false
   },
   {
-    "order": 41,
+    "order": 42,
     "outputFileName": null,
-    "kind": "rule",
     "mode": "5et",
     "file": "5et/utils-brew/utils-brew-content-migrator.js",
     "line": "class BrewDocContentMigrator {",
     "includeInBundle": false
   },
   {
-    "order": 42,
+    "order": 43,
     "outputFileName": null,
-    "kind": "rule",
+    "mode": "5et",
+    "file": "5et/consts.js",
+    "line": "const SITE_STYLE__CLASSIC = \"classic\";",
+    "includeInBundle": false
+  },
+  {
+    "order": 44,
+    "outputFileName": null,
+    "mode": "5et",
+    "file": "5et/utils-brew.js",
+    "line": "globalThis.BrewUtilShared = BrewUtilShared$1;",
+    "includeInBundle": false
+  },
+  {
+    "order": 45,
+    "outputFileName": null,
+    "mode": "5et",
+    "file": "5et/utils-config.js",
+    "line": "let VetoolsConfig$1 = class VetoolsConfig {",
+    "includeInBundle": false
+  },
+  {
+    "order": 46,
+    "outputFileName": null,
     "mode": "5et",
     "file": "5et/utils-dataloader.js",
     "line": "class _DataLoaderConst {",
     "includeInBundle": false
   },
   {
-    "order": 43,
+    "order": 47,
     "outputFileName": null,
-    "kind": "rule",
     "mode": "shared",
     "file": "shared/SharedConsts.js",
     "line": "class SharedConsts {",
     "includeInBundle": false
   },
   {
-    "order": 44,
-    "outputFileName": "fvtt/util-foundry.js",
-    "kind": "rule",
+    "order": 48,
+    "outputFileName": "fvtt/core/util-foundry.js",
     "mode": "fvtt",
-    "file": "fvtt/util-foundry.js",
+    "file": "fvtt/core/util-foundry.js",
     "line": "class Util {",
     "includeInBundle": true
   },
   {
-    "order": 45,
+    "order": 49,
     "outputFileName": null,
-    "kind": "rule",
     "mode": "shared",
     "file": "shared/SharedUtilVersions.js",
     "line": "class SharedUtilVersions {",
     "includeInBundle": false
   },
   {
-    "order": 46,
-    "outputFileName": "fvtt/util-versions.js",
-    "kind": "rule",
+    "order": 50,
+    "outputFileName": "fvtt/core/util-versions.js",
     "mode": "fvtt",
-    "file": "fvtt/util-versions.js",
+    "file": "fvtt/core/util-versions.js",
     "line": "class UtilVersions {",
     "includeInBundle": true
   },
   {
-    "order": 47,
+    "order": 51,
+    "outputFileName": "fvtt/core/config-consts.js",
+    "mode": "fvtt",
+    "file": "fvtt/core/config-consts.js",
+    "line": "class ConfigConsts {",
+    "includeInBundle": true
+  },
+  {
+    "order": 52,
+    "outputFileName": "fvtt/core/util-hooks-applications.js",
+    "mode": "fvtt",
+    "file": "fvtt/core/util-hooks-applications.js",
+    "line": "class UtilHooks {",
+    "includeInBundle": true
+  },
+  {
+    "order": 53,
+    "outputFileName": "fvtt/core/config-settings.js",
+    "mode": "fvtt",
+    "file": "fvtt/core/config-settings.js",
+    "line": "class ConfigSettingInfoBase {",
+    "includeInBundle": true
+  },
+  {
+    "order": 54,
+    "outputFileName": "fvtt/core/vetools-core.js",
+    "mode": "fvtt",
+    "file": "fvtt/core/vetools-core.js",
+    "line": "class UtilDataLoadExcludes {",
+    "includeInBundle": true
+  },
+  {
+    "order": 55,
     "outputFileName": null,
-    "kind": "rule",
     "mode": "art-js",
     "file": "art-js/Const.js",
     "line": "class Const {",
     "includeInBundle": false
   },
   {
-    "order": 48,
+    "order": 56,
     "outputFileName": null,
-    "kind": "rule",
     "mode": "art-js",
     "file": "art-js/Util.js",
     "line": "let SortUtil$1 = class SortUtil {",
     "includeInBundle": false
   },
   {
-    "order": 49,
+    "order": 57,
     "outputFileName": null,
-    "kind": "rule",
     "mode": "art-js",
     "file": "art-js/DownloadHelper.js",
     "line": "class DownloadHelper {",
     "includeInBundle": false
   },
   {
-    "order": 50,
+    "order": 58,
     "outputFileName": null,
-    "kind": "rule",
     "mode": "art-js",
     "file": "art-js/ArtBrowser.js",
     "line": "class ArtBrowser {",
     "includeInBundle": false
   },
   {
-    "order": 51,
-    "outputFileName": "fvtt/art-browser.js",
-    "kind": "rule",
+    "order": 59,
+    "outputFileName": "fvtt/art/art-browser.js",
     "mode": "fvtt",
-    "file": "fvtt/art-browser.js",
+    "file": "fvtt/art/art-browser.js",
     "line": "const BASE_TITLE = \"Art Browser\";",
     "includeInBundle": true
   },
   {
-    "order": 52,
-    "outputFileName": "fvtt/util-handlebars.js",
-    "kind": "rule",
+    "order": 60,
+    "outputFileName": "fvtt/base/util-handlebars.js",
     "mode": "fvtt",
-    "file": "fvtt/util-handlebars.js",
+    "file": "fvtt/base/util-handlebars.js",
     "line": "class UtilHandlebars {",
     "includeInBundle": true
   },
   {
-    "order": 53,
+    "order": 61,
+    "outputFileName": "fvtt/base/app-task-runner.js",
+    "mode": "fvtt",
+    "file": "fvtt/base/app-task-runner.js",
+    "line": "class AppTaskRunner extends HandlebarsApplicationMixin$l(ApplicationV2$l) {",
+    "includeInBundle": true
+  },
+  {
+    "order": 62,
+    "outputFileName": "fvtt/base/description-renderer.js",
+    "mode": "fvtt",
+    "file": "fvtt/base/description-renderer.js",
+    "line": "class DescriptionRenderer {",
+    "includeInBundle": true
+  },
+  {
+    "order": 63,
+    "outputFileName": "fvtt/base/import-list-base.js",
+    "mode": "fvtt",
+    "file": "fvtt/base/import-list-base.js",
+    "line": "class ImportList extends MixinHidableApplication(HandlebarsApplicationMixin$k(ApplicationV2$k)) {",
+    "includeInBundle": true
+  },
+  {
+    "order": 64,
+    "outputFileName": "fvtt/base/entity-utils.js",
+    "mode": "fvtt",
+    "file": "fvtt/base/entity-utils.js",
+    "line": "class UtilEntityPropNamespacer {",
+    "includeInBundle": true
+  },
+  {
+    "order": 65,
+    "outputFileName": "fvtt/base/data-converter-base.js",
+    "mode": "fvtt",
+    "file": "fvtt/base/data-converter-base.js",
+    "line": "class DataConverter {",
+    "includeInBundle": true
+  },
+  {
+    "order": 66,
+    "outputFileName": "fvtt/base/folders-importer-base.js",
+    "mode": "fvtt",
+    "file": "fvtt/base/folders-importer-base.js",
+    "line": "class UtilFolders {",
+    "includeInBundle": true
+  },
+  {
+    "order": 67,
+    "outputFileName": "fvtt/charactermancer/charactermancer-additionalspells.js",
+    "mode": "fvtt",
+    "file": "fvtt/charactermancer/charactermancer-additionalspells.js",
+    "line": "class Charactermancer_AdditionalSpellsFlatSpell {",
+    "includeInBundle": true
+  },
+  {
+    "order": 68,
+    "outputFileName": "fvtt/data-primer/data-primer-base.js",
+    "mode": "fvtt",
+    "file": "fvtt/data-primer/data-primer-base.js",
+    "line": "class DataPrimerBase {",
+    "includeInBundle": true
+  },
+  {
+    "order": 69,
+    "outputFileName": "fvtt/actor/util-actors.js",
+    "mode": "fvtt",
+    "file": "fvtt/actor/util-actors.js",
+    "line": "class UtilActors {",
+    "includeInBundle": true
+  },
+  {
+    "order": 70,
+    "outputFileName": "fvtt/data-converter/data-converter-class-feature.js",
+    "mode": "fvtt",
+    "file": "fvtt/data-converter/data-converter-class-feature.js",
+    "line": "class DataConverterClassSubclassFeature extends DataConverterFeature {",
+    "includeInBundle": true
+  },
+  {
+    "order": 71,
     "outputFileName": null,
-    "kind": "rule",
     "mode": "5et",
     "file": "5et/utils/utils-additionalspells.js",
     "line": "class UtilsAdditionalSpells {",
     "includeInBundle": false
   },
   {
-    "order": 54,
-    "outputFileName": "fvtt/data-primer-additionalspells.js",
-    "kind": "rule",
+    "order": 72,
+    "outputFileName": "fvtt/data-primer/data-primer-additionalspells.js",
     "mode": "fvtt",
-    "file": "fvtt/data-primer-additionalspells.js",
+    "file": "fvtt/data-primer/data-primer-additionalspells.js",
     "line": "class DataPrimerAdditionalSpells extends DataPrimerBase {",
     "includeInBundle": true
   },
   {
-    "order": 55,
+    "order": 73,
+    "outputFileName": "fvtt/data-primer/data-primer-backgrounds.js",
+    "mode": "fvtt",
+    "file": "fvtt/data-primer/data-primer-backgrounds.js",
+    "line": "class DataPrimerOneBackgrounds extends DataPrimerBase {",
+    "includeInBundle": true
+  },
+  {
+    "order": 74,
+    "outputFileName": "fvtt/data-primer/data-primer-races.js",
+    "mode": "fvtt",
+    "file": "fvtt/data-primer/data-primer-races.js",
+    "line": "class DataPrimerOneRaces extends DataPrimerBase {",
+    "includeInBundle": true
+  },
+  {
+    "order": 75,
+    "outputFileName": "fvtt/data-primer/data-primer-weaponproficiencies.js",
+    "mode": "fvtt",
+    "file": "fvtt/data-primer/data-primer-weaponproficiencies.js",
+    "line": "class DataPrimerWeaponProficiencies extends DataPrimerBase {",
+    "includeInBundle": true
+  },
+  {
+    "order": 76,
+    "outputFileName": "fvtt/data-primer/data-primer-startingequipment.js",
+    "mode": "fvtt",
+    "file": "fvtt/data-primer/data-primer-startingequipment.js",
+    "line": "class DataPrimerStartingEquipment extends DataPrimerBase {",
+    "includeInBundle": true
+  },
+  {
+    "order": 77,
+    "outputFileName": "fvtt/data-primer/data-primer-maps.js",
+    "mode": "fvtt",
+    "file": "fvtt/data-primer/data-primer-maps.js",
+    "line": "class DataPrimerMaps extends DataPrimerBase {",
+    "includeInBundle": true
+  },
+  {
+    "order": 78,
+    "outputFileName": "fvtt/data/data-bundle.js",
+    "mode": "fvtt",
+    "file": "fvtt/data/data-bundle.js",
+    "line": "class DataBundlePrecursor {",
+    "includeInBundle": true
+  },
+  {
+    "order": 79,
+    "outputFileName": "fvtt/data/data-pipeline-ui.js",
+    "mode": "fvtt",
+    "file": "fvtt/data/data-pipeline-ui.js",
+    "line": "class DataPipelineUi {",
+    "includeInBundle": true
+  },
+  {
+    "order": 80,
+    "outputFileName": "fvtt/charactermancer/charactermancer-race-util.js",
+    "mode": "fvtt",
+    "file": "fvtt/charactermancer/charactermancer-race-util.js",
+    "line": "class Charactermancer_Race_Util {",
+    "includeInBundle": true
+  },
+  {
+    "order": 81,
+    "outputFileName": "fvtt/data-converter/data-converter-actor.js",
+    "mode": "fvtt",
+    "file": "fvtt/data-converter/data-converter-actor.js",
+    "line": "class DataConverterActor extends DataConverter {",
+    "includeInBundle": true
+  },
+  {
+    "order": 82,
+    "outputFileName": "fvtt/data-converter/data-converter-item.js",
+    "mode": "fvtt",
+    "file": "fvtt/data-converter/data-converter-item.js",
+    "line": "class DataConverterItem extends DataConverter {",
+    "includeInBundle": true
+  },
+  {
+    "order": 83,
+    "outputFileName": "fvtt/data-converter/data-converter-creature-feature.js",
+    "mode": "fvtt",
+    "file": "fvtt/data-converter/data-converter-creature-feature.js",
+    "line": "class DataConverterCreatureFeature extends DataConverterActor {",
+    "includeInBundle": true
+  },
+  {
+    "order": 84,
+    "outputFileName": "fvtt/data/data-pipeline-config.js",
+    "mode": "fvtt",
+    "file": "fvtt/data/data-pipeline-config.js",
+    "line": "class DataPipelineConfig {",
+    "includeInBundle": true
+  },
+  {
+    "order": 85,
+    "outputFileName": "fvtt/charactermancer/charactermancer-common.js",
+    "mode": "fvtt",
+    "file": "fvtt/charactermancer/charactermancer-common.js",
+    "line": "class Charactermancer_SourceTrackerBase extends BaseComponent {",
+    "includeInBundle": true
+  },
+  {
+    "order": 86,
+    "outputFileName": "fvtt/charactermancer/charactermancer-feature-options.js",
+    "mode": "fvtt",
+    "file": "fvtt/charactermancer/charactermancer-feature-options.js",
+    "line": "class Charactermancer_FeatureOptionsSelect extends BaseComponent {",
+    "includeInBundle": true
+  },
+  {
+    "order": 87,
+    "outputFileName": "fvtt/charactermancer/charactermancer-equipment.js",
+    "mode": "fvtt",
+    "file": "fvtt/charactermancer/charactermancer-equipment.js",
+    "line": "class EquipmentCompBase extends BaseComponent {",
+    "includeInBundle": true
+  },
+  {
+    "order": 88,
+    "outputFileName": "fvtt/importer/importer-character.js",
+    "mode": "fvtt",
+    "file": "fvtt/importer/importer-character.js",
+    "line": "class ImporterCharacter extends ImporterBase {",
+    "includeInBundle": true
+  },
+  {
+    "order": 89,
+    "outputFileName": "fvtt/importer/importer-spell-creature.js",
+    "mode": "fvtt",
+    "file": "fvtt/importer/importer-spell-creature.js",
+    "line": "class UtilDocumentItemSpell {",
+    "includeInBundle": true
+  },
+  {
+    "order": 90,
+    "outputFileName": "fvtt/importer/importer-race.js",
+    "mode": "fvtt",
+    "file": "fvtt/importer/importer-race.js",
+    "line": "class CustomizerStateRace extends CustomizerStateBase {",
+    "includeInBundle": true
+  },
+  {
+    "order": 91,
+    "outputFileName": "fvtt/importer/importer-class.js",
+    "mode": "fvtt",
+    "file": "fvtt/importer/importer-class.js",
+    "line": "class DataConverterClass extends DataConverter {",
+    "includeInBundle": true
+  },
+  {
+    "order": 92,
+    "outputFileName": "fvtt/importer/importer-background.js",
+    "mode": "fvtt",
+    "file": "fvtt/importer/importer-background.js",
+    "line": "class DataConverterBackground extends DataConverter {",
+    "includeInBundle": true
+  },
+  {
+    "order": 93,
+    "outputFileName": "fvtt/importer/importer-vehicle-object.js",
+    "mode": "fvtt",
+    "file": "fvtt/importer/importer-vehicle-object.js",
+    "line": "class PageFilterVehiclesFvtt extends MixinPageFilterThreeDi(PageFilterVehicles) {}",
+    "includeInBundle": true
+  },
+  {
+    "order": 94,
+    "outputFileName": "fvtt/importer/importer-adventure-book.js",
+    "mode": "fvtt",
+    "file": "fvtt/importer/importer-adventure-book.js",
+    "line": "class ImportListAdventureBook extends ImportList {",
+    "includeInBundle": true
+  },
+  {
+    "order": 95,
+    "outputFileName": "fvtt/importer/import-special-packages.js",
+    "mode": "fvtt",
+    "file": "fvtt/importer/import-special-packages.js",
+    "line": "class PageFilterImportSpecialPackages extends PageFilterBase {",
+    "includeInBundle": true
+  },
+  {
+    "order": 96,
+    "outputFileName": "fvtt/data/data-pipelines-lists.js",
+    "mode": "fvtt",
+    "file": "fvtt/data/data-pipelines-lists.js",
+    "line": "class DataPipelinesListAction extends DataPipelinesListGeneric {",
+    "includeInBundle": true
+  },
+  {
+    "order": 97,
+    "outputFileName": "fvtt/importer/choose-importer.js",
+    "mode": "fvtt",
+    "file": "fvtt/importer/choose-importer.js",
+    "line": "class ChooseImporterClassInfo {",
+    "includeInBundle": true
+  },
+  {
+    "order": 98,
+    "outputFileName": "fvtt/menu/menu-collection-tools.js",
+    "mode": "fvtt",
+    "file": "fvtt/menu/menu-collection-tools.js",
+    "line": "class MenuToolInfo {",
+    "includeInBundle": true
+  },
+  {
+    "order": 99,
     "outputFileName": null,
-    "kind": "rule",
     "mode": "5et",
     "file": "5et/lootgen/lootgen-output.js",
     "line": "const TOOLTIP_NOTHING = `Failed to generate a result! This is normally due to all potential matches being filtered out. You may want to adjust your filters to be more permissive.`;",
     "includeInBundle": false
   },
   {
-    "order": 56,
-    "outputFileName": "fvtt/lootgen-fvtt.js",
-    "kind": "rule",
+    "order": 100,
+    "outputFileName": null,
+    "mode": "5et",
+    "file": "5et/lootgen/lootgen-render.js",
+    "line": "class LootGenRender {",
+    "includeInBundle": false
+  },
+  {
+    "order": 101,
+    "outputFileName": null,
+    "mode": "5et",
+    "file": "5et/lootgen/lootgen-ui.js",
+    "line": "class LootGenUi extends BaseComponent {",
+    "includeInBundle": false
+  },
+  {
+    "order": 102,
+    "outputFileName": "fvtt/lootgen/lootgen-fvtt.js",
     "mode": "fvtt",
-    "file": "fvtt/lootgen-fvtt.js",
+    "file": "fvtt/lootgen/lootgen-fvtt.js",
     "line": "class UtilImporter {",
+    "includeInBundle": true
+  },
+  {
+    "order": 103,
+    "outputFileName": "fvtt/patcher/patcher-texteditor.js",
+    "mode": "fvtt",
+    "file": "fvtt/patcher/patcher-texteditor.js",
+    "line": "class Patcher_TextEditor {",
+    "includeInBundle": true
+  },
+  {
+    "order": 104,
+    "outputFileName": "fvtt/lootgen/lootgen-ui-fvtt.js",
+    "mode": "fvtt",
+    "file": "fvtt/lootgen/lootgen-ui-fvtt.js",
+    "line": "class LootGenUiFvtt extends LootGenUi {",
+    "includeInBundle": true
+  },
+  {
+    "order": 105,
+    "outputFileName": "fvtt/world/world-data-source-selector.js",
+    "mode": "fvtt",
+    "file": "fvtt/world/world-data-source-selector.js",
+    "line": "class WorldDataSourceSelector extends HandlebarsApplicationMixin$7(ApplicationV2$7) {",
+    "includeInBundle": true
+  },
+  {
+    "order": 106,
+    "outputFileName": "fvtt/world/world-content-blocklist.js",
+    "mode": "fvtt",
+    "file": "fvtt/world/world-content-blocklist.js",
+    "line": "class UtilWorldContentBlocklist {",
+    "includeInBundle": true
+  },
+  {
+    "order": 107,
+    "outputFileName": "fvtt/world/content-updater.js",
+    "mode": "fvtt",
+    "file": "fvtt/world/content-updater.js",
+    "line": "class ContentUpdaterConsts {",
+    "includeInBundle": true
+  },
+  {
+    "order": 108,
+    "outputFileName": "fvtt/menu/menu-collection-tools-2.js",
+    "mode": "fvtt",
+    "file": "fvtt/menu/menu-collection-tools-2.js",
+    "line": "class MenuCollectionTools extends Menu {",
+    "includeInBundle": true
+  },
+  {
+    "order": 109,
+    "outputFileName": "fvtt/patcher/patcher-token-chat-actor.js",
+    "mode": "fvtt",
+    "file": "fvtt/patcher/patcher-token-chat-actor.js",
+    "line": "class Patcher_Token {",
+    "includeInBundle": true
+  },
+  {
+    "order": 110,
+    "outputFileName": "fvtt/integration/search-and-integrations.js",
+    "mode": "fvtt",
+    "file": "fvtt/integration/search-and-integrations.js",
+    "line": "class DataPipelinesListSearchIndexPrereleaseBrew extends DataPipelinesListBase {",
+    "includeInBundle": true
+  },
+  {
+    "order": 111,
+    "outputFileName": "fvtt/app/changelog-bugreport.js",
+    "mode": "fvtt",
+    "file": "fvtt/app/changelog-bugreport.js",
+    "line": "class Changelog extends HandlebarsApplicationMixin$1(ApplicationV2$1) {",
     "includeInBundle": true
   }
 ]

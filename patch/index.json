@@ -4,7 +4,7 @@
     "mode": "5et",
     "file": "5et/parser.js",
     "rewrite": true,
-    "bundle": "import './5et/parser.js'"
+    "bundle": "import './5et/locale.js'\nimport './5et/parser.js'"
   },
   {
     "line": "globalThis.IS_DEPLOYED = undefined;",
@@ -82,6 +82,13 @@
     "file": "5et/filter-classes.js",
     "rewrite": true,
     "bundle": "import './5et/filter-classes.js'"
+  },
+    {
+    "line": "class PageFilterClassesRaw extends PageFilterClassesBase {",
+    "mode": "5et",
+    "file": "5et/filter-classes-raw.js",
+    "rewrite": true,
+    "bundle": "import {PageFilterClassesRaw, ModalFilterClasses} from './5et/filter-classes-raw.js'"
   },
   {
     "line": "let BlocklistUtil$1 = class BlocklistUtil {",
@@ -280,6 +287,27 @@
     "bundle": "import {BrewDocContentMigrator} from \"./5et/utils-brew/utils-brew-content-migrator.js\";"
   },
   {
+    "line": "const SITE_STYLE__CLASSIC = \"classic\";",
+    "mode": "5et",
+    "file": "5et/consts.js",
+    "rewrite": true,
+    "bundle": "import {SITE_STYLE__CLASSIC, SITE_STYLE__ONE} from './5et/consts.js';"
+  },
+  {
+    "line": "globalThis.BrewUtilShared = BrewUtilShared$1;",
+    "mode": "5et",
+    "file": "5et/utils-brew.js",
+    "rewrite": true,
+    "bundle": "import './5et/utils-brew.js';"
+  },
+  {
+    "line": "let VetoolsConfig$1 = class VetoolsConfig {",
+    "mode": "5et",
+    "file": "5et/utils-config.js",
+    "rewrite": true,
+    "bundle": "import './5et/utils-config.js';"
+  },
+  {
     "line": "class _DataLoaderConst {",
     "mode": "5et",
     "file": "5et/utils-dataloader.js",
@@ -291,12 +319,12 @@
     "mode": "shared",
     "file": "shared/SharedConsts.js",
     "rewrite": true,
-    "bundle": "import '../shared/SharedConsts.js'"
+    "bundle": "import {SharedConsts} from '../shared/SharedConsts.js'"
   },
   {
     "line": "class Util {",
     "mode": "fvtt",
-    "file": "fvtt/util-foundry.js",
+    "file": "fvtt/core/util-foundry.js",
     "rewrite": false,
     "bundle": ""
   },
@@ -310,7 +338,35 @@
   {
     "line": "class UtilVersions {",
     "mode": "fvtt",
-    "file": "fvtt/util-versions.js",
+    "file": "fvtt/core/util-versions.js",
+    "rewrite": false,
+    "bundle": ""
+  },
+  {
+    "line": "class ConfigConsts {",
+    "mode": "fvtt",
+    "file": "fvtt/core/config-consts.js",
+    "rewrite": false,
+    "bundle": ""
+  },
+  {
+    "line": "class UtilHooks {",
+    "mode": "fvtt",
+    "file": "fvtt/core/util-hooks-applications.js",
+    "rewrite": false,
+    "bundle": ""
+  },
+  {
+    "line": "class ConfigSettingInfoBase {",
+    "mode": "fvtt",
+    "file": "fvtt/core/config-settings.js",
+    "rewrite": false,
+    "bundle": ""
+  },
+  {
+    "line": "class UtilDataLoadExcludes {",
+    "mode": "fvtt",
+    "file": "fvtt/core/vetools-core.js",
     "rewrite": false,
     "bundle": ""
   },
@@ -345,14 +401,84 @@
   {
     "line": "const BASE_TITLE = \"Art Browser\";",
     "mode": "fvtt",
-    "file": "fvtt/art-browser.js",
+    "file": "fvtt/art/art-browser.js",
     "rewrite": false,
     "bundle": ""
   },
   {
     "line": "class UtilHandlebars {",
     "mode": "fvtt",
-    "file": "fvtt/util-handlebars.js",
+    "file": "fvtt/base/util-handlebars.js",
+    "rewrite": false,
+    "bundle": ""
+  },
+  {
+    "line": "class AppTaskRunner extends HandlebarsApplicationMixin$l(ApplicationV2$l) {",
+    "mode": "fvtt",
+    "file": "fvtt/base/app-task-runner.js",
+    "rewrite": false,
+    "bundle": ""
+  },
+  {
+    "line": "class DescriptionRenderer {",
+    "mode": "fvtt",
+    "file": "fvtt/base/description-renderer.js",
+    "rewrite": false,
+    "bundle": ""
+  },
+  {
+    "line": "class ImportList extends MixinHidableApplication(HandlebarsApplicationMixin$k(ApplicationV2$k)) {",
+    "mode": "fvtt",
+    "file": "fvtt/base/import-list-base.js",
+    "rewrite": false,
+    "bundle": ""
+  },
+  {
+    "line": "class UtilEntityPropNamespacer {",
+    "mode": "fvtt",
+    "file": "fvtt/base/entity-utils.js",
+    "rewrite": false,
+    "bundle": ""
+  },
+  {
+    "line": "class DataConverter {",
+    "mode": "fvtt",
+    "file": "fvtt/base/data-converter-base.js",
+    "rewrite": false,
+    "bundle": ""
+  },
+  {
+    "line": "class UtilFolders {",
+    "mode": "fvtt",
+    "file": "fvtt/base/folders-importer-base.js",
+    "rewrite": false,
+    "bundle": ""
+  },
+  {
+    "line": "class Charactermancer_AdditionalSpellsFlatSpell {",
+    "mode": "fvtt",
+    "file": "fvtt/charactermancer/charactermancer-additionalspells.js",
+    "rewrite": false,
+    "bundle": ""
+  },
+  {
+    "line": "class DataPrimerBase {",
+    "mode": "fvtt",
+    "file": "fvtt/data-primer/data-primer-base.js",
+    "rewrite": false,
+    "bundle": ""
+  },
+  {
+    "line": "class UtilActors {",
+    "mode": "fvtt",
+    "file": "fvtt/actor/util-actors.js",
+    "rewrite": false,
+    "bundle": ""
+  },
+  {
+    "line": "class DataConverterClassSubclassFeature extends DataConverterFeature {",
+    "mode": "fvtt",
+    "file": "fvtt/data-converter/data-converter-class-feature.js",
     "rewrite": false,
     "bundle": ""
   },
@@ -366,7 +492,189 @@
   {
     "line": "class DataPrimerAdditionalSpells extends DataPrimerBase {",
     "mode": "fvtt",
-    "file": "fvtt/data-primer-additionalspells.js",
+    "file": "fvtt/data-primer/data-primer-additionalspells.js",
+    "rewrite": false,
+    "bundle": ""
+  },
+  {
+    "line": "class DataPrimerOneBackgrounds extends DataPrimerBase {",
+    "mode": "fvtt",
+    "file": "fvtt/data-primer/data-primer-backgrounds.js",
+    "rewrite": false,
+    "bundle": ""
+  },
+  {
+    "line": "class DataPrimerOneRaces extends DataPrimerBase {",
+    "mode": "fvtt",
+    "file": "fvtt/data-primer/data-primer-races.js",
+    "rewrite": false,
+    "bundle": ""
+  },
+  {
+    "line": "class DataPrimerWeaponProficiencies extends DataPrimerBase {",
+    "mode": "fvtt",
+    "file": "fvtt/data-primer/data-primer-weaponproficiencies.js",
+    "rewrite": false,
+    "bundle": ""
+  },
+  {
+    "line": "class DataPrimerStartingEquipment extends DataPrimerBase {",
+    "mode": "fvtt",
+    "file": "fvtt/data-primer/data-primer-startingequipment.js",
+    "rewrite": false,
+    "bundle": ""
+  },
+  {
+    "line": "class DataPrimerMaps extends DataPrimerBase {",
+    "mode": "fvtt",
+    "file": "fvtt/data-primer/data-primer-maps.js",
+    "rewrite": false,
+    "bundle": ""
+  },
+  {
+    "line": "class DataBundlePrecursor {",
+    "mode": "fvtt",
+    "file": "fvtt/data/data-bundle.js",
+    "rewrite": false,
+    "bundle": ""
+  },
+  {
+    "line": "class DataPipelineUi {",
+    "mode": "fvtt",
+    "file": "fvtt/data/data-pipeline-ui.js",
+    "rewrite": false,
+    "bundle": ""
+  },
+  {
+    "line": "class Charactermancer_Race_Util {",
+    "mode": "fvtt",
+    "file": "fvtt/charactermancer/charactermancer-race-util.js",
+    "rewrite": false,
+    "bundle": ""
+  },
+  {
+    "line": "class DataConverterActor extends DataConverter {",
+    "mode": "fvtt",
+    "file": "fvtt/data-converter/data-converter-actor.js",
+    "rewrite": false,
+    "bundle": ""
+  },
+  {
+    "line": "class DataConverterItem extends DataConverter {",
+    "mode": "fvtt",
+    "file": "fvtt/data-converter/data-converter-item.js",
+    "rewrite": false,
+    "bundle": ""
+  },
+  {
+    "line": "class DataConverterCreatureFeature extends DataConverterActor {",
+    "mode": "fvtt",
+    "file": "fvtt/data-converter/data-converter-creature-feature.js",
+    "rewrite": false,
+    "bundle": ""
+  },
+  {
+    "line": "class DataPipelineConfig {",
+    "mode": "fvtt",
+    "file": "fvtt/data/data-pipeline-config.js",
+    "rewrite": false,
+    "bundle": ""
+  },
+  {
+    "line": "class Charactermancer_SourceTrackerBase extends BaseComponent {",
+    "mode": "fvtt",
+    "file": "fvtt/charactermancer/charactermancer-common.js",
+    "rewrite": false,
+    "bundle": ""
+  },
+  {
+    "line": "class Charactermancer_FeatureOptionsSelect extends BaseComponent {",
+    "mode": "fvtt",
+    "file": "fvtt/charactermancer/charactermancer-feature-options.js",
+    "rewrite": false,
+    "bundle": ""
+  },
+  {
+    "line": "class EquipmentCompBase extends BaseComponent {",
+    "mode": "fvtt",
+    "file": "fvtt/charactermancer/charactermancer-equipment.js",
+    "rewrite": false,
+    "bundle": ""
+  },
+  {
+    "line": "class ImporterCharacter extends ImporterBase {",
+    "mode": "fvtt",
+    "file": "fvtt/importer/importer-character.js",
+    "rewrite": false,
+    "bundle": ""
+  },
+  {
+    "line": "class UtilDocumentItemSpell {",
+    "mode": "fvtt",
+    "file": "fvtt/importer/importer-spell-creature.js",
+    "rewrite": false,
+    "bundle": ""
+  },
+  {
+    "line": "class CustomizerStateRace extends CustomizerStateBase {",
+    "mode": "fvtt",
+    "file": "fvtt/importer/importer-race.js",
+    "rewrite": false,
+    "bundle": ""
+  },
+  {
+    "line": "class DataConverterClass extends DataConverter {",
+    "mode": "fvtt",
+    "file": "fvtt/importer/importer-class.js",
+    "rewrite": false,
+    "bundle": ""
+  },
+  {
+    "line": "class DataConverterBackground extends DataConverter {",
+    "mode": "fvtt",
+    "file": "fvtt/importer/importer-background.js",
+    "rewrite": false,
+    "bundle": ""
+  },
+  {
+    "line": "class PageFilterVehiclesFvtt extends MixinPageFilterThreeDi(PageFilterVehicles) {}",
+    "mode": "fvtt",
+    "file": "fvtt/importer/importer-vehicle-object.js",
+    "rewrite": false,
+    "bundle": ""
+  },
+  {
+    "line": "class ImportListAdventureBook extends ImportList {",
+    "mode": "fvtt",
+    "file": "fvtt/importer/importer-adventure-book.js",
+    "rewrite": false,
+    "bundle": ""
+  },
+  {
+    "line": "class PageFilterImportSpecialPackages extends PageFilterBase {",
+    "mode": "fvtt",
+    "file": "fvtt/importer/import-special-packages.js",
+    "rewrite": false,
+    "bundle": ""
+  },
+  {
+    "line": "class DataPipelinesListAction extends DataPipelinesListGeneric {",
+    "mode": "fvtt",
+    "file": "fvtt/data/data-pipelines-lists.js",
+    "rewrite": false,
+    "bundle": ""
+  },
+  {
+    "line": "class ChooseImporterClassInfo {",
+    "mode": "fvtt",
+    "file": "fvtt/importer/choose-importer.js",
+    "rewrite": false,
+    "bundle": ""
+  },
+  {
+    "line": "class MenuToolInfo {",
+    "mode": "fvtt",
+    "file": "fvtt/menu/menu-collection-tools.js",
     "rewrite": false,
     "bundle": ""
   },
@@ -378,9 +686,86 @@
     "bundle": "import {\n\tLootGenOutput,\n\tLootGenOutputGemsArtObjects,\n\tLootGenOutputDragonMundaneItems,\n\tLootGenOutputMagicItems,\n} from './5et/lootgen/lootgen-output.js';"
   },
   {
+    "line": "class LootGenRender {",
+    "mode": "5et",
+    "file": "5et/lootgen/lootgen-render.js",
+    "rewrite": true,
+    "bundle": "import {LootGenRender} from './5et/lootgen/lootgen-render.js';"
+  },
+  {
+    "line": "class LootGenUi extends BaseComponent {",
+    "mode": "5et",
+    "file": "5et/lootgen/lootgen-ui.js",
+    "rewrite": true,
+    "bundle": "import {LootGenUi} from './5et/lootgen/lootgen-ui.js';"
+  },
+  {
     "line": "class UtilImporter {",
     "mode": "fvtt",
-    "file": "fvtt/lootgen-fvtt.js",
+    "file": "fvtt/lootgen/lootgen-fvtt.js",
+    "rewrite": false,
+    "bundle": ""
+  },
+  {
+    "line": "class Patcher_TextEditor {",
+    "mode": "fvtt",
+    "file": "fvtt/patcher/patcher-texteditor.js",
+    "rewrite": false,
+    "bundle": ""
+  },
+  {
+    "line": "class LootGenUiFvtt extends LootGenUi {",
+    "mode": "fvtt",
+    "file": "fvtt/lootgen/lootgen-ui-fvtt.js",
+    "rewrite": false,
+    "bundle": ""
+  },
+  {
+    "line": "class WorldDataSourceSelector extends HandlebarsApplicationMixin$7(ApplicationV2$7) {",
+    "mode": "fvtt",
+    "file": "fvtt/world/world-data-source-selector.js",
+    "rewrite": false,
+    "bundle": ""
+  },
+  {
+    "line": "class UtilWorldContentBlocklist {",
+    "mode": "fvtt",
+    "file": "fvtt/world/world-content-blocklist.js",
+    "rewrite": false,
+    "bundle": ""
+  },
+  {
+    "line": "class ContentUpdaterConsts {",
+    "mode": "fvtt",
+    "file": "fvtt/world/content-updater.js",
+    "rewrite": false,
+    "bundle": ""
+  },
+  {
+    "line": "class MenuCollectionTools extends Menu {",
+    "mode": "fvtt",
+    "file": "fvtt/menu/menu-collection-tools-2.js",
+    "rewrite": false,
+    "bundle": ""
+  },
+  {
+    "line": "class Patcher_Token {",
+    "mode": "fvtt",
+    "file": "fvtt/patcher/patcher-token-chat-actor.js",
+    "rewrite": false,
+    "bundle": ""
+  },
+  {
+    "line": "class DataPipelinesListSearchIndexPrereleaseBrew extends DataPipelinesListBase {",
+    "mode": "fvtt",
+    "file": "fvtt/integration/search-and-integrations.js",
+    "rewrite": false,
+    "bundle": ""
+  },
+  {
+    "line": "class Changelog extends HandlebarsApplicationMixin$1(ApplicationV2$1) {",
+    "mode": "fvtt",
+    "file": "fvtt/app/changelog-bugreport.js",
     "rewrite": false,
     "bundle": ""
   }
