@@ -5,6 +5,7 @@ const {execFileSync} = require('child_process');
 const PROJECT_ROOT = path.resolve(__dirname, '..');
 const splitScriptPath = path.join(PROJECT_ROOT, 'scripts/split-script.js');
 const checkOrderScriptPath = path.join(PROJECT_ROOT, 'scripts/check-bundle-order.js');
+const checkRuntimeDepsScriptPath = path.join(PROJECT_ROOT, 'scripts/check-bundle-runtime-deps.js');
 const patchIndexPath = path.join(PROJECT_ROOT, 'patch/index.json');
 const splitedDir = path.join(PROJECT_ROOT, 'plutonium-cn/js/splited');
 const splitManifestPath = path.join(PROJECT_ROOT, 'patch/manifest.json');
@@ -101,6 +102,62 @@ function rewriteImportedSuffixedRefs(content, importedIdentifiers) {
   return content.replace(re, (...m) => m[1]);
 }
 
+function mergeImportedIdentifierSets(...sets) {
+  const out = new Set();
+  sets
+    .filter(Boolean)
+    .forEach(set => {
+      for (const identifier of set) out.add(identifier);
+    });
+  return out;
+}
+
+function stripLegacyObjectNamespaceAliases(content) {
+  if (!content) return content;
+
+  const aliases = [];
+  const withoutAliasLines = content.replace(
+    /^\s*const\s+([A-Za-z_$][A-Za-z0-9_$]*)\$(\d+)\s*=\s*\{\s*\1\s*\};\s*\n?/gm,
+    (...m) => {
+      aliases.push(m[1]);
+      return '';
+    },
+  );
+
+  if (!aliases.length) return withoutAliasLines;
+
+  const identifiers = aliases
+    .sort((a, b) => b.length - a.length)
+    .map(identifier => identifier.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+
+  const re = new RegExp(`\\b(${identifiers.join('|')})\\$(\\d+)\\b`, 'g');
+  return withoutAliasLines.replace(re, (...m) => m[1]);
+}
+
+function rewriteKnownLegacyGlobalRefs(content) {
+  if (!content) return content;
+
+  return content
+    .replace(/\bVetoolsConfig\$\d+\b/g, 'VetoolsConfig')
+    .replace(/\bChooseImporter\$\d+\b/g, 'ChooseImporter')
+    .replace(/\b(Importer[A-Za-z0-9_]+)\$\d+\b/g, (...m) => m[1])
+    .replace(/\b(SideDataInterface[A-Za-z0-9_]+)\$\d+\b/g, (...m) => m[1])
+    .replace(/\bScaleCreature\$\d+\b/g, 'ScaleCreature')
+    .replace(/\bScaleSpellSummonedCreature\$\d+\b/g, 'ScaleSpellSummonedCreature')
+    .replace(/\bScaleClassSummonedCreature\$\d+\b/g, 'ScaleClassSummonedCreature');
+}
+
+function stripTopLevelModuleSyntax(content) {
+  if (!content) return content;
+
+  let out = content;
+
+  out = out.replace(/^\s*import[\s\S]*?;\s*\n*/gm, '');
+  out = out.replace(/^\s*export\s*\{[\s\S]*?\};\s*\n*/gm, '');
+
+  return out.trim();
+}
+
 function loadManifestEntries() {
   if (!fs.existsSync(splitManifestPath)) {
     throw new Error(`未找到分块清单: ${splitManifestPath}`);
@@ -123,11 +180,34 @@ function loadRewriteRules() {
   return rules;
 }
 
+function applyModuleTransforms(rules) {
+  rules
+    .filter(rule => rule?.mode === 'fvtt' && rule?.file && rule?.transform)
+    .forEach(rule => {
+      const transform = rule.transform;
+      const filePath = path.join(splitedDir, rule.file);
+      if (!fs.existsSync(filePath)) return;
+
+      let content = fs.readFileSync(filePath, 'utf8');
+
+    if (transform.prepend && !content.startsWith(transform.prepend)) {
+      content = `${transform.prepend}${content}`;
+    }
+
+    if (transform.append && !content.trimEnd().endsWith(transform.append.trim())) {
+      content = `${content.trimEnd()}${transform.append}`;
+    }
+
+      fs.writeFileSync(filePath, content);
+    });
+}
+
 function main() {
   console.log('执行 split-script.js ...');
   execFileSync(process.execPath, [splitScriptPath], {stdio: 'inherit'});
 
   const rules = loadRewriteRules();
+  applyModuleTransforms(rules);
   const ruleByLine = new Map(
     rules
       .filter(rule => rule?.line)
@@ -140,6 +220,8 @@ function main() {
   const importedIdentifiers = getImportedIdentifiers(bundleRewriteBlock);
   const manifestEntries = loadManifestEntries();
   const outputSections = manifestEntries.map(entry => {
+    const rule = ruleByLine.get(entry.line);
+
     if (entry.mode === 'vendor') {
       if (!entry.outputFileName) {
         throw new Error('vendor 分块缺少输出文件名。');
@@ -148,20 +230,27 @@ function main() {
       return fs.readFileSync(path.join(splitedDir, entry.outputFileName), 'utf8').trimEnd();
     }
 
+    if (rule?.rewrite && typeof rule.bundle === 'string' && rule.bundle.trim()) {
+      return rule.bundle.trimEnd();
+    }
+
     if (entry.mode === 'fvtt') {
       if (!entry.outputFileName) {
         throw new Error(`fvtt 分块缺少输出文件名: ${entry.line || entry.file}`);
       }
 
       const filePath = path.join(splitedDir, entry.outputFileName);
-      const content = fs.readFileSync(filePath, 'utf8').trimEnd();
+      let content = fs.readFileSync(filePath, 'utf8').trimEnd();
       console.log(`保留 fvtt 分块: ${entry.outputFileName} -> ${entry.file}`);
-      return rewriteImportedSuffixedRefs(content, importedIdentifiers);
-    }
-
-    const rule = ruleByLine.get(entry.line);
-    if (rule?.rewrite && typeof rule.bundle === 'string' && rule.bundle.trim()) {
-      return rule.bundle.trimEnd();
+      const localImportedIdentifiers = getImportedIdentifiers(content);
+      content = rewriteImportedSuffixedRefs(
+        content,
+        mergeImportedIdentifierSets(importedIdentifiers, localImportedIdentifiers),
+      );
+      content = stripLegacyObjectNamespaceAliases(content);
+      content = rewriteKnownLegacyGlobalRefs(content);
+      content = stripTopLevelModuleSyntax(content);
+      return content;
     }
 
     return '';
@@ -173,6 +262,8 @@ function main() {
   console.log(`已生成 Bundle.js: ${targetBundlePath}`);
   console.log('执行 Bundle.js 顺序校验 ...');
   execFileSync(process.execPath, [checkOrderScriptPath], {stdio: 'inherit'});
+  console.log('执行 Bundle.js 运行时依赖校验 ...');
+  execFileSync(process.execPath, [checkRuntimeDepsScriptPath], {stdio: 'inherit'});
 }
 
 main();

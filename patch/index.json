@@ -325,8 +325,12 @@
     "line": "class Util {",
     "mode": "fvtt",
     "file": "fvtt/core/util-foundry.js",
-    "rewrite": false,
-    "bundle": ""
+    "rewrite": true,
+    "bundle": "import {Util, LGT, LGTD} from './splited/fvtt/core/util-foundry.js';",
+    "transform": {
+      "prepend": "import {SharedConsts} from '../../../../shared/SharedConsts.js';\n\n",
+      "append": "\n\nexport {Util, LGT, LGTD};\n"
+    }
   },
   {
     "line": "class SharedUtilVersions {",
@@ -339,36 +343,56 @@
     "line": "class UtilVersions {",
     "mode": "fvtt",
     "file": "fvtt/core/util-versions.js",
-    "rewrite": false,
-    "bundle": ""
+    "rewrite": true,
+    "bundle": "import {UtilVersions, UtilGameSettings, Dnd5eUtil, Consts, JqueryExtension, UtilDocumentSheet, UtilDocumentEffects, UtilDocumentFlags, UtilCompat, ACTOR_MODEL_BAR_ATTRIBUTES__NPC, ACTOR_MODEL_BAR_ATTRIBUTES__CHARACTER, ACTOR_MODEL_BAR_ATTRIBUTES__VEHICLE} from './splited/fvtt/core/util-versions.js';",
+    "transform": {
+      "prepend": "import {SharedConsts} from '../../../../shared/SharedConsts.js';\nimport {SharedUtilVersions} from '../../../../shared/SharedUtilVersions.js';\nimport {LGT} from './util-foundry.js';\n",
+      "append": "\nexport {\n\tUtilVersions,\n\tUtilGameSettings,\n\tDnd5eUtil,\n\tConsts,\n\tJqueryExtension,\n\tUtilDocumentSheet,\n\tUtilDocumentEffects,\n\tUtilDocumentFlags,\n\tUtilCompat,\n\tACTOR_MODEL_BAR_ATTRIBUTES__NPC,\n\tACTOR_MODEL_BAR_ATTRIBUTES__CHARACTER,\n\tACTOR_MODEL_BAR_ATTRIBUTES__VEHICLE,\n};\n"
+    }
   },
   {
     "line": "class ConfigConsts {",
     "mode": "fvtt",
     "file": "fvtt/core/config-consts.js",
-    "rewrite": false,
-    "bundle": ""
+    "rewrite": true,
+    "bundle": "import {ConfigConsts} from './splited/fvtt/core/config-consts.js';",
+    "transform": {
+      "prepend": "import {SharedConsts} from '../../../../shared/SharedConsts.js';\nimport {Util} from './util-foundry.js';\nimport {Consts, ACTOR_MODEL_BAR_ATTRIBUTES__NPC, ACTOR_MODEL_BAR_ATTRIBUTES__CHARACTER, ACTOR_MODEL_BAR_ATTRIBUTES__VEHICLE} from './util-versions.js';\nimport {WorldDataSourceSelector} from '../world/world-data-source-selector.js';\nimport {WorldContentBlocklistSourceSelector} from '../world/world-content-blocklist.js';\nconst WorldDataSourceSelector$1 = {WorldDataSourceSelector};\nconst WorldContentBlocklist$1 = {WorldContentBlocklistSourceSelector};\n",
+      "append": "\nexport {ConfigConsts};\n"
+    }
   },
   {
     "line": "class UtilHooks {",
     "mode": "fvtt",
     "file": "fvtt/core/util-hooks-applications.js",
-    "rewrite": false,
-    "bundle": ""
+    "rewrite": true,
+    "bundle": "import {UtilHooks, UtilLibWrapper, GameStorage, UtilPrePreInit, ConfigUtilsSettings, UtilJquery, UtilApplications, MixinHidableApplication} from './splited/fvtt/core/util-hooks-applications.js';",
+    "transform": {
+      "prepend": "import {SharedConsts} from '../../../../shared/SharedConsts.js';\nimport {Util, LGT} from './util-foundry.js';\nimport {UtilGameSettings, Consts} from './util-versions.js';\nimport {ConfigConsts} from './config-consts.js';\n",
+      "append": "\nexport {\n\tUtilHooks,\n\tUtilLibWrapper,\n\tGameStorage,\n\tUtilPrePreInit,\n\tConfigUtilsSettings,\n\tUtilJquery,\n\tUtilApplications,\n\tMixinHidableApplication,\n};\n"
+    }
   },
   {
     "line": "class ConfigSettingInfoBase {",
     "mode": "fvtt",
     "file": "fvtt/core/config-settings.js",
-    "rewrite": false,
-    "bundle": ""
+    "rewrite": true,
+    "bundle": "import {Config, Config$1, ConfigSettingInfoFactory} from './splited/fvtt/core/config-settings.js';",
+    "transform": {
+      "prepend": "import {SharedConsts} from '../../../../shared/SharedConsts.js';\nimport {Util, LGT} from './util-foundry.js';\nimport {UtilHooks, GameStorage, UtilPrePreInit, ConfigUtilsSettings, UtilApplications} from './util-hooks-applications.js';\nimport {UtilGameSettings, Consts} from './util-versions.js';\nimport {ConfigConsts} from './config-consts.js';\nimport {Changelog, AppBugReport} from '../app/changelog-bugreport.js';\nconst Changelog$1 = {Changelog};\nconst AppBugReport$1 = {AppBugReport};\n",
+      "append": "\nexport {\n\tConfig,\n\tConfig$1,\n\tConfigSettingInfoFactory,\n};\n"
+    }
   },
   {
     "line": "class UtilDataLoadExcludes {",
     "mode": "fvtt",
     "file": "fvtt/core/vetools-core.js",
-    "rewrite": false,
-    "bundle": ""
+    "rewrite": true,
+    "bundle": "import {UtilDataLoadExcludes, UtilPrereleaseBrewIndices, VetoolsLinks, Vetools, UtilImage, UtilBackend} from './splited/fvtt/core/vetools-core.js';",
+    "transform": {
+      "prepend": "import {SharedConsts} from '../../../../shared/SharedConsts.js';\nimport {Util, LGT} from './util-foundry.js';\nimport {UtilHooks, GameStorage, UtilApplications} from './util-hooks-applications.js';\nimport {JqueryExtension, UtilVersions} from './util-versions.js';\nimport {ConfigConsts} from './config-consts.js';\nimport {Config} from './config-settings.js';\nimport {VetoolsConfig} from '../../../5et/utils-config/utils-config-config.js';\nconst VetoolsConfig$1 = VetoolsConfig;\n",
+      "append": "\nexport {\n\tUtilDataLoadExcludes,\n\tUtilPrereleaseBrewIndices,\n\tVetoolsLinks,\n\tVetools,\n\tUtilImage,\n\tUtilBackend,\n};\n"
+    }
   },
   {
     "line": "class Const {",
@@ -402,85 +426,141 @@
     "line": "const BASE_TITLE = \"Art Browser\";",
     "mode": "fvtt",
     "file": "fvtt/art/art-browser.js",
-    "rewrite": false,
-    "bundle": ""
+    "rewrite": true,
+    "bundle": "import {ArtBrowserBackendClient, ArtBrowserFvtt, ArtBrowserApp, ConfigGameSettingsStub, UtilKeybinding, ConfigKeybindings} from './splited/fvtt/art/art-browser.js';",
+    "transform": {
+      "prepend": "import {ArtBrowser} from '../../../../art-js/ArtBrowser.js';\nimport {SharedConsts} from '../../../../shared/SharedConsts.js';\nimport {Util} from '../core/util-foundry.js';\nimport {Consts, UtilGameSettings} from '../core/util-versions.js';\nimport {UtilHooks, UtilApplications} from '../core/util-hooks-applications.js';\nimport {ConfigConsts} from '../core/config-consts.js';\nimport {Config} from '../core/config-settings.js';\nimport {UtilImage, UtilBackend} from '../core/vetools-core.js';\n",
+      "append": "\nexport {\n\tArtBrowserBackendClient,\n\tArtBrowserFvtt,\n\tArtBrowserApp,\n\tConfigGameSettingsStub,\n\tUtilKeybinding,\n\tConfigKeybindings,\n};\n"
+    }
   },
   {
     "line": "class UtilHandlebars {",
     "mode": "fvtt",
     "file": "fvtt/base/util-handlebars.js",
     "rewrite": false,
-    "bundle": ""
+    "bundle": "",
+    "transform": {
+      "append": "\nexport {\n\tUtilEvents,\n\tImportSummary,\n};\n"
+    }
   },
   {
     "line": "class AppTaskRunner extends HandlebarsApplicationMixin$l(ApplicationV2$l) {",
     "mode": "fvtt",
     "file": "fvtt/base/app-task-runner.js",
-    "rewrite": false,
-    "bundle": ""
+    "rewrite": true,
+    "bundle": "import {AppTaskRunner, AppTaskRunnerBasic, ImportOpts, UtilTempDocumentCache, UtilDocuments, UtilDocumentItem, UtilWalker, UtilUuid, UtilUuidFauxCompendium, UtilChat, VetoolsSaverImages} from './splited/fvtt/base/app-task-runner.js';",
+    "transform": {
+      "prepend": "import {SharedConsts} from '../../../../shared/SharedConsts.js';\nimport {LGT, LGTD} from '../core/util-foundry.js';\nimport {UtilApplications} from '../core/util-hooks-applications.js';\nimport {Consts, UtilCompat} from '../core/util-versions.js';\nimport {Config} from '../core/config-settings.js';\n",
+      "append": "\nexport {\n\tAppTaskRunner,\n\tAppTaskRunnerBasic,\n\tImportOpts,\n\tUtilTempDocumentCache,\n\tUtilDocuments,\n\tUtilDocumentItem,\n\tUtilWalker,\n\tUtilUuid,\n\tUtilUuidFauxCompendium,\n\tUtilChat,\n\tVetoolsSaverImages,\n};\n"
+    }
   },
   {
     "line": "class DescriptionRenderer {",
     "mode": "fvtt",
     "file": "fvtt/base/description-renderer.js",
     "rewrite": false,
-    "bundle": ""
+    "bundle": "",
+    "transform": {
+      "append": "\nexport {\n\tDescriptionRenderer,\n\tUtilDocumentActor,\n\tActorMultiImportHelper,\n};\n"
+    }
   },
   {
     "line": "class ImportList extends MixinHidableApplication(HandlebarsApplicationMixin$k(ApplicationV2$k)) {",
     "mode": "fvtt",
     "file": "fvtt/base/import-list-base.js",
-    "rewrite": false,
-    "bundle": ""
+    "rewrite": true,
+    "bundle": "import {ImportList, ImportListCharacter, ImportListFeature, ImplementationRegistryBase, ImplementationRegistryImportList, Charactermancer_AvailableProficiencyInfoBase, Charactermancer_AvailableLanguageProficiencyInfo} from './splited/fvtt/base/import-list-base.js';",
+    "transform": {
+      "prepend": "import {SharedConsts} from '../../../../shared/SharedConsts.js';\nimport {Util} from '../core/util-foundry.js';\nimport {MixinHidableApplication} from '../core/util-hooks-applications.js';\nimport {Consts} from '../core/util-versions.js';\nimport {Config} from '../core/config-settings.js';\nimport {ChooseImporter} from '../importer/choose-importer.js';\nconst {HandlebarsApplicationMixin: HandlebarsApplicationMixin$k, ApplicationV2: ApplicationV2$k} = foundry.applications.api;\nconst ChooseImporter$1 = {ChooseImporter};\n",
+      "append": "\nexport {\n\tImportList,\n\tImportListCharacter,\n\tImportListFeature,\n\tImplementationRegistryBase,\n\tImplementationRegistryImportList,\n\tCharactermancer_AvailableProficiencyInfoBase,\n\tCharactermancer_AvailableLanguageProficiencyInfo,\n};\n"
+    }
   },
   {
     "line": "class UtilEntityPropNamespacer {",
     "mode": "fvtt",
     "file": "fvtt/base/entity-utils.js",
-    "rewrite": false,
-    "bundle": ""
+    "rewrite": true,
+    "bundle": "import {UtilEntityPropNamespacer, UtilEntityBase, IntegrationBabele, CompendiumCacheKeyProviderBase, CompendiumCacheKeyProviderGeneric, CompendiumCacheKeyProviderItem, UtilEntityItem, Charactermancer_AvailableWeaponProficiencyInfo, Charactermancer_AvailableProficiencyManager, IntegrationLootsheetSimple, CustomizerStateBase, UtilEntityGeneric, UtilTaskRunnerStatus, ImportEntryManager, CompendiumCacheUtil, ActiveEffectMeta, UtilActiveEffects, UtilFoundryUtil, DocumentBuilderSharedUtil} from './splited/fvtt/base/entity-utils.js';",
+    "transform": {
+      "prepend": "import {SharedConsts} from '../../../../shared/SharedConsts.js';\nimport {UtilCompat} from '../core/util-versions.js';\nimport {Config} from '../core/config-settings.js';\nimport {Charactermancer_AvailableProficiencyInfoBase} from './import-list-base.js';\nimport {UtilWalker} from './app-task-runner.js';\n",
+      "append": "\nexport {\n\tUtilEntityPropNamespacer,\n\tUtilEntityBase,\n\tIntegrationBabele,\n\tCompendiumCacheKeyProviderBase,\n\tCompendiumCacheKeyProviderGeneric,\n\tCompendiumCacheKeyProviderItem,\n\tUtilEntityItem,\n\tCharactermancer_AvailableWeaponProficiencyInfo,\n\tCharactermancer_AvailableProficiencyManager,\n\tIntegrationLootsheetSimple,\n\tCustomizerStateBase,\n\tUtilEntityGeneric,\n\tUtilTaskRunnerStatus,\n\tImportEntryManager,\n\tCompendiumCacheUtil,\n\tActiveEffectMeta,\n\tUtilActiveEffects,\n\tUtilFoundryUtil,\n\tDocumentBuilderSharedUtil,\n};\n"
+    }
   },
   {
     "line": "class DataConverter {",
     "mode": "fvtt",
     "file": "fvtt/base/data-converter-base.js",
-    "rewrite": false,
-    "bundle": ""
+    "rewrite": true,
+    "bundle": "import {DataConverter, DataConverterJournal, SideDataInterfaceBase, SideDataInterfaceTable, DdbImporterIconFileAdapterBase, DdbImporterIconFileAdapter, UtilEntityPropNamespacerCreatureFeature, CompendiumCacheKeyProviderCreatureFeature, UtilEntityCreatureFeature, DdbImporterIconFileAdapterClassFeatures, DdbImporterIconFileAdapterNamedMonsterFeatures, DdbImporterIconFileAdapterRaces, DdbImporterIconFileAdapterItems, CompendiumCache, ImageFetcherBase, ImageFetcherTable, DescriptionRendererJournal, VetoolsSaverUtils, VetoolsSaverImagesFromFluff, IconProviderDdbImporter, IconProviderDndStar} from './splited/fvtt/base/data-converter-base.js';",
+    "transform": {
+      "prepend": "import {SharedConsts} from '../../../../shared/SharedConsts.js';\nimport {LGT, LGTD} from '../core/util-foundry.js';\nimport {UtilApplications} from '../core/util-hooks-applications.js';\nimport {UtilCompat} from '../core/util-versions.js';\nimport {ConfigConsts} from '../core/config-consts.js';\nimport {Config} from '../core/config-settings.js';\nimport {VetoolsSaverImages, UtilDocumentItem, UtilUuid, UtilUuidFauxCompendium} from './app-task-runner.js';\nimport {UtilEntityBase, UtilEntityGeneric, UtilActiveEffects, UtilFoundryUtil, DocumentBuilderSharedUtil, CompendiumCacheKeyProviderGeneric} from './entity-utils.js';\n",
+      "append": "\nexport {\n\tDataConverter,\n\tDataConverterJournal,\n\tSideDataInterfaceBase,\n\tSideDataInterfaceTable,\n\tDdbImporterIconFileAdapterBase,\n\tDdbImporterIconFileAdapter,\n\tUtilEntityPropNamespacerCreatureFeature,\n\tCompendiumCacheKeyProviderCreatureFeature,\n\tUtilEntityCreatureFeature,\n\tDdbImporterIconFileAdapterClassFeatures,\n\tDdbImporterIconFileAdapterNamedMonsterFeatures,\n\tDdbImporterIconFileAdapterRaces,\n\tDdbImporterIconFileAdapterItems,\n\tCompendiumCache,\n\tImageFetcherBase,\n\tImageFetcherTable,\n\tDescriptionRendererJournal,\n\tVetoolsSaverUtils,\n\tVetoolsSaverImagesFromFluff,\n\tIconProviderDdbImporter,\n\tIconProviderDndStar,\n};\n"
+    }
   },
   {
     "line": "class UtilFolders {",
     "mode": "fvtt",
+    "file": "fvtt/base/util-folders.js",
+    "rewrite": true,
+    "bundle": "import {UtilFolders, UtilJournalEntries, UtilFolderPathBuilder, FolderIdMeta, FolderPathMeta} from './splited/fvtt/base/util-folders.js';",
+    "transform": {
+      "prepend": "import {Util} from '../core/util-foundry.js';\nimport {Config} from '../core/config-settings.js';\nimport {UtilDocuments} from './app-task-runner.js';\n",
+      "append": "\nexport {\n\tUtilFolders,\n\tUtilJournalEntries,\n\tUtilFolderPathBuilder,\n\tFolderIdMeta,\n\tFolderPathMeta,\n};\n"
+    }
+  },
+  {
+    "line": "class ImporterDragDropSuppressor {",
+    "mode": "fvtt",
     "file": "fvtt/base/folders-importer-base.js",
-    "rewrite": false,
-    "bundle": ""
+    "rewrite": true,
+    "bundle": "import {ImporterDragDropSuppressor, UtilDocumentSource, FolderPathBuilder, FolderPathBuilderApp, FolderPathBuilderComposite, ImporterBase, ImporterBase$1, PageFilterClassesRawFvtt, ModalFilterBackgroundsFvtt, ModalFilterClassesFvtt, ModalFilterFeatsFvtt, ModalFilterRacesFvtt, ModalFilterSpellsFvtt, ModalFilterItemsFvtt} from './splited/fvtt/base/folders-importer-base.js';",
+    "transform": {
+      "prepend": "import {SharedConsts} from '../../../../shared/SharedConsts.js';\nimport {Util} from '../core/util-foundry.js';\nimport {UtilApplications} from '../core/util-hooks-applications.js';\nimport {Consts} from '../core/util-versions.js';\nimport {ConfigConsts} from '../core/config-consts.js';\nimport {Config} from '../core/config-settings.js';\nimport {ChooseImporter} from '../importer/choose-importer.js';\nimport {ImportOpts, UtilDocuments} from './app-task-runner.js';\nimport {UtilFolders, UtilJournalEntries, UtilFolderPathBuilder, FolderIdMeta, FolderPathMeta} from './util-folders.js';\nconst ChooseImporter$1 = {ChooseImporter};\n",
+      "append": "\nexport {\n\tImporterDragDropSuppressor,\n\tUtilDocumentSource,\n\tFolderPathBuilder,\n\tFolderPathBuilderApp,\n\tFolderPathBuilderComposite,\n\tImporterBase,\n\tImporterBase$1,\n\tPageFilterClassesRawFvtt,\n\tModalFilterBackgroundsFvtt,\n\tModalFilterClassesFvtt,\n\tModalFilterFeatsFvtt,\n\tModalFilterRacesFvtt,\n\tModalFilterSpellsFvtt,\n\tModalFilterItemsFvtt,\n};\n"
+    }
   },
   {
     "line": "class Charactermancer_AdditionalSpellsFlatSpell {",
     "mode": "fvtt",
     "file": "fvtt/charactermancer/charactermancer-additionalspells.js",
     "rewrite": false,
-    "bundle": ""
+    "bundle": "",
+    "transform": {
+      "append": "\nexport {\n\tUtilDataSource,\n};\n"
+    }
   },
   {
     "line": "class DataPrimerBase {",
     "mode": "fvtt",
     "file": "fvtt/data-primer/data-primer-base.js",
-    "rewrite": false,
-    "bundle": ""
+    "rewrite": true,
+    "bundle": "import {DataPrimerBase, LinkedEntityLoader, DataPrimerFauxFeatureClassSubclassBase, DataPrimerFauxFeaturesGeneric, DataPrimerFauxFeaturesBase, DataPrimerConsts, _DataPrimerFauxOptionalfeaturesUtils, DataPrimerFauxFeatureClassSubclassOptionalfeature, DataPrimerFauxOptionalfeaturesGeneric, DataPrimerFauxOptionalfeatures, ThreeDiTokenAdapterBase, ThreeDiTokenAdapterCreature, DataPrimerActor, DataPrimerCreature, ThreeDiTokenAdapterVehicle, DataPrimerVehicle, DataConverterFeature, CompendiumCacheKeyProviderClassSubclassFeature, UtilEntityClassSubclassFeature, SideDataInterfaceClassSubclassFeature, ImageFetcherClassSubclassFeature, UtilDataConverter, UtilProficiencyBonus, UtilDamageTypes} from './splited/fvtt/data-primer/data-primer-base.js';",
+    "transform": {
+      "prepend": "import {SharedConsts} from '../../../../shared/SharedConsts.js';\nimport {UtilCompat} from '../core/util-versions.js';\nimport {Config} from '../core/config-settings.js';\nimport {Vetools, VetoolsLinks} from '../core/vetools-core.js';\nimport {ModalFilterClassesFvtt, UtilDocumentSource} from '../base/folders-importer-base.js';\nimport {CompendiumCacheKeyProviderBase, UtilEntityBase} from '../base/entity-utils.js';\nimport {DataConverter, SideDataInterfaceBase, ImageFetcherBase} from '../base/data-converter-base.js';\nconst {Parser, DataUtil, UrlUtil, DataLoader, MiscUtil, SortUtil, CollectionUtil, Renderer, PrereleaseUtil, BrewUtil2, CONFIG, foundry} = globalThis;\n",
+      "append": "\nexport {\n\tDataPrimerBase,\n\tLinkedEntityLoader,\n\tDataPrimerFauxFeatureClassSubclassBase,\n\tDataPrimerFauxFeaturesGeneric,\n\tDataPrimerFauxFeaturesBase,\n\tDataPrimerConsts,\n\t_DataPrimerFauxOptionalfeaturesUtils,\n\tDataPrimerFauxFeatureClassSubclassOptionalfeature,\n\tDataPrimerFauxOptionalfeaturesGeneric,\n\tDataPrimerFauxOptionalfeatures,\n\tThreeDiTokenAdapterBase,\n\tThreeDiTokenAdapterCreature,\n\tDataPrimerActor,\n\tDataPrimerCreature,\n\tThreeDiTokenAdapterVehicle,\n\tDataPrimerVehicle,\n\tDataConverterFeature,\n\tCompendiumCacheKeyProviderClassSubclassFeature,\n\tUtilEntityClassSubclassFeature,\n\tSideDataInterfaceClassSubclassFeature,\n\tImageFetcherClassSubclassFeature,\n\tUtilDataConverter,\n\tUtilProficiencyBonus,\n\tUtilDamageTypes,\n};\n"
+    }
   },
   {
     "line": "class UtilActors {",
     "mode": "fvtt",
     "file": "fvtt/actor/util-actors.js",
-    "rewrite": false,
-    "bundle": ""
+    "rewrite": true,
+    "bundle": "import {UtilActors, UtilActorsDamageResImmVulnConditionImm, SpellPsiPointsItemBuilder, SpellPointsItemBuilder, PsiPointsItemBuilder, IntegrationDdbImporter, Charactermancer_Class_Util, UtilCompendium, UtilAdvancementsBackingCompendium, UtilAdvancements, UtilAdvancementsEntry, UtilItems, DocumentBuilderItemBase, UtilActivityBuilderSpell, UtilActivityBuilderPsionic, DamageBlocksCategorized, IdProviderActivities, ManagerActivityBuildersBase, DiceParseInfoBase, DiceParseInfo, DiceParseInfoMulti, DiceTagParserChunkInfo, DiceTagParserBase, DiceTagParserPlayer, ExpressionTransformerStub, ExpressionTransformerPlayer, ExpressionTransformerNonPlayer, DamageBlockCategorizerPlayer, ManagerActivityBuildersPlayer, ActivityBuilderBase, ActivityBuilderPlayerBase, ActivityBuilderPlayerSave, ActivityBuilderPlayerAttack, ActivityBuilderPlayerHeal, ActivityBuilderGenericDamage, ActivityBuilderSpellBase, ActivityBuilderPlayerUtility, ActivityBuilderGenericUtility, CompositeMutatorActivationCreature, CompositeMutatorActivationPlayer, CompositeMutatorActivationVehicle, ActivityBuilderGenericHeal, UtilActivityBuilder, CompositeMutatorCheckPlayer, CompositeMutatorCheckSpell, CompositeMutatorCheckNonPlayer, ActivityBuilderGenericCheck, CompositeMutatorGenericRangePlayer, DocumentBuilderItemPlayer, UtilActivityBuilderConsumptionTargets, SideDataInterfaceClass, ImageFetcherClass, UtilAdvice} from './splited/fvtt/actor/util-actors.js';",
+    "transform": {
+      "prepend": "import {SharedConsts} from '../../../../shared/SharedConsts.js';\nimport {Util, LGT, LGTD} from '../core/util-foundry.js';\nimport {Dnd5eUtil, Consts, UtilCompat} from '../core/util-versions.js';\nimport {ConfigConsts} from '../core/config-consts.js';\nimport {Config} from '../core/config-settings.js';\nimport {Vetools} from '../core/vetools-core.js';\nimport {UtilApplications} from '../core/util-hooks-applications.js';\nimport {UtilDocumentItem} from '../base/app-task-runner.js';\nimport {DescriptionRenderer, UtilDocumentActor} from '../base/description-renderer.js';\nimport {UtilEntityGeneric, UtilActiveEffects} from '../base/entity-utils.js';\nimport {UtilDocumentSource} from '../base/folders-importer-base.js';\nimport {DataConverter, SideDataInterfaceBase, CompendiumCacheKeyProviderCreatureFeature, CompendiumCache, ImageFetcherBase} from '../base/data-converter-base.js';\nimport {LinkedEntityLoader, UtilDataConverter, UtilProficiencyBonus} from '../data-primer/data-primer-base.js';\nimport {SITE_STYLE__CLASSIC} from '../../../5et/consts.js';\nimport {VetoolsConfig} from '../../../5et/utils-config/utils-config-config.js';\nconst {MiscUtil, Parser, DataUtil, UrlUtil, CollectionUtil, SortUtil, Renderer, CONFIG, TokenDocument, foundry} = globalThis;\nconst VetoolsConfig$1 = {VetoolsConfig};\n",
+      "append": "\nexport {\n\tUtilActors,\n\tUtilActorsDamageResImmVulnConditionImm,\n\tSpellPsiPointsItemBuilder,\n\tSpellPointsItemBuilder,\n\tPsiPointsItemBuilder,\n\tIntegrationDdbImporter,\n\tCharactermancer_Class_Util,\n\tUtilCompendium,\n\tUtilAdvancementsBackingCompendium,\n\tUtilAdvancements,\n\tUtilAdvancementsEntry,\n\tUtilItems,\n\tDocumentBuilderItemBase,\n\tUtilActivityBuilderSpell,\n\tUtilActivityBuilderPsionic,\n\t_DamageBlockCategorized,\n\tDamageBlocksCategorized,\n\tIdProviderActivities,\n\tManagerActivityBuildersBase,\n\tDamageBlockCategorizerBase,\n\tDiceParseInfoBase,\n\tDiceParseInfo,\n\tDiceParseInfoMulti,\n\tDiceTagParserChunkInfo,\n\tDiceTagParserBase,\n\tDiceTagParserPlayer,\n\t_ExpressionTransformerBase,\n\tExpressionTransformerStub,\n\tExpressionTransformerPlayer,\n\tExpressionTransformerNonPlayer,\n\tDamageBlockCategorizerPlayer,\n\tManagerActivityBuildersPlayer,\n\tActivityBuilderBase,\n\tActivityBuilderPlayerBase,\n\tActivityBuilderPlayerSave,\n\tActivityBuilderPlayerAttack,\n\tActivityBuilderPlayerHeal,\n\tActivityBuilderGenericDamage,\n\tActivityBuilderSpellBase,\n\tActivityBuilderPlayerUtility,\n\tActivityBuilderGenericUtility,\n\tCompositeMutatorBase,\n\t_CompositeMutatorActivationBase,\n\tCompositeMutatorActivationCreature,\n\tCompositeMutatorActivationPlayer,\n\tCompositeMutatorActivationVehicle,\n\tActivityBuilderGenericHeal,\n\tUtilActivityBuilder,\n\t_CompositeMutatorCheckBase,\n\tCompositeMutatorCheckPlayer,\n\tCompositeMutatorCheckSpell,\n\tCompositeMutatorCheckNonPlayer,\n\tActivityBuilderGenericCheck,\n\t_CompositeMutatorTargetBase,\n\tCompositeMutatorGenericRangePlayer,\n\tDocumentBuilderItemPlayer,\n\tUtilActivityBuilderConsumptionTargets,\n\tSideDataInterfaceClass,\n\tImageFetcherClass,\n\tUtilAdvice,\n};\n"
+    }
   },
   {
     "line": "class DataConverterClassSubclassFeature extends DataConverterFeature {",
     "mode": "fvtt",
     "file": "fvtt/data-converter/data-converter-class-feature.js",
-    "rewrite": false,
-    "bundle": ""
+    "rewrite": true,
+    "bundle": "import {DataConverterClassSubclassFeature, DataPrimerClass, DataPrimerFeature, DataPrimerClassSubclassFeature, SideDataInterfaceFeat, ImageFetcherFeat, DataConverterFeat, DataPrimerFeat, SideDataInterfaceOptionalfeature, CompendiumCacheKeyProviderOptionalfeature, UtilEntityOptionalfeature, ImageFetcherOptionalfeature, DataConverterOptionalfeature, DataPrimerOptionalfeature, DataPrimerSpell} from './splited/fvtt/data-converter/data-converter-class-feature.js';",
+    "transform": {
+      "prepend": "import {SharedConsts} from '../../../../shared/SharedConsts.js';\nimport {UtilApplications} from '../core/util-hooks-applications.js';\nimport {Config} from '../core/config-settings.js';\nimport {Vetools} from '../core/vetools-core.js';\nimport {DescriptionRenderer} from '../base/description-renderer.js';\nimport {CompendiumCache, ImageFetcherBase} from '../base/data-converter-base.js';\nimport {CompendiumCacheKeyProviderGeneric, UtilEntityBase, UtilEntityGeneric, UtilActiveEffects} from '../base/entity-utils.js';\nimport {DataPrimerBase, LinkedEntityLoader, DataConverterFeature, CompendiumCacheKeyProviderClassSubclassFeature, UtilEntityClassSubclassFeature, SideDataInterfaceClassSubclassFeature, ImageFetcherClassSubclassFeature, UtilDataConverter} from '../data-primer/data-primer-base.js';\nimport {DataPrimer} from '../data-primer/data-primer-maps.js';\nimport {DocumentBuilderItemPlayer, Charactermancer_Class_Util, UtilActivityBuilderConsumptionTargets, UtilAdvice} from '../actor/util-actors.js';\nconst {DataLoader, DataUtil, MiscUtil, Renderer, UrlUtil, PrereleaseUtil, BrewUtil2} = globalThis;\nconst DataPrimer$1 = {DataPrimer};\n",
+      "append": "\nexport {\n\tDataConverterClassSubclassFeature,\n\tDataPrimerClass,\n\tDataPrimerFeature,\n\tDataPrimerClassSubclassFeature,\n\tSideDataInterfaceFeat,\n\tImageFetcherFeat,\n\tDataConverterFeat,\n\tDataPrimerFeat,\n\tSideDataInterfaceOptionalfeature,\n\tCompendiumCacheKeyProviderOptionalfeature,\n\tUtilEntityOptionalfeature,\n\tImageFetcherOptionalfeature,\n\tDataConverterOptionalfeature,\n\tDataPrimerOptionalfeature,\n\tDataPrimerSpell,\n};\n"
+    }
   },
   {
     "line": "class UtilsAdditionalSpells {",
@@ -529,28 +609,41 @@
     "mode": "fvtt",
     "file": "fvtt/data-primer/data-primer-maps.js",
     "rewrite": false,
-    "bundle": ""
+    "bundle": "",
+    "transform": {
+      "append": "\nexport {\n\tDataPrimer,\n};\n"
+    }
   },
   {
     "line": "class DataBundlePrecursor {",
     "mode": "fvtt",
     "file": "fvtt/data/data-bundle.js",
     "rewrite": false,
-    "bundle": ""
+    "bundle": "",
+    "transform": {
+      "append": "\nexport {\n\tDataPipelineConsts,\n};\n"
+    }
   },
   {
     "line": "class DataPipelineUi {",
     "mode": "fvtt",
     "file": "fvtt/data/data-pipeline-ui.js",
-    "rewrite": false,
-    "bundle": ""
+    "rewrite": true,
+    "bundle": "import {AppFilter, DocumentCollectionAppFilter, CompendiumListAppFilter, AppSourceSelectorMulti, ImplementationRegistryDataPipelinesList, UtilWorldDataSourceSelector} from './splited/fvtt/data/data-pipeline-ui.js';",
+    "transform": {
+      "prepend": "import {SharedConsts} from '../../../../shared/SharedConsts.js';\nimport {Util} from '../core/util-foundry.js';\nimport {UtilApplications} from '../core/util-hooks-applications.js';\nimport {Consts, UtilGameSettings} from '../core/util-versions.js';\nimport {Config} from '../core/config-settings.js';\nimport {ImplementationRegistryBase} from '../base/import-list-base.js';\nimport {DataPipelineConsts} from './data-bundle.js';\n",
+      "append": "\nexport {\n\tAppFilter,\n\tDocumentCollectionAppFilter,\n\tCompendiumListAppFilter,\n\tAppSourceSelectorMultiAppFilter,\n\tAppSourceSelectorMulti,\n\tImplementationRegistryDataPipelinesList,\n\tUtilWorldDataSourceSelector,\n\tDataPipelineUi,\n};\n"
+    }
   },
   {
     "line": "class Charactermancer_Race_Util {",
     "mode": "fvtt",
     "file": "fvtt/charactermancer/charactermancer-race-util.js",
     "rewrite": false,
-    "bundle": ""
+    "bundle": "",
+    "transform": {
+      "append": "\nexport {\n\tDataPipelinesListGeneric,\n};\n"
+    }
   },
   {
     "line": "class DataConverterActor extends DataConverter {",
@@ -578,14 +671,20 @@
     "mode": "fvtt",
     "file": "fvtt/data/data-pipeline-config.js",
     "rewrite": false,
-    "bundle": ""
+    "bundle": "",
+    "transform": {
+      "append": "\nexport {\n\tCONFIG_BLOCKLIST,\n};\n"
+    }
   },
   {
     "line": "class Charactermancer_SourceTrackerBase extends BaseComponent {",
     "mode": "fvtt",
     "file": "fvtt/charactermancer/charactermancer-common.js",
     "rewrite": false,
-    "bundle": ""
+    "bundle": "",
+    "transform": {
+      "append": "\nexport {\n\tCharactermancer_Util,\n};\n"
+    }
   },
   {
     "line": "class Charactermancer_FeatureOptionsSelect extends BaseComponent {",
@@ -599,14 +698,20 @@
     "mode": "fvtt",
     "file": "fvtt/charactermancer/charactermancer-equipment.js",
     "rewrite": false,
-    "bundle": ""
+    "bundle": "",
+    "transform": {
+      "append": "\nexport {\n\tCurrencySheetAdapter,\n};\n"
+    }
   },
   {
     "line": "class ImporterCharacter extends ImporterBase {",
     "mode": "fvtt",
     "file": "fvtt/importer/importer-character.js",
     "rewrite": false,
-    "bundle": ""
+    "bundle": "",
+    "transform": {
+      "append": "\nexport {\n\tUtilTokens,\n};\n"
+    }
   },
   {
     "line": "class UtilDocumentItemSpell {",
@@ -620,21 +725,30 @@
     "mode": "fvtt",
     "file": "fvtt/importer/importer-race.js",
     "rewrite": false,
-    "bundle": ""
+    "bundle": "",
+    "transform": {
+      "append": "\nexport {\n\tImportListRace,\n};\n"
+    }
   },
   {
     "line": "class DataConverterClass extends DataConverter {",
     "mode": "fvtt",
     "file": "fvtt/importer/importer-class.js",
     "rewrite": false,
-    "bundle": ""
+    "bundle": "",
+    "transform": {
+      "append": "\nexport {\n\tImportListClass,\n};\n"
+    }
   },
   {
     "line": "class DataConverterBackground extends DataConverter {",
     "mode": "fvtt",
     "file": "fvtt/importer/importer-background.js",
     "rewrite": false,
-    "bundle": ""
+    "bundle": "",
+    "transform": {
+      "append": "\nexport {\n\tImportListBackground,\n};\n"
+    }
   },
   {
     "line": "class PageFilterVehiclesFvtt extends MixinPageFilterThreeDi(PageFilterVehicles) {}",
@@ -648,7 +762,10 @@
     "mode": "fvtt",
     "file": "fvtt/importer/importer-adventure-book.js",
     "rewrite": false,
-    "bundle": ""
+    "bundle": "",
+    "transform": {
+      "append": "\nexport {\n\tImportListFacility,\n\tUtilLightDarkTheme,\n};\n"
+    }
   },
   {
     "line": "class PageFilterImportSpecialPackages extends PageFilterBase {",
@@ -669,14 +786,21 @@
     "mode": "fvtt",
     "file": "fvtt/importer/choose-importer.js",
     "rewrite": false,
-    "bundle": ""
+    "bundle": "",
+    "transform": {
+      "append": "\nexport {\n\tChooseImporter,\n};\n"
+    }
   },
   {
     "line": "class MenuToolInfo {",
     "mode": "fvtt",
     "file": "fvtt/menu/menu-collection-tools.js",
-    "rewrite": false,
-    "bundle": ""
+    "rewrite": true,
+    "bundle": "import {MenuToolInfo, Menu, BaseCollectionTool, CollectionCleaner, CollectionFolderizer, CollectionOwnershipUpdaterAppFilter, CollectionOwnershipUpdater, CollectionTokenUpdater, CollectionDeduplicator, BaseCompendiumListTool, CompendiumListOwnershipUpdater} from './splited/fvtt/menu/menu-collection-tools.js';",
+    "transform": {
+      "prepend": "import {SharedConsts} from '../../../../shared/SharedConsts.js';\nimport {Util} from '../core/util-foundry.js';\nimport {UtilApplications} from '../core/util-hooks-applications.js';\nimport {Consts, UtilCompat} from '../core/util-versions.js';\nimport {Config} from '../core/config-settings.js';\nimport {AppTaskRunnerBasic, UtilDocuments} from '../base/app-task-runner.js';\nimport {UtilDocumentActor} from '../base/description-renderer.js';\nimport {DocumentCollectionAppFilter, CompendiumListAppFilter} from '../data/data-pipeline-ui.js';\nimport {UtilActors} from '../actor/util-actors.js';\n",
+      "append": "\nexport {\n\tMenuToolInfo,\n\tMenu,\n\tBaseCollectionTool,\n\tCollectionCleaner,\n\tCollectionFolderizer,\n\tCollectionOwnershipUpdaterAppFilter,\n\tCollectionOwnershipUpdater,\n\tCollectionTokenUpdater,\n\tCollectionDeduplicator,\n\tBaseCompendiumListTool,\n\tCompendiumListOwnershipUpdater,\n};\n"
+    }
   },
   {
     "line": "const TOOLTIP_NOTHING = `Failed to generate a result! This is normally due to all potential matches being filtered out. You may want to adjust your filters to be more permissive.`;",
@@ -704,42 +828,76 @@
     "mode": "fvtt",
     "file": "fvtt/lootgen/lootgen-fvtt.js",
     "rewrite": false,
-    "bundle": ""
+    "bundle": "",
+    "transform": {
+      "append": "\nexport {\n\tUtilImporter,\n};\n"
+    }
   },
   {
     "line": "class Patcher_TextEditor {",
     "mode": "fvtt",
     "file": "fvtt/patcher/patcher-texteditor.js",
-    "rewrite": false,
-    "bundle": ""
+    "rewrite": true,
+    "bundle": "import {Patcher_TextEditor} from './splited/fvtt/patcher/patcher-texteditor.js';",
+    "transform": {
+      "prepend": "import {LGT} from '../core/util-foundry.js';\nimport {Consts} from '../core/util-versions.js';\nimport {UtilLibWrapper} from '../core/util-hooks-applications.js';\nimport {Config} from '../core/config-settings.js';\nimport {ImportOpts, UtilUuid, UtilUuidFauxCompendium} from '../base/app-task-runner.js';\nimport {UtilEvents} from '../base/util-handlebars.js';\nimport {UtilDataConverter} from '../data-primer/data-primer-base.js';\nimport {ChooseImporter} from '../importer/choose-importer.js';\nimport {UtilImporter} from '../lootgen/lootgen-fvtt.js';\nimport {VetoolsConfig} from '../../../5et/utils-config/utils-config-config.js';\nconst {VeCt, DataLoader} = globalThis;\nconst ChooseImporter$1 = {ChooseImporter};\nconst VetoolsConfig$1 = VetoolsConfig;\n",
+      "append": "\nexport {\n\tPatcher_TextEditor,\n};\n"
+    }
   },
   {
     "line": "class LootGenUiFvtt extends LootGenUi {",
     "mode": "fvtt",
     "file": "fvtt/lootgen/lootgen-ui-fvtt.js",
     "rewrite": false,
-    "bundle": ""
+    "bundle": "",
+    "transform": {
+      "prepend": "const {HandlebarsApplicationMixin: HandlebarsApplicationMixin$8, ApplicationV2: ApplicationV2$8} = foundry.applications.api;\n",
+      "append": "\nexport {\n\tLootGeneratorApp,\n};\n"
+    }
   },
   {
     "line": "class WorldDataSourceSelector extends HandlebarsApplicationMixin$7(ApplicationV2$7) {",
     "mode": "fvtt",
     "file": "fvtt/world/world-data-source-selector.js",
-    "rewrite": false,
-    "bundle": ""
+    "rewrite": true,
+    "bundle": "import {WorldDataSourceSelector, WorldDataSourceSelector$1} from './splited/fvtt/world/world-data-source-selector.js';",
+    "transform": {
+      "prepend": "import {SharedConsts} from '../../../../shared/SharedConsts.js';\nimport {Util} from '../core/util-foundry.js';\nimport {UtilApplications} from '../core/util-hooks-applications.js';\nimport {Consts} from '../core/util-versions.js';\nimport {AppSourceSelectorMultiAppFilter, AppSourceSelectorMulti, ImplementationRegistryDataPipelinesList, UtilWorldDataSourceSelector, DataPipelineUi} from '../data/data-pipeline-ui.js';\nconst {HandlebarsApplicationMixin: HandlebarsApplicationMixin$7, ApplicationV2: ApplicationV2$7} = foundry.applications.api;\n",
+      "append": "\nexport {\n\tWorldDataSourceSelector,\n\tWorldDataSourceSelector$1,\n};\n"
+    }
   },
   {
     "line": "class UtilWorldContentBlocklist {",
     "mode": "fvtt",
     "file": "fvtt/world/world-content-blocklist.js",
-    "rewrite": false,
-    "bundle": ""
+    "rewrite": true,
+    "bundle": "import {UtilWorldContentBlocklist, WorldContentBlocklistSourceSelector, WorldContentBlocklist, WorldContentBlocklist$1} from './splited/fvtt/world/world-content-blocklist.js';",
+    "transform": {
+      "prepend": "import {SharedConsts} from '../../../../shared/SharedConsts.js';\nimport {Util, LGT} from '../core/util-foundry.js';\nimport {UtilHooks, UtilApplications} from '../core/util-hooks-applications.js';\nimport {Consts, UtilGameSettings} from '../core/util-versions.js';\nimport {Config} from '../core/config-settings.js';\nimport {AppSourceSelectorMulti} from '../data/data-pipeline-ui.js';\nimport {CONFIG_BLOCKLIST} from '../data/data-pipeline-config.js';\nimport {DataPipelinesListGeneric} from '../charactermancer/charactermancer-race-util.js';\nimport {UtilDataSource} from '../charactermancer/charactermancer-additionalspells.js';\nimport {SITE_STYLE__CLASSIC} from '../../../5et/consts.js';\nconst {ExcludeUtil, MiscUtil, Parser, SourceUtil, DataUtil, InputUiUtil, BlocklistUi} = globalThis;\nconst VetoolsConfig$1 = {get: () => Config.getRulesVersion()};\n",
+      "append": "\nexport {\n\tUtilWorldContentBlocklist,\n\tDataPipelinesListBlocklist,\n\tWorldContentBlocklistSourceSelector,\n\tWorldContentBlocklist,\n\tWorldContentBlocklist$1,\n};\n"
+    }
   },
   {
     "line": "class ContentUpdaterConsts {",
     "mode": "fvtt",
     "file": "fvtt/world/content-updater.js",
-    "rewrite": false,
-    "bundle": ""
+    "rewrite": true,
+    "bundle": "import {ContentUpdaterSourceSelector, APP_TITLE} from './splited/fvtt/world/content-updater.js';",
+    "transform": {
+      "prepend": "import {SharedConsts} from '../../../../shared/SharedConsts.js';\nimport {Util} from '../core/util-foundry.js';\nimport {Consts} from '../core/util-versions.js';\nimport {UtilApplications} from '../core/util-hooks-applications.js';\nimport {AppFilter, AppSourceSelectorMulti} from '../data/data-pipeline-ui.js';\nimport {DataPipelinesListBlocklist} from './world-content-blocklist.js';\nimport {UtilDataSource} from '../charactermancer/charactermancer-additionalspells.js';\nimport {UtilFolders} from '../base/util-folders.js';\nimport {UtilDocuments, AppTaskRunnerBasic} from '../base/app-task-runner.js';\nimport {ChooseImporter} from '../importer/choose-importer.js';\nimport {UtilAdvancementsBackingCompendium} from '../actor/util-actors.js';\nconst {InputUiUtil, StorageUtil, BaseComponent, RenderableCollectionBase, ComponentUiUtil, ListSelectClickHandlerBase, ListItem, VeLock, CryptUtil} = globalThis;\n",
+      "append": "\nexport {\n\tContentUpdaterSourceSelector,\n\tAPP_TITLE,\n};\n"
+    }
+  },
+  {
+    "line": "class ImportSpecialImagePreloader extends HandlebarsApplicationMixin$4(ApplicationV2$4) {",
+    "mode": "fvtt",
+    "file": "fvtt/world/import-special-image-preloader.js",
+    "rewrite": true,
+    "bundle": "import {ImportSpecialImagePreloader} from './splited/fvtt/world/import-special-image-preloader.js';",
+    "transform": {
+      "prepend": "import {SharedConsts} from '../../../../shared/SharedConsts.js';\nimport {Consts} from '../core/util-versions.js';\nimport {Config} from '../core/config-settings.js';\nimport {UtilApplications} from '../core/util-hooks-applications.js';\nimport {VetoolsSaverImages} from '../base/app-task-runner.js';\nconst {MiscUtil, ComponentUiUtil, BaseComponent} = globalThis;\nconst {HandlebarsApplicationMixin: HandlebarsApplicationMixin$4, ApplicationV2: ApplicationV2$4} = foundry.applications.api;\n",
+      "append": "\nexport {\n\tImportSpecialImagePreloader,\n};\n"
+    }
   },
   {
     "line": "class MenuCollectionTools extends Menu {",
@@ -749,11 +907,183 @@
     "bundle": ""
   },
   {
-    "line": "class Patcher_Token {",
+    "line": "class UtilRenderer {",
     "mode": "fvtt",
-    "file": "fvtt/patcher/patcher-token-chat-actor.js",
+    "file": "fvtt/menu/util-renderer-migrate.js",
+    "rewrite": true,
+    "bundle": "import {UtilRenderer, UtilMigrate} from './splited/fvtt/menu/util-renderer-migrate.js';",
+    "transform": {
+      "prepend": "import {UtilHooks} from '../core/util-hooks-applications.js';\nimport {Config} from '../core/config-settings.js';\n",
+      "append": "\nexport {\n\tUtilRenderer,\n\tUtilMigrate,\n};\n"
+    }
+  },
+  {
+    "line": "class MenuTitle extends Menu {",
+    "mode": "fvtt",
+    "file": "fvtt/menu/menu-collection-tools-3.js",
     "rewrite": false,
     "bundle": ""
+  },
+  {
+    "line": "class UtilSocket {",
+    "mode": "fvtt",
+    "file": "fvtt/menu/util-socket-show-sheet.js",
+    "rewrite": true,
+    "bundle": "import {UtilSocket, ShowSheet} from './splited/fvtt/menu/util-socket-show-sheet.js';",
+    "transform": {
+      "prepend": "import {SharedConsts} from '../../../../shared/SharedConsts.js';\nimport {UtilApplications} from '../core/util-hooks-applications.js';\nimport {UtilMigrate} from './util-renderer-migrate.js';\nconst {MiscUtil} = globalThis;\n",
+      "append": "\nexport {\n\tUtilSocket,\n\tShowSheet,\n};\n"
+    }
+  },
+  {
+    "line": "class MenuTitleActor extends MenuTitle {",
+    "mode": "fvtt",
+    "file": "fvtt/menu/menu-collection-tools-4.js",
+    "rewrite": false,
+    "bundle": ""
+  },
+  {
+    "line": "class RivetBridge {",
+    "mode": "fvtt",
+    "file": "fvtt/menu/rivet-bridge.js",
+    "rewrite": true,
+    "bundle": "import {RivetBridge} from './splited/fvtt/menu/rivet-bridge.js';",
+    "transform": {
+      "prepend": "import {SharedConsts} from '../../../../shared/SharedConsts.js';\nimport {Config} from '../core/config-settings.js';\nimport {ChooseImporter} from '../importer/choose-importer.js';\nimport {LootGeneratorApp} from '../lootgen/lootgen-ui-fvtt.js';\nimport {UtilWorldContentBlocklist} from '../world/world-content-blocklist.js';\nimport {CurrencySheetAdapter} from '../charactermancer/charactermancer-equipment.js';\nimport {ActorMultiImportHelper} from '../base/description-renderer.js';\nimport {ImportOpts} from '../base/app-task-runner.js';\nimport {UtilImporter} from '../lootgen/lootgen-fvtt.js';\nimport {ImportSummary} from '../base/util-handlebars.js';\nconst {VeLock, MiscUtil, EventUtil, VeCt, DataLoader, Parser} = globalThis;\nconst ChooseImporter$1 = {ChooseImporter};\nconst LootGeneratorApp$1 = {LootGeneratorApp};\n",
+      "append": "\nexport {\n\tRivetBridge,\n};\n"
+    }
+  },
+  {
+    "line": "class StylerBase {",
+    "mode": "fvtt",
+    "file": "fvtt/menu/styler-core.js",
+    "rewrite": true,
+    "bundle": "import {StylerBase, StylerBackend, StylerCompact, StylerCompatibility, StylerMisc, UtilPatch, UtilPatcher} from './splited/fvtt/menu/styler-core.js';",
+    "transform": {
+      "prepend": "import {SharedConsts} from '../../../../shared/SharedConsts.js';\nimport {UtilGameSettings, UtilCompat} from '../core/util-versions.js';\nimport {ConfigConsts} from '../core/config-consts.js';\nimport {Config} from '../core/config-settings.js';\nimport {UtilBackend} from '../core/vetools-core.js';\nconst {VeLock, ee, ExtensionUtil} = globalThis;\nconst Config$1 = {Config};\n",
+      "append": "\nexport {\n\tStylerBase,\n\tStylerBackend,\n\tStylerCompact,\n\tStylerCompatibility,\n\tStylerMisc,\n\tUtilPatch,\n\tUtilPatcher,\n};\n"
+    }
+  },
+  {
+    "line": "class StylerTheme extends StylerBase {",
+    "mode": "fvtt",
+    "file": "fvtt/menu/styler-theme.js",
+    "rewrite": true,
+    "bundle": "import {StylerTheme, StylerUserRole, Styler} from './splited/fvtt/menu/styler-theme.js';",
+    "transform": {
+      "prepend": "import {UtilGameSettings} from '../core/util-versions.js';\nimport {ConfigConsts} from '../core/config-consts.js';\nimport {UtilHooks} from '../core/util-hooks-applications.js';\nimport {Config} from '../core/config-settings.js';\nimport {UtilLightDarkTheme} from '../importer/importer-adventure-book.js';\nimport {StylerBase, StylerBackend, StylerCompact, StylerCompatibility, StylerMisc, UtilPatch} from './styler-core.js';\n",
+      "append": "\nexport {\n\tStylerTheme,\n\tStylerUserRole,\n\tStyler,\n};\n"
+    }
+  },
+  {
+    "line": "class TabRenamer {",
+    "mode": "fvtt",
+    "file": "fvtt/menu/tab-renamer.js",
+    "rewrite": true,
+    "bundle": "import {TabRenamer} from './splited/fvtt/menu/tab-renamer.js';",
+    "transform": {
+      "prepend": "import {UtilHooks} from '../core/util-hooks-applications.js';\nimport {Config} from '../core/config-settings.js';\n",
+      "append": "\nexport {\n\tTabRenamer,\n};\n"
+    }
+  },
+  {
+    "line": "class ActorMultiattack {",
+    "mode": "fvtt",
+    "file": "fvtt/menu/actor-multiattack.js",
+    "rewrite": true,
+    "bundle": "import {ActorMultiattack} from './splited/fvtt/menu/actor-multiattack.js';",
+    "transform": {
+      "prepend": "import {SharedConsts} from '../../../../shared/SharedConsts.js';\nimport {Util} from '../core/util-foundry.js';\nimport {Consts} from '../core/util-versions.js';\nimport {Config} from '../core/config-settings.js';\nimport {UtilDocumentItem} from '../base/app-task-runner.js';\nimport {Charactermancer_Util} from '../charactermancer/charactermancer-common.js';\nconst {MiscUtil, Parser, SortUtil, StrUtil, CollectionUtil, Renderer} = globalThis;\n",
+      "append": "\nexport {\n\tActorMultiattack,\n};\n"
+    }
+  },
+  {
+    "line": "class _Patcher_TokenUserInterface {",
+    "mode": "fvtt",
+    "file": "fvtt/menu/token-display.js",
+    "rewrite": true,
+    "bundle": "import {_Patcher_TokenUserInterface, _Patcher_TokenMissingHealth} from './splited/fvtt/menu/token-display.js';",
+    "transform": {
+      "prepend": "import {UtilGameSettings, UtilCompat} from '../core/util-versions.js';\nimport {ConfigConsts} from '../core/config-consts.js';\nimport {Config} from '../core/config-settings.js';\nimport {UtilTokens} from '../importer/importer-character.js';\nconst {Color} = globalThis;\n",
+      "append": "\nexport {\n\t_Patcher_TokenUserInterface,\n\t_Patcher_TokenMissingHealth,\n};\n"
+    }
+  },
+  {
+    "line": "class Patcher_Token {",
+    "mode": "fvtt",
+    "file": "fvtt/patcher/patcher-token.js",
+    "rewrite": true,
+    "bundle": "import {Patcher_Token} from './splited/fvtt/patcher/patcher-token.js';",
+    "transform": {
+      "prepend": "import {Config} from '../core/config-settings.js';\nimport {_Patcher_TokenUserInterface, _Patcher_TokenMissingHealth} from '../menu/token-display.js';\nconst {MiscUtil} = globalThis;\n",
+      "append": "\nexport {\n\tPatcher_Token,\n};\n"
+    }
+  },
+  {
+    "line": "class Patcher_ChatMessage {",
+    "mode": "fvtt",
+    "file": "fvtt/patcher/patcher-chat-message.js",
+    "rewrite": true,
+    "bundle": "import {Patcher_ChatMessage} from './splited/fvtt/patcher/patcher-chat-message.js';",
+    "transform": {
+      "prepend": "import {LGT} from '../core/util-foundry.js';\nimport {UtilCompat} from '../core/util-versions.js';\nimport {UtilJquery} from '../core/util-hooks-applications.js';\nimport {Config} from '../core/config-settings.js';\nconst {CollectionUtil} = globalThis;\n",
+      "append": "\nexport {\n\tPatcher_ChatMessage,\n};\n"
+    }
+  },
+  {
+    "line": "class Patcher_SettingsConfig {",
+    "mode": "fvtt",
+    "file": "fvtt/patcher/patcher-settings-config.js",
+    "rewrite": true,
+    "bundle": "import {Patcher_SettingsConfig} from './splited/fvtt/patcher/patcher-settings-config.js';",
+    "transform": {
+      "prepend": "import {SharedConsts} from '../../../../shared/SharedConsts.js';\nimport {UtilPatcher} from '../menu/styler-core.js';\nimport {Config} from '../core/config-settings.js';\nconst {em} = globalThis;\n",
+      "append": "\nexport {\n\tPatcher_SettingsConfig,\n};\n"
+    }
+  },
+  {
+    "line": "class Patcher_CanvasAnimation {",
+    "mode": "fvtt",
+    "file": "fvtt/patcher/patcher-canvas-animation.js",
+    "rewrite": true,
+    "bundle": "import {Patcher_CanvasAnimation} from './splited/fvtt/patcher/patcher-canvas-animation.js';",
+    "transform": {
+      "prepend": "import {UtilLibWrapper} from '../core/util-hooks-applications.js';\nimport {Config} from '../core/config-settings.js';\n",
+      "append": "\nexport {\n\tPatcher_CanvasAnimation,\n};\n"
+    }
+  },
+  {
+    "line": "class Patcher_Jquery {",
+    "mode": "fvtt",
+    "file": "fvtt/patcher/patcher-jquery.js",
+    "rewrite": true,
+    "bundle": "import {Patcher_Jquery} from './splited/fvtt/patcher/patcher-jquery.js';",
+    "transform": {
+      "prepend": "import {UtilLibWrapper} from '../core/util-hooks-applications.js';\nimport {Config} from '../core/config-settings.js';\n",
+      "append": "\nexport {\n\tPatcher_Jquery,\n};\n"
+    }
+  },
+  {
+    "line": "class IntegrationSimpleCalendar {",
+    "mode": "fvtt",
+    "file": "fvtt/patcher/integration-window-utils.js",
+    "rewrite": true,
+    "bundle": "import {IntegrationSimpleCalendar, IntegrationMonksTokenBar, IntegrationTerrainHeightTools} from './splited/fvtt/patcher/integration-window-utils.js';",
+    "transform": {
+      "prepend": "import {UtilGameSettings, UtilCompat} from '../core/util-versions.js';\n",
+      "append": "\nexport {\n\tIntegrationSimpleCalendar,\n\tIntegrationMonksTokenBar,\n\tIntegrationTerrainHeightTools,\n};\n"
+    }
+  },
+  {
+    "line": "class Patcher_GameKeyboard {",
+    "mode": "fvtt",
+    "file": "fvtt/patcher/patcher-token-chat-actor.js",
+    "rewrite": true,
+    "bundle": "import {Patcher_GameKeyboard, Patcher_ActiveEffectConfig, ExpressionEvaluator, Patcher_RollData, Patcher_Actor, Patcher_Drawing, Patcher_JournalSheet, JournalUrlPageSheet, Patcher_Item, Patcher_ModuleManagement, Patcher_ChatLog, Dnd5eAdvancementSuppressor, Patcher_SystemDnd5e_BaseActivityData, Patcher_SystemDnd5e_CastActivity, Patcher_SystemDnd5e_FromUuidContext, Patcher_UtilsDnd5e, Patcher_Utils, ImporterDragDropHandler, Patcher_ActorSheet, Patcher_Notifications, Patcher_KeybindingsConfig, Patcher_SceneControls, Patcher_Tooltips} from './splited/fvtt/patcher/patcher-token-chat-actor.js';",
+    "transform": {
+      "prepend": "import {SharedConsts} from '../../../../shared/SharedConsts.js';\nimport {LGT, LGTD} from '../core/util-foundry.js';\nimport {UtilLibWrapper, UtilApplications, UtilJquery} from '../core/util-hooks-applications.js';\nimport {UtilGameSettings, UtilCompat, UtilDocumentSheet} from '../core/util-versions.js';\nimport {ConfigConsts} from '../core/config-consts.js';\nimport {Config, Config$1} from '../core/config-settings.js';\nimport {ImportOpts, UtilDocuments, UtilDocumentItem, UtilWalker, UtilUuid, UtilUuidFauxCompendium} from '../base/app-task-runner.js';\nimport {UtilActiveEffects} from '../base/entity-utils.js';\nimport {ImporterDragDropSuppressor} from '../base/folders-importer-base.js';\nimport {Menu} from '../menu/menu-collection-tools.js';\nimport {ChooseImporter} from '../importer/choose-importer.js';\nimport {ImportListRace} from '../importer/importer-race.js';\nimport {ImportListClass} from '../importer/importer-class.js';\nimport {ImportListBackground} from '../importer/importer-background.js';\nimport {ImportListFacility} from '../importer/importer-adventure-book.js';\nimport {VetoolsConfig} from '../../../5et/utils-config/utils-config-config.js';\nimport {IntegrationSimpleCalendar, IntegrationMonksTokenBar, IntegrationTerrainHeightTools} from './integration-window-utils.js';\nconst ChooseImporter$1 = {ChooseImporter};\nconst ImportListRace$1 = {ImportListRace};\nconst ImportListClass$1 = {ImportListClass};\nconst ImportListBackground$1 = {ImportListBackground};\nconst ImportListFacility$1 = {ImportListFacility};\nconst VetoolsConfig$1 = VetoolsConfig;\n",
+      "append": "\nexport {\n\tPatcher_GameKeyboard,\n\tPatcher_ActiveEffectConfig,\n\tExpressionEvaluator,\n\tPatcher_RollData,\n\tPatcher_Actor,\n\tPatcher_Drawing,\n\tPatcher_JournalSheet,\n\tJournalUrlPageSheet,\n\tPatcher_Item,\n\tPatcher_ModuleManagement,\n\tPatcher_ChatLog,\n\tDnd5eAdvancementSuppressor,\n\tPatcher_SystemDnd5e_BaseActivityData,\n\tPatcher_SystemDnd5e_CastActivity,\n\tPatcher_SystemDnd5e_FromUuidContext,\n\tPatcher_UtilsDnd5e,\n\tPatcher_Utils,\n\tImporterDragDropHandler,\n\tPatcher_ActorSheet,\n\tPatcher_Notifications,\n\tPatcher_KeybindingsConfig,\n\tPatcher_SceneControls,\n\tPatcher_Tooltips,\n};\n"
+    }
   },
   {
     "line": "class DataPipelinesListSearchIndexPrereleaseBrew extends DataPipelinesListBase {",
@@ -766,6 +1096,17 @@
     "line": "class Changelog extends HandlebarsApplicationMixin$1(ApplicationV2$1) {",
     "mode": "fvtt",
     "file": "fvtt/app/changelog-bugreport.js",
+    "rewrite": true,
+    "bundle": "import {Changelog, Changelog$1, AppBugReport, AppBugReport$1} from './splited/fvtt/app/changelog-bugreport.js';",
+    "transform": {
+      "prepend": "import {SharedConsts} from '../../../../shared/SharedConsts.js';\nimport {Consts} from '../core/util-versions.js';\nimport {UtilApplications} from '../core/util-hooks-applications.js';\nimport {Vetools, UtilBackend} from '../core/vetools-core.js';\nconst {HandlebarsApplicationMixin: HandlebarsApplicationMixin$1, ApplicationV2: ApplicationV2$1} = foundry.applications.api;\n",
+      "append": "\nexport {\n\tChangelog,\n\tChangelog$1,\n\tAppBugReport,\n\tAppBugReport$1,\n};\n"
+    }
+  },
+  {
+    "line": "class ImportExplodableActorEntryObjectFeature extends ImportExplodableActorEntry {",
+    "mode": "fvtt",
+    "file": "fvtt/importer/importer-feature-vehicle-object.js",
     "rewrite": false,
     "bundle": ""
   }
