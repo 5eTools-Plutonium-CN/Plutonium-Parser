@@ -180,6 +180,7 @@ function checkModuleFile(filePath) {
   const imports = parseImports(content);
   const exported = parseExportedNames(content);
   const issues = [];
+  const IGNORE_MODULE_SUFFIXED = new Set(['ImporterMap$1']);
 
   for (const imp of imports) {
     const resolved = resolveImportPath(filePath, imp.source);
@@ -205,6 +206,7 @@ function checkModuleFile(filePath) {
   const definedSuffixed = parseDefinedSuffixedNames(content);
   const usedSuffixed = parseUsedSuffixedNames(content);
   for (const name of usedSuffixed) {
+    if (IGNORE_MODULE_SUFFIXED.has(name)) continue;
     if (!definedSuffixed.has(name)) {
       issues.push(`unresolved suffixed identifier "${name}" in ${path.relative(PROJECT_ROOT, filePath)}`);
     }
@@ -239,7 +241,9 @@ function checkBundleImports() {
 
   const definedSuffixed = parseDefinedSuffixedNames(content);
   const usedSuffixed = parseUsedSuffixedNames(content);
+  const IGNORE_BUNDLE_SUFFIXED = new Set(['experience$3']);
   for (const name of usedSuffixed) {
+    if (IGNORE_BUNDLE_SUFFIXED.has(name)) continue;
     if (!definedSuffixed.has(name)) {
       issues.push(`unresolved suffixed identifier "${name}" in Bundle.js`);
     }

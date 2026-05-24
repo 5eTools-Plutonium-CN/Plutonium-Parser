@@ -83,7 +83,7 @@
     "rewrite": true,
     "bundle": "import './5et/filter-classes.js'"
   },
-    {
+  {
     "line": "class PageFilterClassesRaw extends PageFilterClassesBase {",
     "mode": "5et",
     "file": "5et/filter-classes-raw.js",
@@ -357,7 +357,17 @@
     "rewrite": true,
     "bundle": "import {ConfigConsts} from './splited/fvtt/core/config-consts.js';",
     "transform": {
-      "prepend": "import {SharedConsts} from '../../../../shared/SharedConsts.js';\nimport {Util} from './util-foundry.js';\nimport {Consts, ACTOR_MODEL_BAR_ATTRIBUTES__NPC, ACTOR_MODEL_BAR_ATTRIBUTES__CHARACTER, ACTOR_MODEL_BAR_ATTRIBUTES__VEHICLE} from './util-versions.js';\nimport {WorldDataSourceSelector} from '../world/world-data-source-selector.js';\nimport {WorldContentBlocklistSourceSelector} from '../world/world-content-blocklist.js';\nconst WorldDataSourceSelector$1 = {WorldDataSourceSelector};\nconst WorldContentBlocklist$1 = {WorldContentBlocklistSourceSelector};\n",
+      "prepend": "import {SharedConsts} from '../../../../shared/SharedConsts.js';\nimport {Util} from './util-foundry.js';\nimport {Consts, ACTOR_MODEL_BAR_ATTRIBUTES__NPC, ACTOR_MODEL_BAR_ATTRIBUTES__CHARACTER, ACTOR_MODEL_BAR_ATTRIBUTES__VEHICLE} from './util-versions.js';\n",
+      "replacements": [
+        {
+          "from": "const {WorldDataSourceSelector} = await Promise.resolve().then(function () { return WorldDataSourceSelector$1; });",
+          "to": "const {WorldDataSourceSelector} = await import('../world/world-data-source-selector.js');"
+        },
+        {
+          "from": "const {WorldContentBlocklistSourceSelector} = await Promise.resolve().then(function () { return WorldContentBlocklist$1; });",
+          "to": "const {WorldContentBlocklistSourceSelector} = await import('../world/world-content-blocklist.js');"
+        }
+      ],
       "append": "\nexport {ConfigConsts};\n"
     }
   },
@@ -379,7 +389,17 @@
     "rewrite": true,
     "bundle": "import {Config, Config$1, ConfigSettingInfoFactory} from './splited/fvtt/core/config-settings.js';",
     "transform": {
-      "prepend": "import {SharedConsts} from '../../../../shared/SharedConsts.js';\nimport {Util, LGT} from './util-foundry.js';\nimport {UtilHooks, GameStorage, UtilPrePreInit, ConfigUtilsSettings, UtilApplications} from './util-hooks-applications.js';\nimport {UtilGameSettings, Consts} from './util-versions.js';\nimport {ConfigConsts} from './config-consts.js';\nimport {Changelog, AppBugReport} from '../app/changelog-bugreport.js';\nconst Changelog$1 = {Changelog};\nconst AppBugReport$1 = {AppBugReport};\n",
+      "prepend": "import {SharedConsts} from '../../../../shared/SharedConsts.js';\nimport {Util, LGT} from './util-foundry.js';\nimport {UtilHooks, GameStorage, UtilPrePreInit, ConfigUtilsSettings, UtilApplications} from './util-hooks-applications.js';\nimport {UtilGameSettings, Consts} from './util-versions.js';\nimport {ConfigConsts} from './config-consts.js';\n",
+      "replacements": [
+        {
+          "from": "const {Changelog} = await Promise.resolve().then(function () { return Changelog$1; });",
+          "to": "const {Changelog} = await import('../app/changelog-bugreport.js');"
+        },
+        {
+          "from": "Promise.resolve().then(function () { return AppBugReport$1; })\n\t\t\t.then(({AppBugReport}) => new AppBugReport().render(true));",
+          "to": "import('../app/changelog-bugreport.js')\n\t\t\t.then(({AppBugReport}) => new AppBugReport().render(true));"
+        }
+      ],
       "append": "\nexport {\n\tConfig,\n\tConfig$1,\n\tConfigSettingInfoFactory,\n};\n"
     }
   },
@@ -391,7 +411,7 @@
     "bundle": "import {UtilDataLoadExcludes, UtilPrereleaseBrewIndices, VetoolsLinks, Vetools, UtilImage, UtilBackend} from './splited/fvtt/core/vetools-core.js';",
     "transform": {
       "prepend": "import {SharedConsts} from '../../../../shared/SharedConsts.js';\nimport {Util, LGT} from './util-foundry.js';\nimport {UtilHooks, GameStorage, UtilApplications} from './util-hooks-applications.js';\nimport {JqueryExtension, UtilVersions} from './util-versions.js';\nimport {ConfigConsts} from './config-consts.js';\nimport {Config} from './config-settings.js';\nimport {VetoolsConfig} from '../../../5et/utils-config/utils-config-config.js';\nconst VetoolsConfig$1 = VetoolsConfig;\n",
-      "append": "\nexport {\n\tUtilDataLoadExcludes,\n\tUtilPrereleaseBrewIndices,\n\tVetoolsLinks,\n\tVetools,\n\tUtilImage,\n\tUtilBackend,\n};\n"
+      "append": "\nexport {\n\tUtilDataLoadExcludes,\n\tUtilPrereleaseBrewIndices,\n\tVetoolsLinks,\n\tVetools,\n\tUtilImage,\n\tUtilBackend,\n\tUtilCanvas,\n};\n"
     }
   },
   {
@@ -437,10 +457,11 @@
     "line": "class UtilHandlebars {",
     "mode": "fvtt",
     "file": "fvtt/base/util-handlebars.js",
-    "rewrite": false,
-    "bundle": "",
+    "rewrite": true,
+    "bundle": "import {UtilHandlebars, UtilEvents, ImportSummary} from './splited/fvtt/base/util-handlebars.js';",
     "transform": {
-      "append": "\nexport {\n\tUtilEvents,\n\tImportSummary,\n};\n"
+      "append": "\nexport {\n\tUtilHandlebars,\n\tUtilEvents,\n\tImportSummary,\n\tImportedDocument,\n\tConstsTaskRunner,\n};\n",
+      "prepend": "import {SharedConsts} from '../../../../shared/SharedConsts.js';\n"
     }
   },
   {
@@ -450,18 +471,18 @@
     "rewrite": true,
     "bundle": "import {AppTaskRunner, AppTaskRunnerBasic, ImportOpts, UtilTempDocumentCache, UtilDocuments, UtilDocumentItem, UtilWalker, UtilUuid, UtilUuidFauxCompendium, UtilChat, VetoolsSaverImages} from './splited/fvtt/base/app-task-runner.js';",
     "transform": {
-      "prepend": "import {SharedConsts} from '../../../../shared/SharedConsts.js';\nimport {LGT, LGTD} from '../core/util-foundry.js';\nimport {UtilApplications} from '../core/util-hooks-applications.js';\nimport {Consts, UtilCompat} from '../core/util-versions.js';\nimport {Config} from '../core/config-settings.js';\n",
-      "append": "\nexport {\n\tAppTaskRunner,\n\tAppTaskRunnerBasic,\n\tImportOpts,\n\tUtilTempDocumentCache,\n\tUtilDocuments,\n\tUtilDocumentItem,\n\tUtilWalker,\n\tUtilUuid,\n\tUtilUuidFauxCompendium,\n\tUtilChat,\n\tVetoolsSaverImages,\n};\n"
+      "prepend": "import {SharedConsts} from '../../../../shared/SharedConsts.js';\nimport {LGT, LGTD} from '../core/util-foundry.js';\nimport {UtilApplications} from '../core/util-hooks-applications.js';\nimport {Consts, UtilCompat} from '../core/util-versions.js';\nimport {Config} from '../core/config-settings.js';\nimport {ConstsTaskRunner} from './util-handlebars.js';\nconst {HandlebarsApplicationMixin: HandlebarsApplicationMixin$l, ApplicationV2: ApplicationV2$l} = foundry.applications.api;\n",
+      "append": "\nexport {\n\tAppTaskRunner,\n\tAppTaskRunnerBasic,\n\tImportOpts,\n\tUtilTempDocumentCache,\n\tUtilDocuments,\n\tUtilDocumentItem,\n\tUtilWalker,\n\tUtilUuid,\n\tUtilUuidFauxCompendium,\n\tUtilChat,\n\tVetoolsSaverImages,\n\tConstsTaskRunner,\n};\n"
     }
   },
   {
     "line": "class DescriptionRenderer {",
     "mode": "fvtt",
     "file": "fvtt/base/description-renderer.js",
-    "rewrite": false,
-    "bundle": "",
+    "rewrite": true,
+    "bundle": "import {DescriptionRenderer, UtilDocumentActor, ActorMultiImportHelper} from './splited/fvtt/base/description-renderer.js';",
     "transform": {
-      "append": "\nexport {\n\tDescriptionRenderer,\n\tUtilDocumentActor,\n\tActorMultiImportHelper,\n};\n"
+      "append": "\nexport {\n\tDescriptionRenderer,\n\tUtilDocumentActor,\n\tActorMultiImportHelper,\n\tEntryParseStateModel,\n\tEntryParseStateActivityModelAttack,\n};\n"
     }
   },
   {
@@ -471,8 +492,14 @@
     "rewrite": true,
     "bundle": "import {ImportList, ImportListCharacter, ImportListFeature, ImplementationRegistryBase, ImplementationRegistryImportList, Charactermancer_AvailableProficiencyInfoBase, Charactermancer_AvailableLanguageProficiencyInfo} from './splited/fvtt/base/import-list-base.js';",
     "transform": {
-      "prepend": "import {SharedConsts} from '../../../../shared/SharedConsts.js';\nimport {Util} from '../core/util-foundry.js';\nimport {MixinHidableApplication} from '../core/util-hooks-applications.js';\nimport {Consts} from '../core/util-versions.js';\nimport {Config} from '../core/config-settings.js';\nimport {ChooseImporter} from '../importer/choose-importer.js';\nconst {HandlebarsApplicationMixin: HandlebarsApplicationMixin$k, ApplicationV2: ApplicationV2$k} = foundry.applications.api;\nconst ChooseImporter$1 = {ChooseImporter};\n",
-      "append": "\nexport {\n\tImportList,\n\tImportListCharacter,\n\tImportListFeature,\n\tImplementationRegistryBase,\n\tImplementationRegistryImportList,\n\tCharactermancer_AvailableProficiencyInfoBase,\n\tCharactermancer_AvailableLanguageProficiencyInfo,\n};\n"
+      "prepend": "import {SharedConsts} from '../../../../shared/SharedConsts.js';\nimport {Util} from '../core/util-foundry.js';\nimport {MixinHidableApplication} from '../core/util-hooks-applications.js';\nimport {Consts} from '../core/util-versions.js';\nimport {Config} from '../core/config-settings.js';\nconst {HandlebarsApplicationMixin: HandlebarsApplicationMixin$k, ApplicationV2: ApplicationV2$k} = foundry.applications.api;\n",
+      "replacements": [
+        {
+          "from": "const {ChooseImporter} = await Promise.resolve().then(function () { return ChooseImporter$1; });",
+          "to": "const {ChooseImporter} = await import('../importer/choose-importer.js');"
+        }
+      ],
+      "append": "\nexport {\n\tImportList,\n\tImportListCharacter,\n\tImportListFeature,\n\tImplementationRegistryBase,\n\tImplementationRegistryImportList,\n\tCharactermancer_AvailableProficiencyInfoBase,\n\tCharactermancer_AvailableLanguageProficiencyInfo,\n\tMixinUserChooseImporter,\n};\n"
     }
   },
   {
@@ -482,7 +509,7 @@
     "rewrite": true,
     "bundle": "import {UtilEntityPropNamespacer, UtilEntityBase, IntegrationBabele, CompendiumCacheKeyProviderBase, CompendiumCacheKeyProviderGeneric, CompendiumCacheKeyProviderItem, UtilEntityItem, Charactermancer_AvailableWeaponProficiencyInfo, Charactermancer_AvailableProficiencyManager, IntegrationLootsheetSimple, CustomizerStateBase, UtilEntityGeneric, UtilTaskRunnerStatus, ImportEntryManager, CompendiumCacheUtil, ActiveEffectMeta, UtilActiveEffects, UtilFoundryUtil, DocumentBuilderSharedUtil} from './splited/fvtt/base/entity-utils.js';",
     "transform": {
-      "prepend": "import {SharedConsts} from '../../../../shared/SharedConsts.js';\nimport {UtilCompat} from '../core/util-versions.js';\nimport {Config} from '../core/config-settings.js';\nimport {Charactermancer_AvailableProficiencyInfoBase} from './import-list-base.js';\nimport {UtilWalker} from './app-task-runner.js';\n",
+      "prepend": "import {SharedConsts} from '../../../../shared/SharedConsts.js';\nimport {UtilCompat} from '../core/util-versions.js';\nimport {Config} from '../core/config-settings.js';\nimport {UtilWalker} from './app-task-runner.js';\nclass Charactermancer_AvailableProficiencyInfoBase {\n\t_rulesVersion;\n\n\t_validProficienciesBase = [];\n\tvalidProficiencies = new Set(this._validProficienciesBase);\n\n\tconstructor ({rulesVersion, validProficienciesBase = []}) {\n\t\tthis._rulesVersion = rulesVersion || SITE_STYLE__ONE;\n\t}\n\n\taddEntity (ent) {\n\t\tif (this._addEntity_isExcluded_blocklist({ent})) return;\n\t\tif (this._addEntity_isExcluded_generic({ent})) return;\n\n\t\tif (SourceUtil.isSiteSource(ent.source)) {\n\t\t\tif (this._addEntity_isExcluded_site({ent})) return;\n\t\t} else {\n\t\t\tif (this._addEntity_isExcluded_prereleaseBrew({ent})) return;\n\t\t}\n\n\t\tthis._cache_mappedAnyObjects = null;\n\n\t\treturn this._addEntity(ent);\n\t}\n\n\t_addEntity_isExcluded_blocklist ({ent}) {\n\t\treturn ExcludeUtil.isExcluded(\n\t\t\tUrlUtil.URL_TO_HASH_BUILDER[ent.__prop](ent),\n\t\t\tent.__prop,\n\t\t\tSourceUtil.getEntitySource(ent),\n\t\t\t{isNoCount: true},\n\t\t);\n\t}\n\n\t_addEntity_isExcluded_generic ({ent}) {\n\t\treturn false;\n\t}\n\n\t_addEntity_isExcluded_site ({ent}) {\n\t\treturn true;\n\t}\n\n\t_addEntity_isExcluded_prereleaseBrew ({ent}) {\n\t\treturn true;\n\t}\n\n\t_addEntity (ent) {\n\t\tthrow new Error('Unimplemented!');\n\t}\n\n\t_cache_mappedAnyObjects = null;\n\n\tgetMappedAnyObjects () {\n\t\tthis._cache_mappedAnyObjects ||= this._getMappedAnyObjects();\n\t\treturn this._cache_mappedAnyObjects;\n\t}\n\n\t_getMappedAnyObjects () {\n\t\tthrow new Error('Unimplemented!');\n\t}\n\n\tgetRenderedProficiencyId ({profId, isPlainText}) {\n\t\tthrow new Error('Unimplemented!');\n\t}\n}\n",
       "append": "\nexport {\n\tUtilEntityPropNamespacer,\n\tUtilEntityBase,\n\tIntegrationBabele,\n\tCompendiumCacheKeyProviderBase,\n\tCompendiumCacheKeyProviderGeneric,\n\tCompendiumCacheKeyProviderItem,\n\tUtilEntityItem,\n\tCharactermancer_AvailableWeaponProficiencyInfo,\n\tCharactermancer_AvailableProficiencyManager,\n\tIntegrationLootsheetSimple,\n\tCustomizerStateBase,\n\tUtilEntityGeneric,\n\tUtilTaskRunnerStatus,\n\tImportEntryManager,\n\tCompendiumCacheUtil,\n\tActiveEffectMeta,\n\tUtilActiveEffects,\n\tUtilFoundryUtil,\n\tDocumentBuilderSharedUtil,\n};\n"
     }
   },
@@ -491,10 +518,28 @@
     "mode": "fvtt",
     "file": "fvtt/base/data-converter-base.js",
     "rewrite": true,
-    "bundle": "import {DataConverter, DataConverterJournal, SideDataInterfaceBase, SideDataInterfaceTable, DdbImporterIconFileAdapterBase, DdbImporterIconFileAdapter, UtilEntityPropNamespacerCreatureFeature, CompendiumCacheKeyProviderCreatureFeature, UtilEntityCreatureFeature, DdbImporterIconFileAdapterClassFeatures, DdbImporterIconFileAdapterNamedMonsterFeatures, DdbImporterIconFileAdapterRaces, DdbImporterIconFileAdapterItems, CompendiumCache, ImageFetcherBase, ImageFetcherTable, DescriptionRendererJournal, VetoolsSaverUtils, VetoolsSaverImagesFromFluff, IconProviderDdbImporter, IconProviderDndStar} from './splited/fvtt/base/data-converter-base.js';",
+    "bundle": "import {DataConverter, DataConverterJournal, SideDataInterfaceBase, SideDataInterfaceTable, DdbImporterIconFileAdapterBase, DdbImporterIconFileAdapter, UtilEntityPropNamespacerCreatureFeature, CompendiumCacheKeyProviderCreatureFeature, UtilEntityCreatureFeature, DdbImporterIconFileAdapterClassFeatures, DdbImporterIconFileAdapterNamedMonsterFeatures, DdbImporterIconFileAdapterRaces, DdbImporterIconFileAdapterItems, CompendiumCache, ImageFetcherBase, ImageFetcherTable, DescriptionRendererJournal, VetoolsSaverUtils, VetoolsSaverImagesFromFluff, IconProviderDdbImporter, IconProviderDndStar, DataConverterTable} from './splited/fvtt/base/data-converter-base.js';",
     "transform": {
-      "prepend": "import {SharedConsts} from '../../../../shared/SharedConsts.js';\nimport {LGT, LGTD} from '../core/util-foundry.js';\nimport {UtilApplications} from '../core/util-hooks-applications.js';\nimport {UtilCompat} from '../core/util-versions.js';\nimport {ConfigConsts} from '../core/config-consts.js';\nimport {Config} from '../core/config-settings.js';\nimport {VetoolsSaverImages, UtilDocumentItem, UtilUuid, UtilUuidFauxCompendium} from './app-task-runner.js';\nimport {UtilEntityBase, UtilEntityGeneric, UtilActiveEffects, UtilFoundryUtil, DocumentBuilderSharedUtil, CompendiumCacheKeyProviderGeneric} from './entity-utils.js';\n",
-      "append": "\nexport {\n\tDataConverter,\n\tDataConverterJournal,\n\tSideDataInterfaceBase,\n\tSideDataInterfaceTable,\n\tDdbImporterIconFileAdapterBase,\n\tDdbImporterIconFileAdapter,\n\tUtilEntityPropNamespacerCreatureFeature,\n\tCompendiumCacheKeyProviderCreatureFeature,\n\tUtilEntityCreatureFeature,\n\tDdbImporterIconFileAdapterClassFeatures,\n\tDdbImporterIconFileAdapterNamedMonsterFeatures,\n\tDdbImporterIconFileAdapterRaces,\n\tDdbImporterIconFileAdapterItems,\n\tCompendiumCache,\n\tImageFetcherBase,\n\tImageFetcherTable,\n\tDescriptionRendererJournal,\n\tVetoolsSaverUtils,\n\tVetoolsSaverImagesFromFluff,\n\tIconProviderDdbImporter,\n\tIconProviderDndStar,\n};\n"
+      "prepend": "import {SharedConsts} from '../../../../shared/SharedConsts.js';\nimport {LGT, LGTD} from '../core/util-foundry.js';\nimport {UtilApplications} from '../core/util-hooks-applications.js';\nimport {UtilCompat} from '../core/util-versions.js';\nimport {ConfigConsts} from '../core/config-consts.js';\nimport {Config} from '../core/config-settings.js';\nimport {VetoolsSaverImages, UtilDocumentItem, UtilUuid, UtilUuidFauxCompendium} from './app-task-runner.js';\nimport {UtilEntityPropNamespacer, UtilEntityBase, UtilEntityGeneric, UtilActiveEffects, UtilFoundryUtil, DocumentBuilderSharedUtil, CompendiumCacheKeyProviderGeneric} from './entity-utils.js';\nconst _plutMergeMap = (arr, fn) => Object.assign({}, ...(arr || []).map(fn));\n",
+      "replacements": [
+        {
+          "from": "...UrlUtil.PAGE_TO_PROPS[UrlUtil.PG_ITEMS]\n\t\t\t.mergeMap(prop => ({[prop]: [this._FILE_ADAPTER_ITEMS]})),",
+          "to": "..._plutMergeMap(UrlUtil.PAGE_TO_PROPS[UrlUtil.PG_ITEMS], prop => ({[prop]: [this._FILE_ADAPTER_ITEMS]})),"
+        },
+        {
+          "from": "...UrlUtil.PAGE_TO_PROPS[UrlUtil.PG_SPELLS]\n\t\t\t.mergeMap(prop => ({[prop]: [this._FILE_ADAPTER_SPELLS]})),",
+          "to": "..._plutMergeMap(UrlUtil.PAGE_TO_PROPS[UrlUtil.PG_SPELLS], prop => ({[prop]: [this._FILE_ADAPTER_SPELLS]})),"
+        },
+        {
+          "from": "...[\n\t\t\t...Renderer.monster.CHILD_PROPS_EXTENDED,\n\t\t\t...UtilEntityCreatureFeature.CHILD_PROPS_FAUX,\n\t\t]\n\t\t\t.mergeMap(prop => ({[UtilEntityCreatureFeature.getNamespacedProp(prop)]: [this._FILE_ADAPTER_NAMED_MONSTER_FEATURES, this._FILE_ADAPTER_GENERIC_MONSTER_FEATURES]})),",
+          "to": "..._plutMergeMap([\n\t\t\t...Renderer.monster.CHILD_PROPS_EXTENDED,\n\t\t\t...UtilEntityCreatureFeature.CHILD_PROPS_FAUX,\n\t\t], prop => ({[UtilEntityCreatureFeature.getNamespacedProp(prop)]: [this._FILE_ADAPTER_NAMED_MONSTER_FEATURES, this._FILE_ADAPTER_GENERIC_MONSTER_FEATURES]})),"
+        },
+        {
+          "from": "...UrlUtil.PAGE_TO_PROPS[UrlUtil.PG_RACES]\n\t\t\t.mergeMap(prop => ({[prop]: [this._FILE_ADAPTER_RACES]})),",
+          "to": "..._plutMergeMap(UrlUtil.PAGE_TO_PROPS[UrlUtil.PG_RACES], prop => ({[prop]: [this._FILE_ADAPTER_RACES]})),"
+        }
+      ],
+      "append": "\nexport {\n\tDataConverter,\n\tDataConverterJournal,\n\tSideDataInterfaceBase,\n\tSideDataSourceBase,\n\tSideDataInterfaceTable,\n\tDdbImporterIconFileAdapterBase,\n\tDdbImporterIconFileAdapter,\n\tUtilEntityPropNamespacerCreatureFeature,\n\tCompendiumCacheKeyProviderCreatureFeature,\n\tUtilEntityCreatureFeature,\n\tDdbImporterIconFileAdapterClassFeatures,\n\tDdbImporterIconFileAdapterNamedMonsterFeatures,\n\tDdbImporterIconFileAdapterRaces,\n\tDdbImporterIconFileAdapterItems,\n\tCompendiumCache,\n\tImageFetcherBase,\n\tImageFetcherTable,\n\tDescriptionRendererJournal,\n\tVetoolsSaverUtils,\n\tVetoolsSaverImagesFromFluff,\n\tIconProviderDdbImporter,\n\tIconProviderDndStar,\n\tDataConverterTable,\n};\n"
     }
   },
   {
@@ -515,7 +560,13 @@
     "rewrite": true,
     "bundle": "import {ImporterDragDropSuppressor, UtilDocumentSource, FolderPathBuilder, FolderPathBuilderApp, FolderPathBuilderComposite, ImporterBase, ImporterBase$1, PageFilterClassesRawFvtt, ModalFilterBackgroundsFvtt, ModalFilterClassesFvtt, ModalFilterFeatsFvtt, ModalFilterRacesFvtt, ModalFilterSpellsFvtt, ModalFilterItemsFvtt} from './splited/fvtt/base/folders-importer-base.js';",
     "transform": {
-      "prepend": "import {SharedConsts} from '../../../../shared/SharedConsts.js';\nimport {Util} from '../core/util-foundry.js';\nimport {UtilApplications} from '../core/util-hooks-applications.js';\nimport {Consts} from '../core/util-versions.js';\nimport {ConfigConsts} from '../core/config-consts.js';\nimport {Config} from '../core/config-settings.js';\nimport {ChooseImporter} from '../importer/choose-importer.js';\nimport {ImportOpts, UtilDocuments} from './app-task-runner.js';\nimport {UtilFolders, UtilJournalEntries, UtilFolderPathBuilder, FolderIdMeta, FolderPathMeta} from './util-folders.js';\nconst ChooseImporter$1 = {ChooseImporter};\n",
+      "prepend": "import {SharedConsts} from '../../../../shared/SharedConsts.js';\nimport {Util} from '../core/util-foundry.js';\nimport {UtilApplications} from '../core/util-hooks-applications.js';\nimport {Consts} from '../core/util-versions.js';\nimport {ConfigConsts} from '../core/config-consts.js';\nimport {Config} from '../core/config-settings.js';\nimport {ImportOpts, UtilDocuments} from './app-task-runner.js';\nimport {UtilFolders, UtilJournalEntries, UtilFolderPathBuilder, FolderIdMeta, FolderPathMeta} from './util-folders.js';\nimport {PageFilterClassesRaw, ModalFilterClasses} from '../../../5et/filter-classes-raw.js';\nconst {ModalFilterBackgrounds, ModalFilterFeats, ModalFilterRaces, ModalFilterSpells, ModalFilterItems} = globalThis;\n",
+      "replacements": [
+        {
+          "from": "const {ChooseImporter} = await Promise.resolve().then(function () { return ChooseImporter$1; });",
+          "to": "const {ChooseImporter} = await import('../importer/choose-importer.js');"
+        }
+      ],
       "append": "\nexport {\n\tImporterDragDropSuppressor,\n\tUtilDocumentSource,\n\tFolderPathBuilder,\n\tFolderPathBuilderApp,\n\tFolderPathBuilderComposite,\n\tImporterBase,\n\tImporterBase$1,\n\tPageFilterClassesRawFvtt,\n\tModalFilterBackgroundsFvtt,\n\tModalFilterClassesFvtt,\n\tModalFilterFeatsFvtt,\n\tModalFilterRacesFvtt,\n\tModalFilterSpellsFvtt,\n\tModalFilterItemsFvtt,\n};\n"
     }
   },
@@ -523,10 +574,17 @@
     "line": "class Charactermancer_AdditionalSpellsFlatSpell {",
     "mode": "fvtt",
     "file": "fvtt/charactermancer/charactermancer-additionalspells.js",
-    "rewrite": false,
-    "bundle": "",
+    "rewrite": true,
+    "bundle": "import {Charactermancer_AdditionalSpellsFlatSpell, Charactermancer_AdditionalSpellsUtil, Charactermancer_AdditionalSpellsSelect, UtilDataSource, UtilDataLoadDeduplicate} from './splited/fvtt/charactermancer/charactermancer-additionalspells.js';",
     "transform": {
-      "append": "\nexport {\n\tUtilDataSource,\n};\n"
+      "prepend": "import {UtilApplications} from '../core/util-hooks-applications.js';\nimport {Config} from '../core/config-settings.js';\nimport {ModalFilterSpellsFvtt} from '../base/folders-importer-base.js';\nconst {BaseComponent, DataUtil, MiscUtil, Renderer, SortUtil, UrlUtil, ComponentUiUtil, CollectionUtil, Parser, DataLoader, InputUiUtil, VeCt} = globalThis;\n",
+      "replacements": [
+        {
+          "from": "const {ImporterSpell} = await Promise.resolve().then(function () { return ImporterSpell$1; });",
+          "to": "const {ImporterSpell} = await import('../importer/importer-spell-creature.js');"
+        }
+      ],
+      "append": "\nexport {\n\tCharactermancer_AdditionalSpellsFlatSpell,\n\tCharactermancer_AdditionalSpellsUtil,\n\tCharactermancer_AdditionalSpellsSelect,\n\tUtilDataSource,\n\tUtilDataLoadDeduplicate,\n};\n"
     }
   },
   {
@@ -534,10 +592,10 @@
     "mode": "fvtt",
     "file": "fvtt/data-primer/data-primer-base.js",
     "rewrite": true,
-    "bundle": "import {DataPrimerBase, LinkedEntityLoader, DataPrimerFauxFeatureClassSubclassBase, DataPrimerFauxFeaturesGeneric, DataPrimerFauxFeaturesBase, DataPrimerConsts, _DataPrimerFauxOptionalfeaturesUtils, DataPrimerFauxFeatureClassSubclassOptionalfeature, DataPrimerFauxOptionalfeaturesGeneric, DataPrimerFauxOptionalfeatures, ThreeDiTokenAdapterBase, ThreeDiTokenAdapterCreature, DataPrimerActor, DataPrimerCreature, ThreeDiTokenAdapterVehicle, DataPrimerVehicle, DataConverterFeature, CompendiumCacheKeyProviderClassSubclassFeature, UtilEntityClassSubclassFeature, SideDataInterfaceClassSubclassFeature, ImageFetcherClassSubclassFeature, UtilDataConverter, UtilProficiencyBonus, UtilDamageTypes} from './splited/fvtt/data-primer/data-primer-base.js';",
+    "bundle": "import {DataPrimerBase, LinkedEntityLoader, DataPrimerFauxFeatureClassSubclassBase, DataPrimerFauxFeaturesGeneric, DataPrimerFauxFeaturesBase, DataPrimerConsts, _DataPrimerFauxOptionalfeaturesUtils, DataPrimerFauxFeatureClassSubclassOptionalfeature, DataPrimerFauxOptionalfeaturesGeneric, DataPrimerFauxOptionalfeatures, ThreeDiTokenAdapterBase, ThreeDiTokenAdapterCreature, DataPrimerActor, DataPrimerCreature, ThreeDiTokenAdapterVehicle, DataPrimerVehicle, DataConverterFeature, CompendiumCacheKeyProviderClassSubclassFeature, UtilEntityClassSubclassFeature, SideDataInterfaceClassSubclassFeature, ImageFetcherClassSubclassFeature, UtilDataConverter, UtilProficiencyBonus, UtilDamageTypes, VALID_TOOL_PROFICIENCIES, VALID_TOOL_PROFICIENCIES__ARTISAN, VALID_TOOL_PROFICIENCIES__GAMING, VALID_TOOL_PROFICIENCIES__MUSICAL, VALID_TOOL_PROFICIENCIES__VEHICLE, ARMOR_PROFICIENCIES, VALID_ARMOR_PROFICIENCIES, VALID_ARMOR_PROFICIENCIES__LIGHT, VALID_ARMOR_PROFICIENCIES__MEDIUM, VALID_ARMOR_PROFICIENCIES__HEAVY, VALID_ARMOR_PROFICIENCIES__SHIELDS, VALID_WEAPON_PROFICIENCIES, VALID_WEAPON_PROFICIENCIES__SIMPLE, VALID_WEAPON_PROFICIENCIES__MARTIAL} from './splited/fvtt/data-primer/data-primer-base.js';",
     "transform": {
       "prepend": "import {SharedConsts} from '../../../../shared/SharedConsts.js';\nimport {UtilCompat} from '../core/util-versions.js';\nimport {Config} from '../core/config-settings.js';\nimport {Vetools, VetoolsLinks} from '../core/vetools-core.js';\nimport {ModalFilterClassesFvtt, UtilDocumentSource} from '../base/folders-importer-base.js';\nimport {CompendiumCacheKeyProviderBase, UtilEntityBase} from '../base/entity-utils.js';\nimport {DataConverter, SideDataInterfaceBase, ImageFetcherBase} from '../base/data-converter-base.js';\nconst {Parser, DataUtil, UrlUtil, DataLoader, MiscUtil, SortUtil, CollectionUtil, Renderer, PrereleaseUtil, BrewUtil2, CONFIG, foundry} = globalThis;\n",
-      "append": "\nexport {\n\tDataPrimerBase,\n\tLinkedEntityLoader,\n\tDataPrimerFauxFeatureClassSubclassBase,\n\tDataPrimerFauxFeaturesGeneric,\n\tDataPrimerFauxFeaturesBase,\n\tDataPrimerConsts,\n\t_DataPrimerFauxOptionalfeaturesUtils,\n\tDataPrimerFauxFeatureClassSubclassOptionalfeature,\n\tDataPrimerFauxOptionalfeaturesGeneric,\n\tDataPrimerFauxOptionalfeatures,\n\tThreeDiTokenAdapterBase,\n\tThreeDiTokenAdapterCreature,\n\tDataPrimerActor,\n\tDataPrimerCreature,\n\tThreeDiTokenAdapterVehicle,\n\tDataPrimerVehicle,\n\tDataConverterFeature,\n\tCompendiumCacheKeyProviderClassSubclassFeature,\n\tUtilEntityClassSubclassFeature,\n\tSideDataInterfaceClassSubclassFeature,\n\tImageFetcherClassSubclassFeature,\n\tUtilDataConverter,\n\tUtilProficiencyBonus,\n\tUtilDamageTypes,\n};\n"
+      "append": "\nexport {\n\tDataPrimerBase,\n\tLinkedEntityLoader,\n\tDataPrimerFauxFeatureClassSubclassBase,\n\tDataPrimerFauxFeaturesGeneric,\n\tDataPrimerFauxFeaturesBase,\n\tDataPrimerConsts,\n\t_DataPrimerFauxOptionalfeaturesUtils,\n\tDataPrimerFauxFeatureClassSubclassOptionalfeature,\n\tDataPrimerFauxOptionalfeaturesGeneric,\n\tDataPrimerFauxOptionalfeatures,\n\tThreeDiTokenAdapterBase,\n\tThreeDiTokenAdapterCreature,\n\tDataPrimerActor,\n\tDataPrimerCreature,\n\tThreeDiTokenAdapterVehicle,\n\tDataPrimerVehicle,\n\tDataConverterFeature,\n\tCompendiumCacheKeyProviderClassSubclassFeature,\n\tUtilEntityClassSubclassFeature,\n\tSideDataInterfaceClassSubclassFeature,\n\tImageFetcherClassSubclassFeature,\n\tUtilDataConverter,\n\tUtilProficiencyBonus,\n\tUtilDamageTypes,\n\tVALID_TOOL_PROFICIENCIES,\n\tVALID_TOOL_PROFICIENCIES__ARTISAN,\n\tVALID_TOOL_PROFICIENCIES__GAMING,\n\tVALID_TOOL_PROFICIENCIES__MUSICAL,\n\tVALID_TOOL_PROFICIENCIES__VEHICLE,\n\tARMOR_PROFICIENCIES,\n\tVALID_ARMOR_PROFICIENCIES,\n\tVALID_ARMOR_PROFICIENCIES__LIGHT,\n\tVALID_ARMOR_PROFICIENCIES__MEDIUM,\n\tVALID_ARMOR_PROFICIENCIES__HEAVY,\n\tVALID_ARMOR_PROFICIENCIES__SHIELDS,\n\tVALID_WEAPON_PROFICIENCIES,\n\tVALID_WEAPON_PROFICIENCIES__SIMPLE,\n\tVALID_WEAPON_PROFICIENCIES__MARTIAL,\n};\n"
     }
   },
   {
@@ -547,7 +605,7 @@
     "rewrite": true,
     "bundle": "import {UtilActors, UtilActorsDamageResImmVulnConditionImm, SpellPsiPointsItemBuilder, SpellPointsItemBuilder, PsiPointsItemBuilder, IntegrationDdbImporter, Charactermancer_Class_Util, UtilCompendium, UtilAdvancementsBackingCompendium, UtilAdvancements, UtilAdvancementsEntry, UtilItems, DocumentBuilderItemBase, UtilActivityBuilderSpell, UtilActivityBuilderPsionic, DamageBlocksCategorized, IdProviderActivities, ManagerActivityBuildersBase, DiceParseInfoBase, DiceParseInfo, DiceParseInfoMulti, DiceTagParserChunkInfo, DiceTagParserBase, DiceTagParserPlayer, ExpressionTransformerStub, ExpressionTransformerPlayer, ExpressionTransformerNonPlayer, DamageBlockCategorizerPlayer, ManagerActivityBuildersPlayer, ActivityBuilderBase, ActivityBuilderPlayerBase, ActivityBuilderPlayerSave, ActivityBuilderPlayerAttack, ActivityBuilderPlayerHeal, ActivityBuilderGenericDamage, ActivityBuilderSpellBase, ActivityBuilderPlayerUtility, ActivityBuilderGenericUtility, CompositeMutatorActivationCreature, CompositeMutatorActivationPlayer, CompositeMutatorActivationVehicle, ActivityBuilderGenericHeal, UtilActivityBuilder, CompositeMutatorCheckPlayer, CompositeMutatorCheckSpell, CompositeMutatorCheckNonPlayer, ActivityBuilderGenericCheck, CompositeMutatorGenericRangePlayer, DocumentBuilderItemPlayer, UtilActivityBuilderConsumptionTargets, SideDataInterfaceClass, ImageFetcherClass, UtilAdvice} from './splited/fvtt/actor/util-actors.js';",
     "transform": {
-      "prepend": "import {SharedConsts} from '../../../../shared/SharedConsts.js';\nimport {Util, LGT, LGTD} from '../core/util-foundry.js';\nimport {Dnd5eUtil, Consts, UtilCompat} from '../core/util-versions.js';\nimport {ConfigConsts} from '../core/config-consts.js';\nimport {Config} from '../core/config-settings.js';\nimport {Vetools} from '../core/vetools-core.js';\nimport {UtilApplications} from '../core/util-hooks-applications.js';\nimport {UtilDocumentItem} from '../base/app-task-runner.js';\nimport {DescriptionRenderer, UtilDocumentActor} from '../base/description-renderer.js';\nimport {UtilEntityGeneric, UtilActiveEffects} from '../base/entity-utils.js';\nimport {UtilDocumentSource} from '../base/folders-importer-base.js';\nimport {DataConverter, SideDataInterfaceBase, CompendiumCacheKeyProviderCreatureFeature, CompendiumCache, ImageFetcherBase} from '../base/data-converter-base.js';\nimport {LinkedEntityLoader, UtilDataConverter, UtilProficiencyBonus} from '../data-primer/data-primer-base.js';\nimport {SITE_STYLE__CLASSIC} from '../../../5et/consts.js';\nimport {VetoolsConfig} from '../../../5et/utils-config/utils-config-config.js';\nconst {MiscUtil, Parser, DataUtil, UrlUtil, CollectionUtil, SortUtil, Renderer, CONFIG, TokenDocument, foundry} = globalThis;\nconst VetoolsConfig$1 = {VetoolsConfig};\n",
+      "prepend": "import {SharedConsts} from '../../../../shared/SharedConsts.js';\nimport {Util, LGT, LGTD} from '../core/util-foundry.js';\nimport {Dnd5eUtil, Consts, UtilCompat} from '../core/util-versions.js';\nimport {ConfigConsts} from '../core/config-consts.js';\nimport {Config} from '../core/config-settings.js';\nimport {Vetools} from '../core/vetools-core.js';\nimport {UtilApplications} from '../core/util-hooks-applications.js';\nimport {UtilDocumentItem} from '../base/app-task-runner.js';\nimport {DescriptionRenderer, UtilDocumentActor} from '../base/description-renderer.js';\nimport {UtilEntityGeneric, UtilActiveEffects} from '../base/entity-utils.js';\nimport {UtilDocumentSource} from '../base/folders-importer-base.js';\nimport {DataConverter, SideDataInterfaceBase, CompendiumCacheKeyProviderCreatureFeature, CompendiumCache, ImageFetcherBase} from '../base/data-converter-base.js';\nimport {LinkedEntityLoader, UtilDataConverter, UtilProficiencyBonus, VALID_TOOL_PROFICIENCIES, VALID_TOOL_PROFICIENCIES__ARTISAN, VALID_TOOL_PROFICIENCIES__GAMING, VALID_TOOL_PROFICIENCIES__MUSICAL, VALID_TOOL_PROFICIENCIES__VEHICLE, VALID_ARMOR_PROFICIENCIES, VALID_ARMOR_PROFICIENCIES__LIGHT, VALID_ARMOR_PROFICIENCIES__MEDIUM, VALID_ARMOR_PROFICIENCIES__HEAVY, VALID_ARMOR_PROFICIENCIES__SHIELDS, VALID_WEAPON_PROFICIENCIES, VALID_WEAPON_PROFICIENCIES__SIMPLE, VALID_WEAPON_PROFICIENCIES__MARTIAL} from '../data-primer/data-primer-base.js';\nimport {SITE_STYLE__CLASSIC} from '../../../5et/consts.js';\nimport {VetoolsConfig} from '../../../5et/utils-config/utils-config-config.js';\nconst {MiscUtil, Parser, DataUtil, UrlUtil, CollectionUtil, SortUtil, Renderer, CONFIG, TokenDocument, foundry} = globalThis;\nconst VetoolsConfig$1 = {VetoolsConfig};\n",
       "append": "\nexport {\n\tUtilActors,\n\tUtilActorsDamageResImmVulnConditionImm,\n\tSpellPsiPointsItemBuilder,\n\tSpellPointsItemBuilder,\n\tPsiPointsItemBuilder,\n\tIntegrationDdbImporter,\n\tCharactermancer_Class_Util,\n\tUtilCompendium,\n\tUtilAdvancementsBackingCompendium,\n\tUtilAdvancements,\n\tUtilAdvancementsEntry,\n\tUtilItems,\n\tDocumentBuilderItemBase,\n\tUtilActivityBuilderSpell,\n\tUtilActivityBuilderPsionic,\n\t_DamageBlockCategorized,\n\tDamageBlocksCategorized,\n\tIdProviderActivities,\n\tManagerActivityBuildersBase,\n\tDamageBlockCategorizerBase,\n\tDiceParseInfoBase,\n\tDiceParseInfo,\n\tDiceParseInfoMulti,\n\tDiceTagParserChunkInfo,\n\tDiceTagParserBase,\n\tDiceTagParserPlayer,\n\t_ExpressionTransformerBase,\n\tExpressionTransformerStub,\n\tExpressionTransformerPlayer,\n\tExpressionTransformerNonPlayer,\n\tDamageBlockCategorizerPlayer,\n\tManagerActivityBuildersPlayer,\n\tActivityBuilderBase,\n\tActivityBuilderPlayerBase,\n\tActivityBuilderPlayerSave,\n\tActivityBuilderPlayerAttack,\n\tActivityBuilderPlayerHeal,\n\tActivityBuilderGenericDamage,\n\tActivityBuilderSpellBase,\n\tActivityBuilderPlayerUtility,\n\tActivityBuilderGenericUtility,\n\tCompositeMutatorBase,\n\t_CompositeMutatorActivationBase,\n\tCompositeMutatorActivationCreature,\n\tCompositeMutatorActivationPlayer,\n\tCompositeMutatorActivationVehicle,\n\tActivityBuilderGenericHeal,\n\tUtilActivityBuilder,\n\t_CompositeMutatorCheckBase,\n\tCompositeMutatorCheckPlayer,\n\tCompositeMutatorCheckSpell,\n\tCompositeMutatorCheckNonPlayer,\n\tActivityBuilderGenericCheck,\n\t_CompositeMutatorTargetBase,\n\tCompositeMutatorGenericRangePlayer,\n\tDocumentBuilderItemPlayer,\n\tUtilActivityBuilderConsumptionTargets,\n\tSideDataInterfaceClass,\n\tImageFetcherClass,\n\tUtilAdvice,\n};\n"
     }
   },
@@ -558,7 +616,13 @@
     "rewrite": true,
     "bundle": "import {DataConverterClassSubclassFeature, DataPrimerClass, DataPrimerFeature, DataPrimerClassSubclassFeature, SideDataInterfaceFeat, ImageFetcherFeat, DataConverterFeat, DataPrimerFeat, SideDataInterfaceOptionalfeature, CompendiumCacheKeyProviderOptionalfeature, UtilEntityOptionalfeature, ImageFetcherOptionalfeature, DataConverterOptionalfeature, DataPrimerOptionalfeature, DataPrimerSpell} from './splited/fvtt/data-converter/data-converter-class-feature.js';",
     "transform": {
-      "prepend": "import {SharedConsts} from '../../../../shared/SharedConsts.js';\nimport {UtilApplications} from '../core/util-hooks-applications.js';\nimport {Config} from '../core/config-settings.js';\nimport {Vetools} from '../core/vetools-core.js';\nimport {DescriptionRenderer} from '../base/description-renderer.js';\nimport {CompendiumCache, ImageFetcherBase} from '../base/data-converter-base.js';\nimport {CompendiumCacheKeyProviderGeneric, UtilEntityBase, UtilEntityGeneric, UtilActiveEffects} from '../base/entity-utils.js';\nimport {DataPrimerBase, LinkedEntityLoader, DataConverterFeature, CompendiumCacheKeyProviderClassSubclassFeature, UtilEntityClassSubclassFeature, SideDataInterfaceClassSubclassFeature, ImageFetcherClassSubclassFeature, UtilDataConverter} from '../data-primer/data-primer-base.js';\nimport {DataPrimer} from '../data-primer/data-primer-maps.js';\nimport {DocumentBuilderItemPlayer, Charactermancer_Class_Util, UtilActivityBuilderConsumptionTargets, UtilAdvice} from '../actor/util-actors.js';\nconst {DataLoader, DataUtil, MiscUtil, Renderer, UrlUtil, PrereleaseUtil, BrewUtil2} = globalThis;\nconst DataPrimer$1 = {DataPrimer};\n",
+      "prepend": "import {SharedConsts} from '../../../../shared/SharedConsts.js';\nimport {UtilApplications} from '../core/util-hooks-applications.js';\nimport {Config} from '../core/config-settings.js';\nimport {Vetools} from '../core/vetools-core.js';\nimport {DescriptionRenderer} from '../base/description-renderer.js';\nimport {CompendiumCache, SideDataInterfaceBase, ImageFetcherBase} from '../base/data-converter-base.js';\nimport {CompendiumCacheKeyProviderGeneric, UtilEntityBase, UtilEntityGeneric, UtilActiveEffects} from '../base/entity-utils.js';\nimport {DataPrimerBase, LinkedEntityLoader, DataConverterFeature, CompendiumCacheKeyProviderClassSubclassFeature, UtilEntityClassSubclassFeature, SideDataInterfaceClassSubclassFeature, ImageFetcherClassSubclassFeature, UtilDataConverter} from '../data-primer/data-primer-base.js';\nimport {DocumentBuilderItemPlayer, Charactermancer_Class_Util, UtilActivityBuilderConsumptionTargets, UtilAdvice} from '../actor/util-actors.js';\nconst {DataLoader, DataUtil, MiscUtil, Renderer, UrlUtil, PrereleaseUtil, BrewUtil2} = globalThis;\n",
+      "replacements": [
+        {
+          "from": "const {DataPrimer} = await Promise.resolve().then(function () { return DataPrimer$1; });",
+          "to": "const {DataPrimer} = await import('../data-primer/data-primer-maps.js');"
+        }
+      ],
       "append": "\nexport {\n\tDataConverterClassSubclassFeature,\n\tDataPrimerClass,\n\tDataPrimerFeature,\n\tDataPrimerClassSubclassFeature,\n\tSideDataInterfaceFeat,\n\tImageFetcherFeat,\n\tDataConverterFeat,\n\tDataPrimerFeat,\n\tSideDataInterfaceOptionalfeature,\n\tCompendiumCacheKeyProviderOptionalfeature,\n\tUtilEntityOptionalfeature,\n\tImageFetcherOptionalfeature,\n\tDataConverterOptionalfeature,\n\tDataPrimerOptionalfeature,\n\tDataPrimerSpell,\n};\n"
     }
   },
@@ -573,44 +637,65 @@
     "line": "class DataPrimerAdditionalSpells extends DataPrimerBase {",
     "mode": "fvtt",
     "file": "fvtt/data-primer/data-primer-additionalspells.js",
-    "rewrite": false,
-    "bundle": ""
+    "rewrite": true,
+    "bundle": "import './splited/fvtt/data-primer/data-primer-additionalspells.js';",
+    "transform": {
+      "prepend": "import {DataPrimerBase, DataPrimerFauxFeatureClassSubclassBase, DataPrimerFauxFeaturesGeneric, DataPrimerFauxFeaturesBase, DataPrimerConsts} from './data-primer-base.js';\nimport {VetoolsLinks} from '../core/vetools-core.js';\nimport {VetoolsConfig} from '../../../5et/utils-config/utils-config-config.js';\nimport {SITE_STYLE__ONE} from '../../../5et/consts.js';\nimport {UtilsAdditionalSpells} from '../../../5et/utils/utils-additionalspells.js';\nconst {MiscUtil, DataUtil, Parser, UrlUtil} = globalThis;\nconst VetoolsConfig$1 = VetoolsConfig;\n",
+      "append": "\nexport {\n\tDataPrimerAdditionalSpells,\n\tDataPrimerFauxFeats,\n\tUtilsEntityBackground,\n};\n"
+    }
   },
   {
     "line": "class DataPrimerOneBackgrounds extends DataPrimerBase {",
     "mode": "fvtt",
     "file": "fvtt/data-primer/data-primer-backgrounds.js",
-    "rewrite": false,
-    "bundle": ""
+    "rewrite": true,
+    "bundle": "import './splited/fvtt/data-primer/data-primer-backgrounds.js';",
+    "transform": {
+      "prepend": "import {DataPrimerBase} from './data-primer-base.js';\nimport {VetoolsConfig} from '../../../5et/utils-config/utils-config-config.js';\nimport {SITE_STYLE__ONE} from '../../../5et/consts.js';\nimport {UtilsEntityBackground} from './data-primer-additionalspells.js';\nconst {MiscUtil} = globalThis;\nconst VetoolsConfig$1 = VetoolsConfig;\n",
+      "append": "\nexport {\n\tDataPrimerOneBackgrounds,\n\tUtilsEntityRace,\n};\n"
+    }
   },
   {
     "line": "class DataPrimerOneRaces extends DataPrimerBase {",
     "mode": "fvtt",
     "file": "fvtt/data-primer/data-primer-races.js",
-    "rewrite": false,
-    "bundle": ""
+    "rewrite": true,
+    "bundle": "import './splited/fvtt/data-primer/data-primer-races.js';",
+    "transform": {
+      "prepend": "import {DataPrimerBase} from './data-primer-base.js';\nimport {VetoolsConfig} from '../../../5et/utils-config/utils-config-config.js';\nimport {SITE_STYLE__ONE} from '../../../5et/consts.js';\nimport {UtilsEntityRace} from './data-primer-backgrounds.js';\nconst {MiscUtil, DataUtil, Parser} = globalThis;\nconst VetoolsConfig$1 = VetoolsConfig;\n",
+      "append": "\nexport {\n\tDataPrimerOneRaces,\n\tUtilsWeaponProficiencies,\n};\n"
+    }
   },
   {
     "line": "class DataPrimerWeaponProficiencies extends DataPrimerBase {",
     "mode": "fvtt",
     "file": "fvtt/data-primer/data-primer-weaponproficiencies.js",
-    "rewrite": false,
-    "bundle": ""
+    "rewrite": true,
+    "bundle": "import './splited/fvtt/data-primer/data-primer-weaponproficiencies.js';",
+    "transform": {
+      "prepend": "import {DataPrimerBase} from './data-primer-base.js';\nimport {VetoolsConfig} from '../../../5et/utils-config/utils-config-config.js';\nimport {SITE_STYLE__ONE} from '../../../5et/consts.js';\nimport {UtilsWeaponProficiencies} from './data-primer-races.js';\nconst {MiscUtil, DataUtil, Parser, DataLoader, UrlUtil} = globalThis;\nconst VetoolsConfig$1 = VetoolsConfig;\n",
+      "append": "\nexport {\n\tDataPrimerWeaponProficiencies,\n\tUtilsStartingEquipment,\n};\n"
+    }
   },
   {
     "line": "class DataPrimerStartingEquipment extends DataPrimerBase {",
     "mode": "fvtt",
     "file": "fvtt/data-primer/data-primer-startingequipment.js",
-    "rewrite": false,
-    "bundle": ""
+    "rewrite": true,
+    "bundle": "import './splited/fvtt/data-primer/data-primer-startingequipment.js';",
+    "transform": {
+      "prepend": "import {DataPrimerBase} from './data-primer-base.js';\nimport {UtilsStartingEquipment} from './data-primer-weaponproficiencies.js';\nimport {SideDataInterfaceBase} from '../base/data-converter-base.js';\nimport {Config} from '../core/config-settings.js';\nimport {Util, LGT} from '../core/util-foundry.js';\nimport {VetoolsConfig} from '../../../5et/utils-config/utils-config-config.js';\nimport {SITE_STYLE__ONE} from '../../../5et/consts.js';\nconst {MiscUtil, DataUtil} = globalThis;\nconst VetoolsConfig$1 = VetoolsConfig;\n",
+      "append": "\nexport {\n\tDataPrimerStartingEquipment,\n\tSideDataInterfaceMap,\n};\n"
+    }
   },
   {
     "line": "class DataPrimerMaps extends DataPrimerBase {",
     "mode": "fvtt",
     "file": "fvtt/data-primer/data-primer-maps.js",
-    "rewrite": false,
-    "bundle": "",
+    "rewrite": true,
+    "bundle": "import {DataPrimer} from './splited/fvtt/data-primer/data-primer-maps.js';",
     "transform": {
+      "prepend": "import {DataPrimerBase, DataPrimerCreature, DataPrimerVehicle, DataPrimerFauxOptionalfeatures, DataPrimerConsts} from './data-primer-base.js';\nimport {DataPrimerClass, DataPrimerClassSubclassFeature, DataPrimerFeat, DataPrimerOptionalfeature, DataPrimerSpell} from '../data-converter/data-converter-class-feature.js';\nimport {DataPrimerWeaponProficiencies, UtilsStartingEquipment} from './data-primer-weaponproficiencies.js';\nimport {DataPrimerStartingEquipment, SideDataInterfaceMap} from './data-primer-startingequipment.js';\nimport {DataPrimerAdditionalSpells, DataPrimerFauxFeats} from './data-primer-additionalspells.js';\nimport {DataPrimerOneBackgrounds} from './data-primer-backgrounds.js';\nimport {DataPrimerOneRaces} from './data-primer-races.js';\nconst {MiscUtil} = globalThis;\n",
       "append": "\nexport {\n\tDataPrimer,\n};\n"
     }
   },
@@ -618,10 +703,10 @@
     "line": "class DataBundlePrecursor {",
     "mode": "fvtt",
     "file": "fvtt/data/data-bundle.js",
-    "rewrite": false,
-    "bundle": "",
+    "rewrite": true,
+    "bundle": "import {DataPipelinesBundler, DataPipelineConsts} from './splited/fvtt/data/data-bundle.js';",
     "transform": {
-      "append": "\nexport {\n\tDataPipelineConsts,\n};\n"
+      "append": "\nexport {\n\tDataPipelinesBundler,\n\tDataPipelineConsts,\n};\n"
     }
   },
   {
@@ -631,164 +716,298 @@
     "rewrite": true,
     "bundle": "import {AppFilter, DocumentCollectionAppFilter, CompendiumListAppFilter, AppSourceSelectorMulti, ImplementationRegistryDataPipelinesList, UtilWorldDataSourceSelector} from './splited/fvtt/data/data-pipeline-ui.js';",
     "transform": {
-      "prepend": "import {SharedConsts} from '../../../../shared/SharedConsts.js';\nimport {Util} from '../core/util-foundry.js';\nimport {UtilApplications} from '../core/util-hooks-applications.js';\nimport {Consts, UtilGameSettings} from '../core/util-versions.js';\nimport {Config} from '../core/config-settings.js';\nimport {ImplementationRegistryBase} from '../base/import-list-base.js';\nimport {DataPipelineConsts} from './data-bundle.js';\n",
-      "append": "\nexport {\n\tAppFilter,\n\tDocumentCollectionAppFilter,\n\tCompendiumListAppFilter,\n\tAppSourceSelectorMultiAppFilter,\n\tAppSourceSelectorMulti,\n\tImplementationRegistryDataPipelinesList,\n\tUtilWorldDataSourceSelector,\n\tDataPipelineUi,\n};\n"
+      "prepend": "import {SharedConsts} from '../../../../shared/SharedConsts.js';\nimport {Util} from '../core/util-foundry.js';\nimport {UtilApplications} from '../core/util-hooks-applications.js';\nimport {Consts, UtilGameSettings} from '../core/util-versions.js';\nimport {Config} from '../core/config-settings.js';\nimport {ImplementationRegistryBase} from '../base/import-list-base.js';\nimport {DataPipelineConsts} from './data-bundle.js';\nimport {DataPostLoaderBase} from './data-post-loader-base.js';\nimport {DataSourceOutputs, DataSourceBase, DataSourceUrl, DataSourceUrlPredefined, DataSourceUrlCustom, DataSourceFile, DataSourceSpecial} from './data-source-base.js';\n",
+      "append": "\nexport {\n\tAppFilter,\n\tDocumentCollectionAppFilter,\n\tCompendiumListAppFilter,\n\tAppSourceSelectorMultiAppFilter,\n\tAppSourceSelectorMulti,\n\tImplementationRegistryDataPipelinesList,\n\tUtilWorldDataSourceSelector,\n\tDataPipelineUi,\n\tDataSourceOutputs,\n\tDataSourceBase,\n\tDataSourceUrlPredefined,\n\tDataSourceUrlCustom,\n\tDataSourceUrl,\n\tDataSourceFile,\n\tDataSourceSpecial,\n\tDataPostLoaderBase,\n};\n"
+    }
+  },
+  {
+    "line": "class DataSourceOutputs {",
+    "mode": "fvtt",
+    "file": "fvtt/data/data-source-base.js",
+    "rewrite": true,
+    "bundle": "import {DataSourceOutputs, DataSourceBase, DataSourceUrl, DataSourceUrlPredefined, DataSourceUrlCustom, DataSourceFile, DataSourceSpecial} from './splited/fvtt/data/data-source-base.js';",
+    "transform": {
+      "append": "\nexport {\n\tDataSourceOutputs,\n\tDataSourceBase,\n\tDataSourceUrl,\n\tDataSourceUrlPredefined,\n\tDataSourceUrlCustom,\n\tDataSourceFile,\n\tDataSourceSpecial,\n};\n"
+    }
+  },
+  {
+    "line": "class DataPostLoaderBase {",
+    "mode": "fvtt",
+    "file": "fvtt/data/data-post-loader-base.js",
+    "rewrite": true,
+    "bundle": "import {DataPostLoaderBase} from './splited/fvtt/data/data-post-loader-base.js';",
+    "transform": {
+      "append": "\nexport {DataPostLoaderBase};\n"
     }
   },
   {
     "line": "class Charactermancer_Race_Util {",
     "mode": "fvtt",
     "file": "fvtt/charactermancer/charactermancer-race-util.js",
-    "rewrite": false,
-    "bundle": "",
+    "rewrite": true,
+    "bundle": "import {Charactermancer_Race_Util, Charactermancer_Race_SizeSelect, DataPostLoaderCommon, DataPipeline, DataPipelinesListBase, DataSourceUtil, DataPipelinesListGeneric, DataSourceGenericOfficialAllSpecial, DataSourceGenericOfficialAll, DataSourceActionOfficialAll, DataSourceAdventureBookOfficial, DataSourceAdventureOfficial, DataPostLoaderAdventureBook, DataPostLoaderAdventure, DataSourceBookOfficial, DataPostLoaderBook, DataSourceBackgroundOfficialAll, DataSourceBackgroundFeatureOfficialAll, Charactermancer_Background_Utils, Charactermancer_Background_Characteristics, Charactermancer_Background_Features, DataPostLoaderBackgroundFeature, DataSourceBlocklistOfficialAll, DataSourceCharCreationOptionOfficialAll, DataSourceClassOfficialAll, DataSourceClassSubclassFeatureOfficialAll, DataSourceConditionDiseaseOfficialAll, DataSourceCreatureOfficialAll, DataSourceCreatureOfficialSingle, DataPostLoaderCreaturePrereleaseBrew, DataSourceCreatureFeatureOfficialAll, DataSourceCreatureFeatureOfficialSingle, DataConverterActorGetDocumentJsonOptions} from './splited/fvtt/charactermancer/charactermancer-race-util.js';",
     "transform": {
-      "append": "\nexport {\n\tDataPipelinesListGeneric,\n};\n"
+      "prepend": "import {UtilApplications} from '../core/util-hooks-applications.js';\nimport {Config} from '../core/config-settings.js';\nimport {Vetools, VetoolsLinks} from '../core/vetools-core.js';\nimport {DataSourceOutputs, DataSourceBase, DataSourceUrl, DataSourceUrlPredefined, DataSourceUrlCustom, DataSourceFile, DataSourceSpecial} from '../data/data-source-base.js';\nimport {DataPostLoaderBase} from '../data/data-post-loader-base.js';\nconst {Parser, MiscUtil, Renderer, PageFilterRaces, BaseComponent, ComponentUiUtil, UrlUtil, SortUtil, DataUtil, PrereleaseUtil, BrewUtil2, CollectionUtil, DataPipelineConsts, DataPipelineConfig} = globalThis;\n",
+      "append": "\nexport {\n\tCharactermancer_Race_Util,\n\tCharactermancer_Race_SizeSelect,\n\tDataPostLoaderCommon,\n\tDataPipeline,\n\tDataPipelinesListBase,\n\tDataSourceUtil,\n\tDataPipelinesListGeneric,\n\tDataSourceGenericOfficialAllSpecial,\n\tDataSourceGenericOfficialAll,\n\tDataSourceActionOfficialAll,\n\tDataSourceAdventureBookOfficial,\n\tDataSourceAdventureOfficial,\n\tDataPostLoaderAdventureBook,\n\tDataPostLoaderAdventure,\n\tDataSourceBookOfficial,\n\tDataPostLoaderBook,\n\tDataSourceBackgroundOfficialAll,\n\tDataSourceBackgroundFeatureOfficialAll,\n\tCharactermancer_Background_Utils,\n\tCharactermancer_Background_Characteristics,\n\tCharactermancer_Background_Features,\n\tDataPostLoaderBackgroundFeature,\n\tDataSourceBlocklistOfficialAll,\n\tDataSourceCharCreationOptionOfficialAll,\n\tDataSourceClassOfficialAll,\n\tDataSourceClassSubclassFeatureOfficialAll,\n\tDataSourceConditionDiseaseOfficialAll,\n\tDataSourceCreatureOfficialAll,\n\tDataSourceCreatureOfficialSingle,\n\tDataPostLoaderCreaturePrereleaseBrew,\n\tDataSourceCreatureFeatureOfficialAll,\n\tDataSourceCreatureFeatureOfficialSingle,\n\tDataConverterActorGetDocumentJsonOptions,\n};\n"
     }
   },
   {
     "line": "class DataConverterActor extends DataConverter {",
     "mode": "fvtt",
     "file": "fvtt/data-converter/data-converter-actor.js",
-    "rewrite": false,
-    "bundle": ""
+    "rewrite": true,
+    "bundle": "import {DataConverterActor, SideDataInterfaceCreatureFeature, ImageFetcherCreatureFeature, CreatureConditionInflictedConverter, UtilAutomation, DiceTagParserNonPlayer, DamageBlockCategorizerNonPlayer, ManagerActivityBuildersCreature, ActivityBuilderNonPlayerBase, ActivityBuilderNonPlayerAttack, ActivityBuilderNonPlayerSave, _CompositeMutatorSaveBase, CompositeMutatorSaveCreature, CompositeMutatorSaveVehicle, UtilEntityPropNamespacerObjectFeature, UtilEntityObjectFeature, UtilEntityPropNamespacerVehicleFeature, UtilEntityVehicleFeature, _ActionEntryParseState, _CompositeMutatorNonPlayerAttackBase, CompositeMutatorAttackCreature, CompositeMutatorAttackVehicle, CompositeMutatorAttackObject, _CompositeMutatorSaveTargetBase, CompositeMutatorSaveTargetNonPlayer, _CompositeMutatorAttackTargetBase, CompositeMutatorAttackTargetNonPlayer, DocumentBuilderItemCreature, UtilDocumentItemItem, SideDataInterfaceItem, ImageFetcherItem, SideDataSourceGeneratedBase, SideDataSourceGeneratedItem, IntegrationItemLinking, UtilEntitySpell, ManagerActivityBuildersItem, ActivityBuilderItemWeaponAttack} from './splited/fvtt/data-converter/data-converter-actor.js';",
+    "transform": {
+      "prepend": "import {SharedConsts} from '../../../../shared/SharedConsts.js';\nimport {Config} from '../core/config-settings.js';\nimport {Vetools} from '../core/vetools-core.js';\nimport {DataConverter, SideDataInterfaceBase, SideDataSourceBase, CompendiumCache, ImageFetcherBase, UtilEntityCreatureFeature} from '../base/data-converter-base.js';\nimport {DescriptionRenderer} from '../base/description-renderer.js';\nimport {UtilEntityBase, UtilEntityGeneric, UtilActiveEffects, UtilEntityPropNamespacer, UtilEntityItem} from '../base/entity-utils.js';\nimport {DocumentBuilderItemBase, DiceTagParserBase, DamageBlockCategorizerBase, ManagerActivityBuildersBase, ActivityBuilderBase, CompositeMutatorBase, UtilActivityBuilder} from '../actor/util-actors.js';\nimport {SITE_STYLE__CLASSIC, SITE_STYLE__ONE} from '../../../5et/consts.js';\nimport {VetoolsConfig} from '../../../5et/utils-config/utils-config-config.js';\nconst {MiscUtil, Parser, Renderer, CONFIG, DataUtil, SortUtil, UrlUtil, foundry, TokenDocument, UtilFoundryId, CollectionUtil, UtilActors, UtilWalker} = globalThis;\nconst UtilActivityBuilder$1 = UtilActivityBuilder;\nconst VetoolsConfig$1 = VetoolsConfig;\n",
+      "append": "\nexport {\n\tDataConverterActor,\n\tSideDataInterfaceCreatureFeature,\n\tImageFetcherCreatureFeature,\n\tCreatureConditionInflictedConverter,\n\tUtilAutomation,\n\tDiceTagParserNonPlayer,\n\tDamageBlockCategorizerNonPlayer,\n\tManagerActivityBuildersCreature,\n\tActivityBuilderNonPlayerBase,\n\tActivityBuilderNonPlayerAttack,\n\tActivityBuilderNonPlayerSave,\n\t_CompositeMutatorSaveBase,\n\tCompositeMutatorSaveCreature,\n\tCompositeMutatorSaveVehicle,\n\tUtilEntityPropNamespacerObjectFeature,\n\tUtilEntityObjectFeature,\n\tUtilEntityPropNamespacerVehicleFeature,\n\tUtilEntityVehicleFeature,\n\t_ActionEntryParseState,\n\t_CompositeMutatorNonPlayerAttackBase,\n\tCompositeMutatorAttackCreature,\n\tCompositeMutatorAttackVehicle,\n\tCompositeMutatorAttackObject,\n\t_CompositeMutatorSaveTargetBase,\n\tCompositeMutatorSaveTargetNonPlayer,\n\t_CompositeMutatorAttackTargetBase,\n\tCompositeMutatorAttackTargetNonPlayer,\n\tDocumentBuilderItemCreature,\n\tUtilDocumentItemItem,\n\tSideDataInterfaceItem,\n\tImageFetcherItem,\n\tSideDataSourceGeneratedBase,\n\tSideDataSourceGeneratedItem,\n\tIntegrationItemLinking,\n\tUtilEntitySpell,\n\tManagerActivityBuildersItem,\n\tActivityBuilderItemWeaponAttack,\n};\n"
+    }
   },
   {
     "line": "class DataConverterItem extends DataConverter {",
     "mode": "fvtt",
     "file": "fvtt/data-converter/data-converter-item.js",
-    "rewrite": false,
-    "bundle": ""
+    "rewrite": true,
+    "bundle": "import {DataConverterItem, UtilsEntityCreature, DataConverterCreatureFeatureGetDocumentJsonOptions, DataConverterCreatureFeatureUtils} from './splited/fvtt/data-converter/data-converter-item.js';",
+    "transform": {
+      "prepend": "import {SharedConsts} from '../../../../shared/SharedConsts.js';\nimport {Config} from '../core/config-settings.js';\nimport {DataConverter, CompendiumCache} from '../base/data-converter-base.js';\nimport {DescriptionRenderer} from '../base/description-renderer.js';\nimport {UtilEntityGeneric, UtilActiveEffects} from '../base/entity-utils.js';\nimport {UtilDocumentSource} from '../base/folders-importer-base.js';\nimport {UtilAdvancements, UtilActivityBuilder, UtilAdvice} from '../actor/util-actors.js';\nimport {UtilApplications} from '../core/util-hooks-applications.js';\nimport {UtilDataConverter} from '../data-primer/data-primer-base.js';\nimport {DataConverterActorGetDocumentJsonOptions} from '../charactermancer/charactermancer-race-util.js';\nimport {SideDataInterfaceItem, ImageFetcherItem, UtilDocumentItemItem} from './data-converter-actor.js';\nconst {MiscUtil, Parser, Renderer, UrlUtil, DataUtil, foundry, UtilFoundryId, CollectionUtil, Roll} = globalThis;\nconst UtilActivityBuilder$1 = UtilActivityBuilder;\n",
+      "append": "\nexport {\n\tDataConverterItem,\n\tUtilsEntityCreature,\n\tDataConverterCreatureFeatureGetDocumentJsonOptions,\n\tDataConverterCreatureFeatureUtils,\n};\n"
+    }
   },
   {
     "line": "class DataConverterCreatureFeature extends DataConverterActor {",
     "mode": "fvtt",
     "file": "fvtt/data-converter/data-converter-creature-feature.js",
-    "rewrite": false,
-    "bundle": ""
+    "rewrite": true,
+    "bundle": "import {DataConverterCreatureFeature, DataPostLoaderCreatureFeature, DataSourceCultBoonOfficialAll, DataSourceDeckOfficialAll, DataPostLoaderDeckPrereleaseBrew, DataPostLoaderDeckPrerelease, DataPostLoaderDeckBrew, DataSourceDeityOfficialAll, DataSourceFeatOfficialAll, DataSourceHazardOfficialAll, DataSourceItemOfficialAll, DataSourceItemOfficialBaseItems, DataSourceItemOfficialMagicvariants, DataPostLoaderItemPrereleaseBrew, DataPostLoaderItemPrerelease, DataPostLoaderItemBrew, DataSourceLanguageOfficialAll, _MapNamer, CorpusMapImageExtractor, CorpusMapImageExtractorFvtt, _MapEntryCorpusTuple, _MapEntrySourceBase, _MapEntrySourceCorpus, _MapEntrySourceVehicle, DataPostLoaderMap, DataSourceObjectOfficialAll, DataSourceOptionalfeatureOfficialAll, DataSourcePsionicOfficialAll, DataSourceRaceOfficialAll, DataSourceRaceOfficialAllWithBase, DataSourceRaceFeatureOfficialAll, DataPostLoaderRaceFeaturePrereleaseBrew, DataSourceRecipeOfficialAll, DataPostLoaderRecipeOfficial, DataPostLoaderRecipePrereleaseBrew, DataPostLoaderRecipePrerelease, DataPostLoaderRecipeBrew, DataSourceRewardOfficialAll, DataSourceRollableTableOfficialAll, DataSourceSpellOfficialAll, DataSourceSpellOfficialSingle, DataSourceTrapOfficialAll, DataSourceVariantruleOfficialAll, DataSourceVehicleOfficialAll, DataSourceVehicleUpgradeOfficialAll, DataSourceComposite, DataPostLoaderComposite, DataSourceFacilityOfficialAll} from './splited/fvtt/data-converter/data-converter-creature-feature.js';",
+    "transform": {
+      "prepend": "import {SharedConsts} from '../../../../shared/SharedConsts.js';\nimport {Config} from '../core/config-settings.js';\nimport {Vetools, VetoolsLinks} from '../core/vetools-core.js';\nimport {VetoolsSaverImages} from '../base/app-task-runner.js';\nimport {VetoolsSaverUtils} from '../base/data-converter-base.js';\nimport {DataSourceBase, DataSourceSpecial} from '../data/data-source-base.js';\nimport {DataPostLoaderBase} from '../data/data-post-loader-base.js';\nimport {DataSourceGenericOfficialAllSpecial, DataSourceGenericOfficialAll} from '../charactermancer/charactermancer-race-util.js';\nimport {UtilAdvice} from '../actor/util-actors.js';\nimport {UtilDataSource} from '../charactermancer/charactermancer-additionalspells.js';\nimport {UtilEntityCreatureFeature} from '../base/data-converter-base.js';\nimport {DataConverterActor, SideDataInterfaceCreatureFeature, ImageFetcherCreatureFeature, DocumentBuilderItemCreature} from './data-converter-actor.js';\nimport {UtilsEntityCreature, DataConverterCreatureFeatureGetDocumentJsonOptions, DataConverterCreatureFeatureUtils} from './data-converter-item.js';\nconst {Parser, Renderer, UtilWalker, DataUtil, MiscUtil, UrlUtil, CollectionUtil, VeCt, foundry, UtilFoundryId} = globalThis;\n",
+      "append": "\nexport {\n\tDataConverterCreatureFeature,\n\tDataPostLoaderCreatureFeature,\n\tDataSourceCultBoonOfficialAll,\n\tDataSourceDeckOfficialAll,\n\tDataPostLoaderDeckPrereleaseBrew,\n\tDataPostLoaderDeckPrerelease,\n\tDataPostLoaderDeckBrew,\n\tDataSourceDeityOfficialAll,\n\tDataSourceFeatOfficialAll,\n\tDataSourceHazardOfficialAll,\n\tDataSourceItemOfficialAll,\n\tDataSourceItemOfficialBaseItems,\n\tDataSourceItemOfficialMagicvariants,\n\tDataPostLoaderItemPrereleaseBrew,\n\tDataPostLoaderItemPrerelease,\n\tDataPostLoaderItemBrew,\n\tDataSourceLanguageOfficialAll,\n\t_MapNamer,\n\tCorpusMapImageExtractor,\n\tCorpusMapImageExtractorFvtt,\n\t_MapEntryCorpusTuple,\n\t_MapEntrySourceBase,\n\t_MapEntrySourceCorpus,\n\t_MapEntrySourceVehicle,\n\tDataPostLoaderMap,\n\tDataSourceObjectOfficialAll,\n\tDataSourceOptionalfeatureOfficialAll,\n\tDataSourcePsionicOfficialAll,\n\tDataSourceRaceOfficialAll,\n\tDataSourceRaceOfficialAllWithBase,\n\tDataSourceRaceFeatureOfficialAll,\n\tDataPostLoaderRaceFeaturePrereleaseBrew,\n\tDataSourceRecipeOfficialAll,\n\tDataPostLoaderRecipeOfficial,\n\tDataPostLoaderRecipePrereleaseBrew,\n\tDataPostLoaderRecipePrerelease,\n\tDataPostLoaderRecipeBrew,\n\tDataSourceRewardOfficialAll,\n\tDataSourceRollableTableOfficialAll,\n\tDataSourceSpellOfficialAll,\n\tDataSourceSpellOfficialSingle,\n\tDataSourceTrapOfficialAll,\n\tDataSourceVariantruleOfficialAll,\n\tDataSourceVehicleOfficialAll,\n\tDataSourceVehicleUpgradeOfficialAll,\n\tDataSourceComposite,\n\tDataPostLoaderComposite,\n\tDataSourceFacilityOfficialAll,\n};\n"
+    }
   },
   {
     "line": "class DataPipelineConfig {",
     "mode": "fvtt",
     "file": "fvtt/data/data-pipeline-config.js",
-    "rewrite": false,
-    "bundle": "",
+    "rewrite": true,
+    "bundle": "import {CONFIG_ITEM, CONFIG_BLOCKLIST, DataPipelinesListFeat} from './splited/fvtt/data/data-pipeline-config.js';",
     "transform": {
-      "append": "\nexport {\n\tCONFIG_BLOCKLIST,\n};\n"
+      "prepend": "import {DataSourceBase} from './data-source-base.js';\nimport {DataPostLoaderBase} from './data-post-loader-base.js';\nimport {ImplementationRegistryDataPipelinesList} from './data-pipeline-ui.js';\nimport {DataPipelinesListGeneric, DataSourceActionOfficialAll, DataSourceAdventureOfficial, DataPostLoaderAdventure, DataSourceBackgroundOfficialAll, DataSourceBackgroundFeatureOfficialAll, DataPostLoaderBackgroundFeature, DataSourceBlocklistOfficialAll, DataSourceCharCreationOptionOfficialAll, DataSourceClassOfficialAll, DataSourceClassSubclassFeatureOfficialAll, DataSourceConditionDiseaseOfficialAll, DataSourceCreatureOfficialAll, DataSourceCreatureOfficialSingle, DataPostLoaderCreaturePrereleaseBrew, DataSourceCreatureFeatureOfficialAll, DataSourceCreatureFeatureOfficialSingle, DataSourceAdventureBookOfficial, DataSourceBookOfficial, DataPostLoaderBook} from '../charactermancer/charactermancer-race-util.js';\nimport {DataSourceCultBoonOfficialAll, DataSourceDeckOfficialAll, DataPostLoaderDeckPrereleaseBrew, DataPostLoaderDeckPrerelease, DataPostLoaderDeckBrew, DataSourceDeityOfficialAll, DataSourceFeatOfficialAll, DataSourceHazardOfficialAll, DataSourceItemOfficialAll, DataPostLoaderItemPrereleaseBrew, DataPostLoaderItemPrerelease, DataPostLoaderItemBrew, DataSourceLanguageOfficialAll, DataPostLoaderMap, DataSourceObjectOfficialAll, DataSourceOptionalfeatureOfficialAll, DataSourcePsionicOfficialAll, DataSourceRaceOfficialAll, DataSourceRaceFeatureOfficialAll, DataPostLoaderRaceFeaturePrereleaseBrew, DataSourceRecipeOfficialAll, DataPostLoaderRecipeOfficial, DataPostLoaderRecipePrereleaseBrew, DataPostLoaderRecipePrerelease, DataPostLoaderRecipeBrew, DataSourceRewardOfficialAll, DataSourceRollableTableOfficialAll, DataSourceSpellOfficialAll, DataSourceSpellOfficialSingle, DataSourceTrapOfficialAll, DataSourceVariantruleOfficialAll, DataSourceVehicleOfficialAll, DataSourceVehicleUpgradeOfficialAll, DataSourceComposite, DataPostLoaderComposite, DataSourceFacilityOfficialAll, DataPostLoaderCreatureFeature} from '../data-converter/data-converter-creature-feature.js';\n",
+      "append": "\nexport {\n\tCONFIG_ADVENTURE,\n\tCONFIG_BOOK,\n\tCONFIG_ACTION,\n\tCONFIG_BACKGROUND,\n\tCONFIG_BACKGROUND_FEATURE,\n\tCONFIG_BLOCKLIST,\n\tCONFIG_CHAR_CREATION_OPTION,\n\tCONFIG_CLASS,\n\tCONFIG_CLASS_SUBCLASS_FEATURE,\n\tCONFIG_CONDITION_DISEASE,\n\tCONFIG_CREATURE,\n\tCONFIG_CREATURE_FEATURE,\n\tCONFIG_CULT_BOON,\n\tCONFIG_DECK,\n\tCONFIG_DEITY,\n\tCONFIG_FEAT,\n\tCONFIG_HAZARD,\n\tCONFIG_ITEM,\n\tCONFIG_LANGUAGE,\n\tCONFIG_MAP,\n\tCONFIG_OBJECT,\n\tCONFIG_OBJECT_FEATURE,\n\tCONFIG_OPTIONALFEATURE,\n\tCONFIG_PSIONIC,\n\tCONFIG_RACE,\n\tCONFIG_RACE_FEATURE,\n\tCONFIG_RECIPE,\n\tCONFIG_REWARD,\n\tCONFIG_ROLLABLE_TABLE,\n\tCONFIG_SEARCH_INDEX_PRERELEASE_BREW,\n\tCONFIG_SPELL,\n\tCONFIG_TRAP,\n\tCONFIG_TRAP_FEATURE,\n\tCONFIG_VARIANTRULE,\n\tCONFIG_VEHICLE,\n\tCONFIG_VEHICLE_FEATURE,\n\tCONFIG_VEHICLE_UPGRADE,\n\tCONFIG_FACILITY,\n\tDataPipelinesListFeat,\n};\n"
     }
   },
   {
     "line": "class Charactermancer_SourceTrackerBase extends BaseComponent {",
     "mode": "fvtt",
     "file": "fvtt/charactermancer/charactermancer-common.js",
-    "rewrite": false,
-    "bundle": "",
+    "rewrite": true,
+    "bundle": "import {Charactermancer_Util, Charactermancer_FeatureSourceTracker, Charactermancer_ResourceSelect, Charactermancer_AdditionalSpellsSourceTracker, ActorUpdateFillerChosen, ActorUpdateFillerBase, ActorUpdateFillerOtherProficienciesBase, ActorUpdateFillerOtherProficiencies, ActorUpdateFillerOtherProficienciesLanguages, ActorUpdateFillerOtherProficienciesArmor, ActorUpdateFillerOtherProficienciesWeapons, ActorUpdateFillerOtherProficienciesDamageImmune, ActorUpdateFillerOtherProficienciesDamageResist, ActorUpdateFillerOtherProficienciesDamageVulnerable, ActorUpdateFillerOtherProficienciesConditionImmune, ActorUpdateFillerSkillsTools, ActorUpdateFillerOtherProficienciesSkills, ActorUpdateFillerOtherProficienciesTools, ActorUpdateFillerExpertise, ActorUpdateFillerSavingThrows, SideDataInterfaceBackground, ImageFetcherRace, SideDataInterfaceRace, DataConverterReward, DataConverterBackgroundFeature, DataConverterRaceFeature, DataConverterCharCreationOption, DocumentBuilderItemVehicle} from './splited/fvtt/charactermancer/charactermancer-common.js';",
     "transform": {
-      "append": "\nexport {\n\tCharactermancer_Util,\n};\n"
+      "prepend": "import { Vetools } from '../core/vetools-core.js';\n\timport {ARMOR_PROFICIENCIES, VALID_ARMOR_PROFICIENCIES, VALID_WEAPON_PROFICIENCIES} from '../data-primer/data-primer-base.js';\nclass SideDataInterfaceBase {}\nclass ImageFetcherBase {}\nclass DataConverterFeature {}\nclass UtilEntityBase {}\nclass CompendiumCacheKeyProviderBase {}\nclass CompendiumCacheKeyProviderGeneric {}\nclass ManagerActivityBuildersBase {}\nclass DocumentBuilderItemBase {}\nclass DamageBlockCategorizerNonPlayer {}\nclass CompositeMutatorActivationVehicle {}\nclass CompositeMutatorAttackVehicle {}\nclass CompositeMutatorSaveVehicle {}\nclass ExpressionTransformerNonPlayer {}\nclass CompositeMutatorSaveTargetNonPlayer {}\nclass CompositeMutatorAttackTargetNonPlayer {}\nclass CompositeMutatorCheckNonPlayer {}\nclass ActivityBuilderNonPlayerAttack {}\nclass ActivityBuilderNonPlayerSave {}\nclass ActivityBuilderGenericDamage {}\nclass ActivityBuilderGenericHeal {}\nclass ActivityBuilderGenericCheck {}\nclass ActivityBuilderGenericUtility {}\nclass EntryParseStateActivityModelUtility {}\nconst UtilActivityBuilder = {};\nconst {BaseComponent, MiscUtil, CollectionUtil, Renderer, Parser, DataUtil, SortUtil, UrlUtil, ComponentUiUtil, Event, VeCt, ui, UtilFoundryId} = globalThis;\nconst SideDataInterfaceAction$1 = {};\nconst SideDataInterfaceBase$1 = {};\nconst SideDataInterfaceClass$1 = {};\nconst SideDataInterfaceClassSubclassFeature$1 = {};\nconst SideDataInterfaceConditionDisease$1 = {};\nconst SideDataInterfaceCreature$1 = {};\nconst SideDataInterfaceCreatureFeature$1 = {};\nconst SideDataInterfaceCultBoon$1 = {};\nconst SideDataInterfaceDeck$1 = {};\nconst SideDataInterfaceDeity$1 = {};\nconst SideDataInterfaceFacility$1 = {};\nconst SideDataInterfaceFeat$1 = {};\nconst SideDataInterfaceHazard$1 = {};\nconst SideDataInterfaceItem$1 = {};\nconst SideDataInterfaceLanguage$1 = {};\nconst SideDataInterfaceMap$1 = {};\nconst SideDataInterfaceObject$1 = {};\nconst SideDataInterfaceObjectFeature$1 = {};\nconst SideDataInterfaceOptionalfeature$1 = {};\nconst SideDataInterfacePsionic$1 = {};\nconst SideDataInterfaceRecipe$1 = {};\nconst SideDataInterfaces$1 = {};\nconst SideDataInterfaceSpell$1 = {};\nconst SideDataInterfaceTable$1 = {};\nconst SideDataInterfaceTrap$1 = {};\nconst SideDataInterfaceTrapFeature$1 = {};\nconst SideDataInterfaceVariantrule$1 = {};\nconst SideDataInterfaceVehicle$1 = {};\nconst SideDataInterfaceVehicleFeature$1 = {};\n",
+      "append": "\nexport {\n\tCharactermancer_Util,\n\tCharactermancer_FeatureSourceTracker,\n\tCharactermancer_ResourceSelect,\n\tCharactermancer_AdditionalSpellsSourceTracker,\n\tActorUpdateFillerChosen,\n\tActorUpdateFillerBase,\n\tActorUpdateFillerOtherProficienciesBase,\n\tActorUpdateFillerOtherProficiencies,\n\tActorUpdateFillerOtherProficienciesLanguages,\n\tActorUpdateFillerOtherProficienciesArmor,\n\tActorUpdateFillerOtherProficienciesWeapons,\n\tActorUpdateFillerOtherProficienciesDamageImmune,\n\tActorUpdateFillerOtherProficienciesDamageResist,\n\tActorUpdateFillerOtherProficienciesDamageVulnerable,\n\tActorUpdateFillerOtherProficienciesConditionImmune,\n\tActorUpdateFillerSkillsTools,\n\tActorUpdateFillerOtherProficienciesSkills,\n\tActorUpdateFillerOtherProficienciesTools,\n\tActorUpdateFillerExpertise,\n\tActorUpdateFillerSavingThrows,\n\tSideDataInterfaceBackground,\n\tImageFetcherBackground,\n\tImageFetcherRace,\n\tSideDataInterfaceRace,\n\tDataConverterReward,\n\tDataConverterBackgroundFeature,\n\tDataConverterRaceFeature,\n\tDataConverterCharCreationOption,\n\tDocumentBuilderItemVehicle,\n\tDataConverterVehicleUpgrade,\n};\n"
     }
   },
   {
     "line": "class Charactermancer_FeatureOptionsSelect extends BaseComponent {",
     "mode": "fvtt",
     "file": "fvtt/charactermancer/charactermancer-feature-options.js",
-    "rewrite": false,
-    "bundle": ""
+    "rewrite": true,
+    "bundle": "import {Charactermancer_FeatureOptionsSelect, StatGenUtilAdditionalFeats, _Stub, UtilStub, Charactermancer_Class_ExistingFeatureChecker, Charactermancer_AdditionalFeatsSelect} from './splited/fvtt/charactermancer/charactermancer-feature-options.js';",
+    "transform": {
+      "prepend": "import {SharedConsts} from '../../../../shared/SharedConsts.js';\nimport {UtilApplications} from '../core/util-hooks-applications.js';\nimport {Config} from '../core/config-settings.js';\nimport {DataConverter} from '../base/data-converter-base.js';\nimport {UtilEntityGeneric} from '../base/entity-utils.js';\nimport {UtilDocumentSource} from '../base/folders-importer-base.js';\nimport {Charactermancer_Util, Charactermancer_FeatureSourceTracker, Charactermancer_ResourceSelect, Charactermancer_AdditionalSpellsSourceTracker, ActorUpdateFillerOtherProficienciesLanguages, ActorUpdateFillerOtherProficienciesSkills, ActorUpdateFillerOtherProficienciesTools, ActorUpdateFillerOtherProficienciesWeapons, ActorUpdateFillerOtherProficienciesArmor, ActorUpdateFillerSavingThrows, ActorUpdateFillerOtherProficienciesDamageImmune, ActorUpdateFillerOtherProficienciesDamageResist, ActorUpdateFillerOtherProficienciesDamageVulnerable, ActorUpdateFillerOtherProficienciesConditionImmune, ActorUpdateFillerExpertise} from './charactermancer-common.js';\nimport {Charactermancer_AdditionalSpellsSelect} from './charactermancer-additionalspells.js';\nimport {SideDataInterfaceClassSubclassFeature} from '../data-primer/data-primer-base.js';\nconst {BaseComponent, MiscUtil, UrlUtil, ComponentUiUtil, VeCt, ui, Renderer} = globalThis;\nconst DataConverter$1 = {DataConverter};\nconst SideDataInterfaceClassSubclassFeature$1 = {SideDataInterfaceClassSubclassFeature};\n",
+      "append": "\nexport {\n\tCharactermancer_FeatureOptionsSelect,\n\tStatGenUtilAdditionalFeats,\n\t_Stub,\n\tUtilStub,\n\tCharactermancer_Class_ExistingFeatureChecker,\n\tCharactermancer_AdditionalFeatsSelect,\n};\n"
+    }
   },
   {
     "line": "class EquipmentCompBase extends BaseComponent {",
     "mode": "fvtt",
     "file": "fvtt/charactermancer/charactermancer-equipment.js",
-    "rewrite": false,
-    "bundle": "",
+    "rewrite": true,
+    "bundle": "import {CurrencySheetAdapter} from './splited/fvtt/charactermancer/charactermancer-equipment.js';",
     "transform": {
-      "append": "\nexport {\n\tCurrencySheetAdapter,\n};\n"
+      "prepend": "import {DataPipelinesListGeneric} from './charactermancer-race-util.js';\nimport {ImplementationRegistryDataPipelinesList} from '../data/data-pipeline-ui.js';\nimport {CONFIG_ITEM} from '../data/data-pipeline-config.js';\nimport {ImporterItem} from '../importer/importer-spell-creature.js';\nimport {VetoolsConfig} from '../../../5et/utils-config/utils-config-config.js';\nconst {BaseComponent, ModalFilterBase, CurrencyUtil, Parser, InputUiUtil, Roll, game, ui, Renderer, MiscUtil, SortUtil, UrlUtil, VeCt, foundry} = globalThis;\nconst {HandlebarsApplicationMixin: HandlebarsApplicationMixin$g, ApplicationV2: ApplicationV2$g} = foundry.applications.api;\nconst ImporterItem$1 = {ImporterItem};\nconst VetoolsConfig$1 = VetoolsConfig;\n",
+      "append": "\nexport {\n\tCurrencySheetAdapter,\n\tEquipmentApp,\n\tDataPipelinesListItem,\n\tUtilStartingEquipment,\n};\n",
+      "replacements": [
+        {
+          "from": "let UtilStartingEquipment$1 = class UtilStartingEquipment {",
+          "to": "class UtilStartingEquipment {"
+        },
+        {
+          "from": "class UtilStartingEquipment {\n\tstatic getBlocklistFiltered ({compEquipmentAvailable, startingEquipmentData}) {",
+          "to": "class UtilStartingEquipment {\n\tstatic getWealth (startingEquipment) {\n\t\tconst wealthValue = (startingEquipment || [])\n\t\t\t.first(equi => {\n\t\t\t\treturn Object.values(equi)\n\t\t\t\t\t.first(equiInfos => {\n\t\t\t\t\t\tif (equiInfos.length > 1) return null;\n\t\t\t\t\t\tconst [equiInfo] = equiInfos;\n\t\t\t\t\t\tif (!CollectionUtil.deepEquals(Object.keys(equiInfo || {}), [\"value\"])) return null;\n\t\t\t\t\t\treturn Math.floor(equiInfo.value / 100);\n\t\t\t\t\t});\n\t\t\t});\n\t\tif (!wealthValue) return \"\";\n\n\t\treturn `${wealthValue}`;\n\t}\n\n\tstatic getBlocklistFiltered ({compEquipmentAvailable, startingEquipmentData}) {"
+        },
+        {
+          "from": "const {HandlebarsApplicationMixin: HandlebarsApplicationMixin$g, ApplicationV2: ApplicationV2$g} = foundry.applications.api;\n\nclass EquipmentApp extends HandlebarsApplicationMixin$g(ApplicationV2$g) {",
+          "to": "class EquipmentApp extends HandlebarsApplicationMixin$g(ApplicationV2$g) {"
+        },
+        {
+          "from": "const {ChooseImporter} = await Promise.resolve().then(function () { return ChooseImporter$1; });",
+          "to": "const {ChooseImporter} = await import('../importer/choose-importer.js');"
+        },
+        {
+          "from": "const UtilStartingEquipment$1 = {UtilStartingEquipment};\n",
+          "to": ""
+        },
+        {
+          "from": "UtilStartingEquipment$1.",
+          "to": "UtilStartingEquipment."
+        }
+      ]
     }
   },
   {
     "line": "class ImporterCharacter extends ImporterBase {",
     "mode": "fvtt",
     "file": "fvtt/importer/importer-character.js",
-    "rewrite": false,
-    "bundle": "",
+    "rewrite": true,
+    "bundle": "import {UtilTokens, ImporterCharacter, ImportEntryOptsBase, ImportEntryOptsCharacter, ImporterFeature, ImporterFeat, ImportListFeat, ImportCustomizerBase, ImporterActor, ImportListActor} from './splited/fvtt/importer/importer-character.js';",
     "transform": {
-      "append": "\nexport {\n\tUtilTokens,\n};\n"
+      "prepend": "import {DataConverterFeat} from '../data-converter/data-converter-class-feature.js';\nimport {Config} from '../core/config-settings.js';\nimport {Consts} from '../core/util-versions.js';\nimport {Vetools} from '../core/vetools-core.js';\nimport {ImportSummary, ImportedDocument} from '../base/util-handlebars.js';\nimport {DataConverter, SideDataInterfaceBase, ImageFetcherBase, SideDataSourceBase} from '../base/data-converter-base.js';\nimport {UtilEntityGeneric, UtilEntityItem, UtilActiveEffects, CustomizerStateBase} from '../base/entity-utils.js';\nimport {UtilDocumentSource, ImporterBase} from '../base/folders-importer-base.js';\nimport {ImportList, ImportListFeature, MixinUserChooseImporter, ImplementationRegistryImportList} from '../base/import-list-base.js';\nimport {DescriptionRenderer, UtilDocumentActor, EntryParseStateActivityModelAttack} from '../base/description-renderer.js';\nimport {UtilActors, DocumentBuilderItemBase, UtilActivityBuilder, ManagerActivityBuildersBase, UtilActivityBuilderSpell, UtilAdvice} from '../actor/util-actors.js';\nimport {UtilDataConverter, ThreeDiTokenAdapterCreature} from '../data-primer/data-primer-base.js';\nimport {DataSourceBase} from '../data/data-pipeline-ui.js';\nimport {DataConverterActor, SideDataInterfaceCreatureFeature, ImageFetcherCreatureFeature, DocumentBuilderItemCreature, UtilDocumentItemItem, SideDataInterfaceItem, ImageFetcherItem, UtilEntitySpell} from '../data-converter/data-converter-actor.js';\nimport {Charactermancer_AdditionalSpellsSelect} from '../charactermancer/charactermancer-additionalspells.js';\nconst {BaseComponent, MiscUtil, Parser, Renderer, DataUtil, SortUtil, UrlUtil, CollectionUtil, VeCt, foundry, ui, PrereleaseUtil, BrewUtil2, SourceUtil, UtilFoundryId, UtilUuid, UtilUuidFauxCompendium, MixinPageFilterThreeDi, PageFilterBestiary} = globalThis;\nconst {HandlebarsApplicationMixin: HandlebarsApplicationMixin$f, ApplicationV2: ApplicationV2$f} = foundry.applications.api;\nclass TokenInfoGetterBase {}\nclass SubjectInfoGetterBase {}\nclass TokenFetcherBase {}\nconst ImporterAction$1 = {};\nconst ImporterAdventure$1 = {};\nconst ImporterAdventureBook$1 = {};\nconst ImporterBackground$1 = {};\nconst ImporterBackgroundFeature$1 = {};\nconst ImporterBase$1 = {ImporterBase};\nconst ImporterBook$1 = {};\nconst ImporterCharCreationOption$1 = {};\nconst ImporterClass$1 = {};\nconst ImporterClassSubclassFeature$1 = {};\nconst ImporterConditionDisease$1 = {};\nconst ImporterCreature$1 = {};\nconst ImporterCreatureFeature$1 = {};\nconst ImporterCultBoon$1 = {};\nconst ImporterDeck$1 = {};\nconst ImporterDeity$1 = {};\nconst ImporterFacility$1 = {};\nconst ImporterHazard$1 = {};\nconst ImporterItem$1 = {};\nconst ImporterJournal$1 = {};\nconst ImporterLanguage$1 = {};\nconst ImporterObject$1 = {};\nconst ImporterObjectFeature$1 = {};\nconst ImporterOptionalfeature$1 = {};\nconst ImporterPsionic$1 = {};\nconst ImporterRace$1 = {};\nconst ImporterRaceFeature$1 = {};\nconst ImporterRecipe$1 = {};\nconst ImporterReward$1 = {};\nconst ImporterRollableTable$1 = {};\nconst ImporterSpell$1 = {};\nconst ImporterTrap$1 = {};\nconst ImporterTrapFeature$1 = {};\nconst ImporterVariantrule$1 = {};\nconst ImporterVehicle$1 = {};\nconst ImporterVehicleFeature$1 = {};\nconst ImporterVehicleUpgrade$1 = {};\nconst ScaleCreature$1 = {};\nconst ScaleSpellSummonedCreature$1 = {};\nconst ScaleClassSummonedCreature$1 = {};\n",
+      "append": "\nexport {\n\tUtilTokens,\n\tImporterCharacter,\n\tImportEntryOptsBase,\n\tImportEntryOptsCharacter,\n\tImporterFeature,\n\tImporterFeat,\n\tImportListFeat,\n\tImportCustomizerBase,\n\tImportCustomizerActor,\n\tImporterActor,\n\tImportListActor,\n\tTokenFetcherBase,\n\tTokenFetcherCreature,\n\tSubjectInfoGetterBase,\n\tTokenInfoGetterEntity,\n\tTokenInfo,\n\tDataConverterCreature,\n\tSideDataInterfaceCreature,\n\tCreatureRenamer,\n\tImportActorTokenBuilder,\n\tCustomizerStateCreature,\n\tVetoolsTokenAdapter,\n\tMixinPageFilterThreeDi,\n};\n",
+      "replacements": [
+        {
+          "from": "const {BaseComponent, MiscUtil, Parser, Renderer, DataUtil, SortUtil, UrlUtil, CollectionUtil, VeCt, foundry, ui, PrereleaseUtil, BrewUtil2, SourceUtil, UtilFoundryId, UtilUuid, UtilUuidFauxCompendium, MixinPageFilterThreeDi, PageFilterBestiary} = globalThis;\n",
+          "to": "const {BaseComponent, MiscUtil, Parser, Renderer, DataUtil, SortUtil, UrlUtil, CollectionUtil, VeCt, foundry, ui, PrereleaseUtil, BrewUtil2, SourceUtil, UtilFoundryId, UtilUuid, UtilUuidFauxCompendium, PageFilterBestiary} = globalThis;\n"
+        },
+        {
+          "from": "const {HandlebarsApplicationMixin: HandlebarsApplicationMixin$f, ApplicationV2: ApplicationV2$f} = foundry.applications.api;\n\n/** @abstract */",
+          "to": "/** @abstract */"
+        },
+        {
+          "from": "class TokenInfoGetterBase {}\nclass SubjectInfoGetterBase {}\nclass TokenFetcherBase {}\n",
+          "to": ""
+        }
+      ]
     }
   },
   {
     "line": "class UtilDocumentItemSpell {",
     "mode": "fvtt",
     "file": "fvtt/importer/importer-spell-creature.js",
-    "rewrite": false,
-    "bundle": ""
+    "rewrite": true,
+    "bundle": "import {UtilDocumentItemSpell, SideDataInterfaceSpell, ImageFetcherSpell, ActivityBuilderSpellAttack, ActivityBuilderSpellSave, ActivityBuilderSpellHeal, ActivityBuilderSpellSummon, ActivityBuilderSpellCheck, ActivityBuilderSpellFauxCast, ManagerActivityBuildersSpell, UtilDocumentBuilderSpellShared, _EntryParseStateModelSpell, DocumentBuilderItemSpell, DataConverterSpell, ImporterSpell, ImportEntryOptsActor, ImportEntryOptsCreature, ImportCreatureEquipmentMeta, ImportCreatureEquipmentManager, ImportExplodableActorEntry, _UtilExplodeCreatureFeature, ImportExplodableActorEntryCreatureFeature, StatsScalerCreatureFeature, ImporterCreatureFeature, ImporterCreature, ImportListCreature, PageFilterCreatureFeature, ImportListCreatureFeature, ImportListSpell, CustomizerStateItem, ImportCustomizerItem, ImporterItem, ImportListItem} from './splited/fvtt/importer/importer-spell-creature.js';",
+    "transform": {
+      "append": "\nexport {\n\tUtilDocumentItemSpell,\n\tSideDataInterfaceSpell,\n\tImageFetcherSpell,\n\tActivityBuilderSpellAttack,\n\tActivityBuilderSpellSave,\n\tActivityBuilderSpellHeal,\n\tActivityBuilderSpellSummon,\n\tActivityBuilderSpellCheck,\n\tActivityBuilderSpellFauxCast,\n\tManagerActivityBuildersSpell,\n\tUtilDocumentBuilderSpellShared,\n\t_EntryParseStateModelSpell,\n\tDocumentBuilderItemSpell,\n\tDataConverterSpell,\n\tImporterSpell,\n\tImportEntryOptsActor,\n\tImportEntryOptsCreature,\n\tImportCreatureEquipmentMeta,\n\tImportCreatureEquipmentManager,\n\tImportExplodableActorEntry,\n\t_UtilExplodeCreatureFeature,\n\tImportExplodableActorEntryCreatureFeature,\n\tStatsScalerCreatureFeature,\n\tImporterCreatureFeature,\n\tImporterCreature,\n\tImportListCreature,\n\tPageFilterCreatureFeature,\n\tImportListCreatureFeature,\n\tImportListSpell,\n\tCustomizerStateItem,\n\tImportCustomizerItem,\n\tImporterItem,\n\tImportListItem,\n\tSideDataInterfaceCreature,\n};\n",
+      "prepend": "import {DataConverterCreatureFeature} from '../data-converter/data-converter-creature-feature.js';\nimport {DataConverterItem, DataConverterCreatureFeatureGetDocumentJsonOptions} from '../data-converter/data-converter-item.js';\nimport {ActivityBuilderBase} from '../actor/util-actors.js';\nimport {SharedConsts} from '../../../../shared/SharedConsts.js';\nimport {ConfigConsts} from '../core/config-consts.js';\nimport {Config} from '../core/config-settings.js';\nimport {VetoolsConfig} from '../../../5et/utils-config/utils-config-config.js';\nimport {Vetools, UtilPrereleaseBrewIndices} from '../core/vetools-core.js';\nimport {ImportOpts, UtilDocuments} from '../base/app-task-runner.js';\nimport {ImportSummary, ImportedDocument} from '../base/util-handlebars.js';\nimport {DataConverter, SideDataInterfaceBase, ImageFetcherBase, SideDataSourceBase} from '../base/data-converter-base.js';\nimport {UtilEntityItem, UtilEntityGeneric, UtilActiveEffects, CustomizerStateBase} from '../base/entity-utils.js';\nimport {UtilDocumentSource, ImporterBase} from '../base/folders-importer-base.js';\nimport {ImportList, ImportListCharacter, ImplementationRegistryImportList} from '../base/import-list-base.js';\nimport {DescriptionRenderer, UtilDocumentActor, EntryParseStateModel, EntryParseStateActivityModelAttack} from '../base/description-renderer.js';\nimport {UtilActors, UtilAdvice, DocumentBuilderItemBase, UtilActivityBuilderSpell, UtilActivityBuilder, ManagerActivityBuildersBase, ActivityBuilderSpellBase} from '../actor/util-actors.js';\nimport {UtilDataConverter, ThreeDiTokenAdapterCreature} from '../data-primer/data-primer-base.js';\nimport {DataSourceBase} from '../data/data-pipeline-ui.js';\nimport {SITE_STYLE__ONE} from '../../../5et/consts.js';\nimport {DataConverterActor, SideDataInterfaceCreatureFeature, ImageFetcherCreatureFeature, DocumentBuilderItemCreature, UtilDocumentItemItem, SideDataInterfaceItem, ImageFetcherItem, UtilEntitySpell} from '../data-converter/data-converter-actor.js';\nimport {ImporterCharacter, ImportEntryOptsBase, ImportEntryOptsCharacter, ImportCustomizerBase, ImporterActor, ImportListActor, DataConverterCreature, SideDataInterfaceCreature, TokenFetcherCreature} from './importer-character.js';\nconst {MiscUtil, Parser, Renderer, DataUtil, SortUtil, UrlUtil, CollectionUtil, VeCt, foundry, ui, PrereleaseUtil, BrewUtil2, SourceUtil, UtilFoundryId, UtilUuid, UtilUuidFauxCompendium} = globalThis;\nconst UtilActivityBuilder$1 = UtilActivityBuilder;\nconst VetoolsConfig$1 = VetoolsConfig;\n"
+    }
   },
   {
     "line": "class CustomizerStateRace extends CustomizerStateBase {",
     "mode": "fvtt",
     "file": "fvtt/importer/importer-race.js",
-    "rewrite": false,
-    "bundle": "",
+    "rewrite": true,
+    "bundle": "import {CustomizerStateRace, ImportCustomizerRace, DataConverterRace, ImportEntryOptsRace, ActorUpdateFillerSkillToolLanguage, ImporterRace, ImportListRace, PageFilterRaceFeature, ImporterRaceFeature, ImportListRaceFeature, Charactermancer_Spell_Util, Charactermancer_Spell_SlotLevelSelect, Charactermancer_Class_ProficiencyImportModeSelect} from './splited/fvtt/importer/importer-race.js';",
     "transform": {
-      "append": "\nexport {\n\tImportListRace,\n};\n"
+      "append": "\nexport {\n\tCustomizerStateRace,\n\tImportCustomizerRace,\n\tDataConverterRace,\n\tImportEntryOptsRace,\n\tActorUpdateFillerSkillToolLanguage,\n\tImporterRace,\n\tImportListRace,\n\tPageFilterRaceFeature,\n\tImporterRaceFeature,\n\tImportListRaceFeature,\n\tCharactermancer_Spell_Util,\n\tCharactermancer_Spell_SlotLevelSelect,\n\tCharactermancer_Class_ProficiencyImportModeSelect,\n};\n",
+      "prepend": "import {UtilStartingEquipment} from '../charactermancer/charactermancer-equipment.js';\nimport {SideDataInterfaceRace, ImageFetcherRace, ActorUpdateFillerBase, DataConverterRaceFeature} from '../charactermancer/charactermancer-common.js';\nimport {ImportCustomizerBase, ImportEntryOptsCharacter, ImporterFeature, ImporterCharacter} from './importer-character.js';\nimport {ImportListCharacter, ImportListFeature, ImplementationRegistryImportList} from '../base/import-list-base.js';\nimport {CustomizerStateBase, UtilActiveEffects} from '../base/entity-utils.js';\nimport {DataConverter} from '../base/data-converter-base.js';\nimport {UtilDocumentSource} from '../base/folders-importer-base.js';\nimport {ImportOpts} from '../base/app-task-runner.js';\n",
+      "replacements": [
+        {
+          "from": "class UtilStartingEquipment {\n\tstatic getWealth (startingEquipment) {\n\t\tconst wealthValue = (startingEquipment || [])\n\t\t\t.first(equi => {\n\t\t\t\treturn Object.values(equi)\n\t\t\t\t\t.first(equiInfos => {\n\t\t\t\t\t\tif (equiInfos.length > 1) return null;\n\t\t\t\t\t\tconst [equiInfo] = equiInfos;\n\t\t\t\t\t\tif (!CollectionUtil.deepEquals(Object.keys(equiInfo || {}), [\"value\"])) return null;\n\t\t\t\t\t\treturn Math.floor(equiInfo.value / 100);\n\t\t\t\t\t});\n\t\t\t});\n\t\tif (!wealthValue) return \"\";\n\n\t\treturn `${wealthValue}`;\n\t}\n}",
+          "to": ""
+        }
+      ]
     }
   },
   {
     "line": "class DataConverterClass extends DataConverter {",
     "mode": "fvtt",
     "file": "fvtt/importer/importer-class.js",
-    "rewrite": false,
-    "bundle": "",
+    "rewrite": true,
+    "bundle": "import {DataConverterClass, ImportEntryManagerClass, ImportEntryManagerSubclass, Charactermancer_Class_HpIncreaseModeSelect, Charactermancer_Class_LevelSelect, Charactermancer_Spell_SpellMeta, Charactermancer_Spell_Level, UtilEntityClassSubclass, _ExistingSpell, Charactermancer_Spell, Charactermancer_Spell_Modal, ImportEntryOptsClass, _AbilityScoreIncreaseComponent, ActorAbilityScoreIncrease, ImportItemUnarmedStrike, ImporterClass, ImportListClass, PageFilterClassFeatures, ImporterClassSubclassFeature, ImportListClassSubclassFeature} from './splited/fvtt/importer/importer-class.js';",
     "transform": {
-      "append": "\nexport {\n\tImportListClass,\n};\n"
+      "append": "\nexport {\n\tDataConverterClass,\n\tImportEntryManagerClass,\n\tImportEntryManagerSubclass,\n\tCharactermancer_Class_HpIncreaseModeSelect,\n\tCharactermancer_Class_LevelSelect,\n\tCharactermancer_Spell_SpellMeta,\n\tCharactermancer_Spell_Level,\n\tUtilEntityClassSubclass,\n\t_ExistingSpell,\n\tCharactermancer_Spell,\n\tCharactermancer_Spell_Modal,\n\tImportEntryOptsClass,\n\t_AbilityScoreIncreaseComponent,\n\tActorAbilityScoreIncrease,\n\tImportItemUnarmedStrike,\n\tImporterClass,\n\tImportListClass,\n\tPageFilterClassFeatures,\n\tImporterClassSubclassFeature,\n\tImportListClassSubclassFeature,\n};\n",
+      "prepend": "import {UtilStartingEquipment} from '../charactermancer/charactermancer-equipment.js';\nimport {ImportEntryManager} from \"../base/entity-utils.js\";\nimport {SharedConsts} from '../../../../shared/SharedConsts.js';\nimport {ConfigConsts} from '../core/config-consts.js';\nimport {UtilApplications} from '../core/util-hooks-applications.js';\nimport {Config} from '../core/config-settings.js';\nimport {Vetools} from '../core/vetools-core.js';\nimport {VetoolsConfig} from '../../../5et/utils-config/utils-config-config.js';\nimport {Util, LGT} from '../core/util-foundry.js';\nimport {ImportOpts, ConstsTaskRunner} from '../base/app-task-runner.js';\nimport {ImportSummary, ImportedDocument} from '../base/util-handlebars.js';\nimport {DataConverter} from '../base/data-converter-base.js';\nimport {UtilEntityGeneric, Charactermancer_AvailableProficiencyManager, UtilActiveEffects} from '../base/entity-utils.js';\nimport {UtilDocumentSource, ImporterBase} from '../base/folders-importer-base.js';\nimport {ImportListCharacter, ImportListFeature, MixinUserChooseImporter, ImplementationRegistryImportList} from '../base/import-list-base.js';\nimport {DescriptionRenderer, UtilDocumentActor, EntryParseStateActivityModelAttack} from '../base/description-renderer.js';\nimport {SideDataInterfaceClass, ImageFetcherClass, UtilActors, Charactermancer_Class_Util, UtilCompendium, UtilAdvancements, UtilAdvancementsEntry, UtilItems, UtilAdvice} from '../actor/util-actors.js';\nimport {DataConverterClassSubclassFeature} from '../data-converter/data-converter-class-feature.js';\nimport {UtilDataConverter} from '../data-primer/data-primer-base.js';\nimport {DataPrimer} from '../data-primer/data-primer-maps.js';\nimport {DataPipelinesListFeat} from '../data/data-pipeline-config.js';\nimport {Charactermancer_Util} from '../charactermancer/charactermancer-common.js';\nimport {Charactermancer_AdditionalSpellsSelect} from '../charactermancer/charactermancer-additionalspells.js';\nimport {Charactermancer_Class_ExistingFeatureChecker} from '../charactermancer/charactermancer-feature-options.js';\nimport {ImporterCharacter, ImportEntryOptsBase, ImportEntryOptsCharacter, ImporterFeature, ImporterFeat, ImportListFeat} from './importer-character.js';\nimport {ImporterOptionalfeature} from './importer-background.js';\nimport {ImporterSpell} from './importer-spell-creature.js';\nimport {Charactermancer_Class_ProficiencyImportModeSelect} from './importer-race.js';\nimport {SITE_STYLE__CLASSIC} from '../../../5et/consts.js';\nconst {MiscUtil, Parser, Renderer, UrlUtil, VeCt, SortUtil, DataLoader, IntegrationBabele, foundry, ui, UtilFoundryId} = globalThis;\nconst VetoolsConfig$1 = VetoolsConfig;\nconst DataPipelinesListFeat$1 = {DataPipelinesListFeat};\nconst ImportListFeat$1 = {ImportListFeat};\nconst DataPrimer$1 = {DataPrimer};\nconst ImporterSpell$1 = {ImporterSpell};\nconst ImporterOptionalfeature$1 = {ImporterOptionalfeature};\nconst ImporterFeat$1 = {ImporterFeat};\n",
+      "replacements": [
+        {
+          "from": "const {ChooseImporter} = await Promise.resolve().then(function () { return ChooseImporter$1; });",
+          "to": "const {ChooseImporter} = await import('./choose-importer.js');"
+        }
+      ]
     }
   },
   {
     "line": "class DataConverterBackground extends DataConverter {",
     "mode": "fvtt",
     "file": "fvtt/importer/importer-background.js",
-    "rewrite": false,
-    "bundle": "",
+    "rewrite": true,
+    "bundle": "import {DataConverterBackground, DataPipelinesListBackground, ImportEntryOptsBackground, ImporterBackground, ImportListBackground, PageFilterBackgroundFeature, ImporterBackgroundFeature, ImportListBackgroundFeature, ImportListJournal, ImporterJournal, SideDataInterfaceVariantrule, ImageFetcherVariantrule, DataConverterVariantrule, ImporterVariantrule, ImportListVariantrule, SideDataInterfaceLanguage, ImageFetcherLanguage, DataConverterLanguage, ImporterLanguage, ImportListLanguage, ImporterRollableTable, ImporterRollableTableJournal, ImportListRollableTable, SideDataInterfacePsionic, ImageFetcherPsionic, ManagerActivityBuildersPsionic, DocumentBuilderItemPsionic, UtilEntityPsionic, DataConverterPsionic, ImporterPsionic, ImportListPsionic, ImporterOptionalfeature, ImportListOptionalfeature, SideDataInterfaceConditionDisease, ImageFetcherConditionDisease, DataConverterConditionDisease, ImporterConditionDisease, ImportListConditionDisease, SideDataInterfaceCultBoon, ImageFetcherCultBoon, DataConverterCultBoon, ImporterCultBoon, ImportListCultBoon, SideDataInterfaceAction, ImageFetcherAction, DataConverterAction, ImporterAction, ImportListAction} from './splited/fvtt/importer/importer-background.js';",
     "transform": {
-      "append": "\nexport {\n\tImportListBackground,\n};\n"
+      "append": "\nexport {\n\tDataConverterBackground,\n\tDataPipelinesListBackground,\n\tImportEntryOptsBackground,\n\tImporterBackground,\n\tImportListBackground,\n\tPageFilterBackgroundFeature,\n\tImporterBackgroundFeature,\n\tImportListBackgroundFeature,\n\tImportListJournal,\n\tImporterJournal,\n\tSideDataInterfaceVariantrule,\n\tImageFetcherVariantrule,\n\tDataConverterVariantrule,\n\tImporterVariantrule,\n\tImportListVariantrule,\n\tSideDataInterfaceLanguage,\n\tImageFetcherLanguage,\n\tDataConverterLanguage,\n\tImporterLanguage,\n\tImportListLanguage,\n\tImporterRollableTable,\n\tImporterRollableTableJournal,\n\tImportListRollableTable,\n\tSideDataInterfacePsionic,\n\tImageFetcherPsionic,\n\tManagerActivityBuildersPsionic,\n\tDocumentBuilderItemPsionic,\n\tUtilEntityPsionic,\n\tDataConverterPsionic,\n\tImporterPsionic,\n\tImportListPsionic,\n\tImporterOptionalfeature,\n\tImportListOptionalfeature,\n\tSideDataInterfaceConditionDisease,\n\tImageFetcherConditionDisease,\n\tDataConverterConditionDisease,\n\tImporterConditionDisease,\n\tImportListConditionDisease,\n\tSideDataInterfaceCultBoon,\n\tImageFetcherCultBoon,\n\tDataConverterCultBoon,\n\tImporterCultBoon,\n\tImportListCultBoon,\n\tSideDataInterfaceAction,\n\tImageFetcherAction,\n\tDataConverterAction,\n\tImporterAction,\n\tImportListAction,\n};\n",
+      "prepend": "import {ImportList, MixinUserChooseImporter, ImportListCharacter, ImportListFeature, ImplementationRegistryImportList} from '../base/import-list-base.js';\nimport {ImporterBase} from '../base/folders-importer-base.js';\nimport {ImplementationRegistryDataPipelinesList} from '../data/data-pipeline-ui.js';\nimport {CONFIG_BACKGROUND} from '../data/data-pipeline-config.js';\nimport {DataPipelinesListGeneric} from '../charactermancer/charactermancer-race-util.js';\nimport {UtilStartingEquipment} from '../charactermancer/charactermancer-equipment.js';\nimport {SideDataInterfaceBackground, ImageFetcherBackground, DataConverterBackgroundFeature} from '../charactermancer/charactermancer-common.js';\nimport {DataConverter, SideDataInterfaceBase, ImageFetcherBase, DataConverterTable, DataConverterJournal} from '../base/data-converter-base.js';\nimport {UtilEntityBase} from '../base/entity-utils.js';\nimport {UtilApplications} from '../core/util-hooks-applications.js';\nimport {Vetools} from '../core/vetools-core.js';\nimport {UtilActivityBuilder, ManagerActivityBuildersBase} from '../actor/util-actors.js';\nimport {DataConverterOptionalfeature} from '../data-converter/data-converter-class-feature.js';\nimport {ImportOpts} from '../base/app-task-runner.js';\nimport {ImportEntryOptsCharacter, ImporterFeature, ImporterCharacter} from './importer-character.js';\nconst UtilActivityBuilder$1 = UtilActivityBuilder;\n"
     }
   },
   {
     "line": "class PageFilterVehiclesFvtt extends MixinPageFilterThreeDi(PageFilterVehicles) {}",
     "mode": "fvtt",
     "file": "fvtt/importer/importer-vehicle-object.js",
-    "rewrite": false,
-    "bundle": ""
+    "rewrite": true,
+    "bundle": "import {PageFilterVehiclesFvtt, ImportCustomizerVehicle, SideDataInterfaceVehicle, ImageFetcherVehicle, DataConverterVehicle, TokenInfoGetterEntityVehicle, SubjectInfoGetterVehicleIntegration, TokenFetcherVehicle, ImportEntryOptsVehicle, SideDataInterfaceVehicleFeature, SideDataInterfaceObject, ImageFetcherVehicleFeature, DataConverterVehicleFeatureGetDocumentJsonOptions, DataConverterVehicleFeature, ImageFetcherObject, DataConverterObject, TokenInfoGetterEntityObject, SubjectInfoGetterObjectIntegration, TokenFetcherObject, SideDataInterfaceObjectFeature, ImageFetcherObjectFeature, DocumentBuilderItemObject, DataConverterObjectFeatureGetDocumentJsonOptions, DataConverterObjectFeature, ImportEntryOptsObject, ImporterObject, ImporterVehicle, ImportListVehicle, ImporterVehicleUpgrade, ImportListVehicleUpgrade, ImportListObject, NoteImageCreator, UtilImportCorpus, ImportableImageTypeRegistry, ImportableImageType, RecursiveSearchStateCorpus, RecursiveSearchStateClass, RecursiveSearchStateSubclass, RecursiveSearchStateGeneric, UtilGenTables, ImportableTagRegistry, ImportableTag} from './splited/fvtt/importer/importer-vehicle-object.js';",
+    "transform": {
+      "prepend": "import {TokenInfoGetterEntity, SubjectInfoGetterBase, TokenFetcherBase, ImporterFeature, ImportCustomizerActor, ImporterActor, ImportListActor, MixinPageFilterThreeDi} from './importer-character.js';\nimport {ImportOpts} from '../base/app-task-runner.js';\nimport {ImportListFeature} from '../base/import-list-base.js';\nimport {DataConverterActorGetDocumentJsonOptions} from '../charactermancer/charactermancer-race-util.js';\nimport {DataConverterActor, UtilEntityVehicleFeature, UtilEntityObjectFeature, DocumentBuilderItemCreature} from '../data-converter/data-converter-actor.js';\nimport {DocumentBuilderItemVehicle, DataConverterVehicleUpgrade} from '../charactermancer/charactermancer-common.js';\nimport {ThreeDiTokenAdapterVehicle} from '../data-primer/data-primer-base.js';\nimport {ImporterCreature, ImportEntryOptsActor, ImporterSpell, ImporterItem} from './importer-spell-creature.js';\nimport {ImporterVariantrule, ImporterRollableTable} from './importer-background.js';\nimport {VetoolsConfig} from '../../../5et/utils-config/utils-config-config.js';\nconst VetoolsConfig$1 = VetoolsConfig;\n",
+      "replacements": [
+        {
+          "from": "const {ImporterObjectFeature} = await Promise.resolve().then(function () { return ImporterObjectFeature$1; });",
+          "to": "const {ImporterObjectFeature} = await import('./importer-feature-vehicle-object.js');"
+        },
+        {
+          "from": "const {ImporterVehicleFeature} = await Promise.resolve().then(function () { return ImporterVehicleFeature$1; });",
+          "to": "const {ImporterVehicleFeature} = await import('./importer-feature-vehicle-object.js');"
+        }
+      ],
+      "append": "\nexport {\n\tPageFilterVehiclesFvtt,\n\tImportCustomizerVehicle,\n\tSideDataInterfaceVehicle,\n\tImageFetcherVehicle,\n\tDataConverterVehicle,\n\tTokenInfoGetterEntityVehicle,\n\tSubjectInfoGetterVehicleIntegration,\n\tTokenFetcherVehicle,\n\tImportEntryOptsVehicle,\n\tSideDataInterfaceVehicleFeature,\n\tSideDataInterfaceObject,\n\tImageFetcherVehicleFeature,\n\tDataConverterVehicleFeatureGetDocumentJsonOptions,\n\tDataConverterVehicleFeature,\n\tImageFetcherObject,\n\tDataConverterObject,\n\tTokenInfoGetterEntityObject,\n\tSubjectInfoGetterObjectIntegration,\n\tTokenFetcherObject,\n\tSideDataInterfaceObjectFeature,\n\tImageFetcherObjectFeature,\n\tDocumentBuilderItemObject,\n\tDataConverterObjectFeatureGetDocumentJsonOptions,\n\tDataConverterObjectFeature,\n\tImportEntryOptsObject,\n\tImporterObject,\n\tImporterVehicle,\n\tImportListVehicle,\n\tImporterVehicleUpgrade,\n\tImportListVehicleUpgrade,\n\tImportListObject,\n\tNoteImageCreator,\n\tUtilImportCorpus,\n\tImportableImageTypeRegistry,\n\tImportableImageType,\n\tRecursiveSearchStateCorpus,\n\tRecursiveSearchStateClass,\n\tRecursiveSearchStateSubclass,\n\tRecursiveSearchStateGeneric,\n\tUtilGenTables,\n\tImportableTagRegistry,\n\tImportableTag,\n};\n"
+    }
   },
   {
     "line": "class ImportListAdventureBook extends ImportList {",
     "mode": "fvtt",
     "file": "fvtt/importer/importer-adventure-book.js",
-    "rewrite": false,
-    "bundle": "",
+    "rewrite": true,
+    "bundle": "import {ImportListAdventureBook, ImporterAdventureBook, UtilEntityAdventureBook, DescriptionRendererAdventureBookHookImageIsNoLink, DescriptionRendererAdventureBookHookArea, DescriptionRendererAdventureBookHookStringTag, DescriptionRendererAdventureBookHookStatblockRender, DescriptionRendererAdventureBook, DataConverterAdventureBook, DataConverterAdventure, ImporterAdventure, ImportListAdventure, DataConverterBook, ImporterBook, ImportListBook, ImporterReward, ImportListReward, ImporterCharCreationOption, ImportListCharCreationOption, SideDataInterfaceDeity, ImageFetcherDeity, DataConverterDeity, ImporterDeity, ImportListDeity, SideDataInterfaceRecipe, ImageFetcherRecipe, DataConverterRecipe, ImporterRecipe, ImportListRecipe, PageFilterMaps, UtilEntityMap, UtilLightDarkTheme, DataConverterMapSideDataWrapperWalls, DataConverterMapSideDataWrapperLights, DataConverterMapSideDataWrapperRegions, DataConverterMap, TinyQueue, ImporterMap, ListUiPreviewButtonHandlerMap, ImportListMap, SideDataInterfaceFacility, ImageFetcherFacility, DataConverterFacility, ImporterFacility, ImportListFacility} from './splited/fvtt/importer/importer-adventure-book.js';",
     "transform": {
-      "append": "\nexport {\n\tImportListFacility,\n\tUtilLightDarkTheme,\n};\n"
+      "append": "\nexport {\n\tImportListAdventureBook,\n\tImporterAdventureBook,\n\tUtilEntityAdventureBook,\n\tDescriptionRendererAdventureBookHookImageIsNoLink,\n\tDescriptionRendererAdventureBookHookArea,\n\tDescriptionRendererAdventureBookHookStringTag,\n\tDescriptionRendererAdventureBookHookStatblockRender,\n\tDescriptionRendererAdventureBook,\n\tDataConverterAdventureBook,\n\tDataConverterAdventure,\n\tImporterAdventure,\n\tImportListAdventure,\n\tDataConverterBook,\n\tImporterBook,\n\tImportListBook,\n\tImporterReward,\n\tImportListReward,\n\tImporterCharCreationOption,\n\tImportListCharCreationOption,\n\tSideDataInterfaceDeity,\n\tImageFetcherDeity,\n\tDataConverterDeity,\n\tImporterDeity,\n\tImportListDeity,\n\tSideDataInterfaceRecipe,\n\tImageFetcherRecipe,\n\tDataConverterRecipe,\n\tImporterRecipe,\n\tImportListRecipe,\n\tPageFilterMaps,\n\tUtilEntityMap,\n\tUtilLightDarkTheme,\n\tDataConverterMapSideDataWrapperWalls,\n\tDataConverterMapSideDataWrapperLights,\n\tDataConverterMapSideDataWrapperRegions,\n\tDataConverterMap,\n\tTinyQueue,\n\tImporterMap,\n\tListUiPreviewButtonHandlerMap,\n\tImportListMap,\n\tSideDataInterfaceFacility,\n\tImageFetcherFacility,\n\tDataConverterFacility,\n\tImporterFacility,\n\tImportListFacility,\n};\n",
+      "prepend": "import {ImportOpts} from '../base/app-task-runner.js';\nimport {DataConverterJournal} from '../base/data-converter-base.js';\nimport {DataConverterReward, DataConverterCharCreationOption} from '../charactermancer/charactermancer-common.js';\nimport {UtilEntityBase} from '../base/entity-utils.js';\nimport {SideDataInterfaceMap} from '../data-primer/data-primer-startingequipment.js';\nimport {UtilApplications} from '../core/util-hooks-applications.js';\nimport {ImporterBase} from '../base/folders-importer-base.js';\nimport {ImportList, ImportListFeature, MixinUserChooseImporter} from '../base/import-list-base.js';\nimport {ImporterFeature} from './importer-character.js';\nimport {ImporterJournal, ImportListJournal} from './importer-background.js';\nimport {NoteImageCreator} from './importer-vehicle-object.js';\nconst {ListUiPreviewButtonHandlerBase} = globalThis;\n"
     }
   },
   {
     "line": "class PageFilterImportSpecialPackages extends PageFilterBase {",
     "mode": "fvtt",
     "file": "fvtt/importer/import-special-packages.js",
-    "rewrite": false,
-    "bundle": ""
+    "rewrite": true,
+    "bundle": "import {ImportSpecialPackages, ImporterHazard, ImportListHazard, ImporterTrap, ImportListTrap, ImporterDeck, ImportListDeck} from './splited/fvtt/importer/import-special-packages.js';",
+    "transform": {
+      "prepend": "import {TokenInfoGetterEntity, TokenFetcherBase, ImporterActor, ImportListActor} from './importer-character.js';\nimport {ImportOpts} from '../base/app-task-runner.js';\nimport {ImportEntryOptsActor} from './importer-spell-creature.js';\nimport {DataConverterActorGetDocumentJsonOptions, DataSourceGenericOfficialAll} from '../charactermancer/charactermancer-race-util.js';\nimport {UtilApplications} from '../core/util-hooks-applications.js';\nimport {DataConverterActor} from '../data-converter/data-converter-actor.js';\nimport {Vetools} from '../core/vetools-core.js';\nimport {UtilEntityPropNamespacer, UtilEntityBase} from '../base/entity-utils.js';\nimport {ImportList, ImplementationRegistryImportList} from '../base/import-list-base.js';\nimport {ImporterBase} from '../base/folders-importer-base.js';\nimport {SideDataInterfaceBase, DataConverterJournal} from '../base/data-converter-base.js';\nimport {ImporterJournal, ImportListJournal} from './importer-background.js';\nimport {DocumentBuilderItemObject} from './importer-vehicle-object.js';\nimport {ImporterTrapFeature} from './importer-feature-vehicle-object.js';\nconst ImporterTrapFeature$1 = {ImporterTrapFeature};\n",
+      "append": "\nexport {\n\tImportSpecialPackages,\n\tImporterHazard,\n\tImportListHazard,\n\tImporterTrap,\n\tImportListTrap,\n\tImporterDeck,\n\tImportListDeck,\n};\n"
+    }
   },
   {
     "line": "class DataPipelinesListAction extends DataPipelinesListGeneric {",
     "mode": "fvtt",
     "file": "fvtt/data/data-pipelines-lists.js",
-    "rewrite": false,
-    "bundle": ""
+    "rewrite": true,
+    "bundle": "import {DataPipelinesListAction, DataPipelinesListAdventure, DataPipelinesListBackgroundFeature, DataPipelinesListBook, DataPipelinesListCharCreationOption, DataPipelinesListClass, DataPipelinesListClassSubclassFeature, DataPipelinesListConditionDisease, DataPipelinesListCreature, DataPipelinesListCreatureFeature, DataPipelinesListCultBoon, DataPipelinesListDeck, DataPipelinesListDeity, DataPipelinesListFacility, DataPipelinesListHazard, DataPipelinesListLanguage, DataPipelinesListMap, DataPipelinesListObject, DataPipelinesListOptionalfeature, DataPipelinesListPsionic, DataPipelinesListRace, DataPipelinesListRaceFeature, DataPipelinesListRecipe, DataPipelinesListReward, DataPipelinesListRollableTable, DataPipelinesListSpell, DataPipelinesListTrap, DataPipelinesListVariantrule, DataPipelinesListVehicle, DataPipelinesListVehicleUpgrade} from './splited/fvtt/data/data-pipelines-lists.js';",
+    "transform": {
+      "append": "\nexport {\n\tDataPipelinesListAction,\n\tDataPipelinesListAdventure,\n\tDataPipelinesListBackgroundFeature,\n\tDataPipelinesListBook,\n\tDataPipelinesListCharCreationOption,\n\tDataPipelinesListClass,\n\tDataPipelinesListClassSubclassFeature,\n\tDataPipelinesListConditionDisease,\n\tDataPipelinesListCreature,\n\tDataPipelinesListCreatureFeature,\n\tDataPipelinesListCultBoon,\n\tDataPipelinesListDeck,\n\tDataPipelinesListDeity,\n\tDataPipelinesListFacility,\n\tDataPipelinesListHazard,\n\tDataPipelinesListLanguage,\n\tDataPipelinesListMap,\n\tDataPipelinesListObject,\n\tDataPipelinesListOptionalfeature,\n\tDataPipelinesListPsionic,\n\tDataPipelinesListRace,\n\tDataPipelinesListRaceFeature,\n\tDataPipelinesListRecipe,\n\tDataPipelinesListReward,\n\tDataPipelinesListRollableTable,\n\tDataPipelinesListSpell,\n\tDataPipelinesListTrap,\n\tDataPipelinesListVariantrule,\n\tDataPipelinesListVehicle,\n\tDataPipelinesListVehicleUpgrade,\n};\n",
+      "prepend": "import {DataPipelinesListBase, DataPipelinesListGeneric, DataSourceGenericOfficialAll, DataPipeline, DataSourceUtil} from '../charactermancer/charactermancer-race-util.js';\nimport {Vetools} from '../core/vetools-core.js';\nimport {ImplementationRegistryDataPipelinesList, DataSourceUrlPredefined} from './data-pipeline-ui.js';\nimport {CONFIG_ACTION, CONFIG_ADVENTURE, CONFIG_BACKGROUND_FEATURE, CONFIG_BOOK, CONFIG_CHAR_CREATION_OPTION, CONFIG_CLASS, CONFIG_CLASS_SUBCLASS_FEATURE, CONFIG_CONDITION_DISEASE, CONFIG_CREATURE, CONFIG_CREATURE_FEATURE, CONFIG_CULT_BOON, CONFIG_DECK, CONFIG_DEITY, CONFIG_HAZARD, CONFIG_LANGUAGE, CONFIG_MAP, CONFIG_OBJECT, CONFIG_VARIANTRULE, CONFIG_OPTIONALFEATURE, CONFIG_PSIONIC, CONFIG_RACE, CONFIG_RACE_FEATURE, CONFIG_RECIPE, CONFIG_SPELL, CONFIG_REWARD, CONFIG_ROLLABLE_TABLE, CONFIG_TRAP, CONFIG_VEHICLE, CONFIG_VEHICLE_UPGRADE, CONFIG_FACILITY} from './data-pipeline-config.js';\n"
+    }
   },
   {
     "line": "class ChooseImporterClassInfo {",
     "mode": "fvtt",
     "file": "fvtt/importer/choose-importer.js",
-    "rewrite": false,
-    "bundle": "",
+    "rewrite": true,
+    "bundle": "import {ChooseImporter} from './splited/fvtt/importer/choose-importer.js';",
     "transform": {
-      "append": "\nexport {\n\tChooseImporter,\n};\n"
+      "prepend": "import {SharedConsts} from '../../../../shared/SharedConsts.js';\nimport {LGT} from '../core/util-foundry.js';\nimport {Config} from '../core/config-settings.js';\nimport {DataPipelinesBundler} from '../data/data-bundle.js';\nimport {DataPipelinesListAction, DataPipelinesListAdventure, DataPipelinesListBackgroundFeature, DataPipelinesListBook, DataPipelinesListCharCreationOption, DataPipelinesListClass, DataPipelinesListClassSubclassFeature, DataPipelinesListConditionDisease, DataPipelinesListCreature, DataPipelinesListCreatureFeature, DataPipelinesListCultBoon, DataPipelinesListDeck, DataPipelinesListDeity, DataPipelinesListFacility, DataPipelinesListHazard, DataPipelinesListLanguage, DataPipelinesListMap, DataPipelinesListObject, DataPipelinesListOptionalfeature, DataPipelinesListPsionic, DataPipelinesListRace, DataPipelinesListRaceFeature, DataPipelinesListRecipe, DataPipelinesListReward, DataPipelinesListRollableTable, DataPipelinesListSpell, DataPipelinesListTrap, DataPipelinesListVariantrule, DataPipelinesListVehicle, DataPipelinesListVehicleUpgrade} from '../data/data-pipelines-lists.js';\nimport {DataPipelinesListFeat} from '../data/data-pipeline-config.js';\nimport {ImportSpecialPackages, ImporterHazard, ImportListHazard, ImporterTrap, ImportListTrap, ImporterDeck, ImportListDeck} from './import-special-packages.js';\nimport {DataPipelinesListBackground, ImporterBackground, ImportListBackground, ImporterBackgroundFeature, ImportListBackgroundFeature, ImporterJournal, ImportListJournal, ImporterVariantrule, ImportListVariantrule, ImporterLanguage, ImportListLanguage, ImporterRollableTable, ImportListRollableTable, ImporterPsionic, ImportListPsionic, ImporterOptionalfeature, ImportListOptionalfeature, ImporterConditionDisease, ImportListConditionDisease, ImporterCultBoon, ImportListCultBoon, ImporterAction, ImportListAction} from './importer-background.js';\nimport {ImportListAdventureBook, ImporterAdventureBook, ImporterAdventure, ImportListAdventure, ImporterBook, ImportListBook, ImporterReward, ImportListReward, ImporterCharCreationOption, ImportListCharCreationOption, ImporterDeity, ImportListDeity, ImporterRecipe, ImportListRecipe, ImporterMap, ImportListMap, ImporterFacility, ImportListFacility} from './importer-adventure-book.js';\nimport {DataPipelinesListItem} from '../charactermancer/charactermancer-equipment.js';\nimport {ImporterCharacter, ImporterFeat, ImportListFeat, ImporterActor, ImportListActor} from './importer-character.js';\nimport {ImporterClass, ImportListClass, ImporterClassSubclassFeature, ImportListClassSubclassFeature} from './importer-class.js';\nimport {ImporterRace, ImportListRace, ImporterRaceFeature, ImportListRaceFeature} from './importer-race.js';\nimport {ImporterCreature, ImportListCreature, ImporterCreatureFeature, ImportListCreatureFeature, ImporterSpell, ImportListSpell, ImporterItem, ImportListItem} from './importer-spell-creature.js';\nimport {ImporterObject, ImportListObject, ImporterVehicle, ImportListVehicle, ImporterVehicleUpgrade, ImportListVehicleUpgrade} from './importer-vehicle-object.js';\nconst {HandlebarsApplicationMixin: HandlebarsApplicationMixin$c, ApplicationV2: ApplicationV2$c} = foundry.applications.api;\nconst {MiscUtil, Parser, Renderer, StorageUtil, ComponentUiUtil, foundry, game, ui, Hooks, UrlUtil, VeCt} = globalThis;\n",
+      "append": "\nexport {\n\tChooseImporter,\n};\n",
+      "replacements": [
+        {
+          "from": "const {HandlebarsApplicationMixin: HandlebarsApplicationMixin$c, ApplicationV2: ApplicationV2$c} = foundry.applications.api;\n\nclass ChooseImporter extends HandlebarsApplicationMixin$c(ApplicationV2$c) {",
+          "to": "class ChooseImporter extends HandlebarsApplicationMixin$c(ApplicationV2$c) {"
+        },
+        {
+          "from": "const {HandlebarsApplicationMixin: HandlebarsApplicationMixin$c, ApplicationV2: ApplicationV2$c} = foundry.applications.api;\n",
+          "to": "const {HandlebarsApplicationMixin: HandlebarsApplicationMixin$c, ApplicationV2: ApplicationV2$c} = globalThis.foundry.applications.api;\n"
+        }
+      ]
     }
   },
   {
@@ -827,9 +1046,10 @@
     "line": "class UtilImporter {",
     "mode": "fvtt",
     "file": "fvtt/lootgen/lootgen-fvtt.js",
-    "rewrite": false,
-    "bundle": "",
+    "rewrite": true,
+    "bundle": "import {UtilImporter} from './splited/fvtt/lootgen/lootgen-fvtt.js';",
     "transform": {
+      "prepend": "import {UtilApplications} from '../core/util-hooks-applications.js';\n",
       "append": "\nexport {\n\tUtilImporter,\n};\n"
     }
   },
@@ -848,10 +1068,10 @@
     "line": "class LootGenUiFvtt extends LootGenUi {",
     "mode": "fvtt",
     "file": "fvtt/lootgen/lootgen-ui-fvtt.js",
-    "rewrite": false,
-    "bundle": "",
+    "rewrite": true,
+    "bundle": "import {LootGeneratorApp} from './splited/fvtt/lootgen/lootgen-ui-fvtt.js';",
     "transform": {
-      "prepend": "const {HandlebarsApplicationMixin: HandlebarsApplicationMixin$8, ApplicationV2: ApplicationV2$8} = foundry.applications.api;\n",
+      "prepend": "import {LootGenUi} from '../../../5et/lootgen/lootgen-ui.js';\nimport {LootGenOutput} from '../../../5et/lootgen/lootgen-output.js';\nconst {HandlebarsApplicationMixin: HandlebarsApplicationMixin$8, ApplicationV2: ApplicationV2$8} = foundry.applications.api;\n",
       "append": "\nexport {\n\tLootGeneratorApp,\n};\n"
     }
   },
@@ -874,7 +1094,7 @@
     "bundle": "import {UtilWorldContentBlocklist, WorldContentBlocklistSourceSelector, WorldContentBlocklist, WorldContentBlocklist$1} from './splited/fvtt/world/world-content-blocklist.js';",
     "transform": {
       "prepend": "import {SharedConsts} from '../../../../shared/SharedConsts.js';\nimport {Util, LGT} from '../core/util-foundry.js';\nimport {UtilHooks, UtilApplications} from '../core/util-hooks-applications.js';\nimport {Consts, UtilGameSettings} from '../core/util-versions.js';\nimport {Config} from '../core/config-settings.js';\nimport {AppSourceSelectorMulti} from '../data/data-pipeline-ui.js';\nimport {CONFIG_BLOCKLIST} from '../data/data-pipeline-config.js';\nimport {DataPipelinesListGeneric} from '../charactermancer/charactermancer-race-util.js';\nimport {UtilDataSource} from '../charactermancer/charactermancer-additionalspells.js';\nimport {SITE_STYLE__CLASSIC} from '../../../5et/consts.js';\nconst {ExcludeUtil, MiscUtil, Parser, SourceUtil, DataUtil, InputUiUtil, BlocklistUi} = globalThis;\nconst VetoolsConfig$1 = {get: () => Config.getRulesVersion()};\n",
-      "append": "\nexport {\n\tUtilWorldContentBlocklist,\n\tDataPipelinesListBlocklist,\n\tWorldContentBlocklistSourceSelector,\n\tWorldContentBlocklist,\n\tWorldContentBlocklist$1,\n};\n"
+      "append": "\nexport {\n\t_DocTypeMeta,\n\tUtilWorldContentBlocklist,\n\tDataPipelinesListBlocklist,\n\tWorldContentBlocklistSourceSelector,\n\tWorldContentBlocklist,\n\tWorldContentBlocklist$1,\n};\n"
     }
   },
   {
@@ -884,7 +1104,7 @@
     "rewrite": true,
     "bundle": "import {ContentUpdaterSourceSelector, APP_TITLE} from './splited/fvtt/world/content-updater.js';",
     "transform": {
-      "prepend": "import {SharedConsts} from '../../../../shared/SharedConsts.js';\nimport {Util} from '../core/util-foundry.js';\nimport {Consts} from '../core/util-versions.js';\nimport {UtilApplications} from '../core/util-hooks-applications.js';\nimport {AppFilter, AppSourceSelectorMulti} from '../data/data-pipeline-ui.js';\nimport {DataPipelinesListBlocklist} from './world-content-blocklist.js';\nimport {UtilDataSource} from '../charactermancer/charactermancer-additionalspells.js';\nimport {UtilFolders} from '../base/util-folders.js';\nimport {UtilDocuments, AppTaskRunnerBasic} from '../base/app-task-runner.js';\nimport {ChooseImporter} from '../importer/choose-importer.js';\nimport {UtilAdvancementsBackingCompendium} from '../actor/util-actors.js';\nconst {InputUiUtil, StorageUtil, BaseComponent, RenderableCollectionBase, ComponentUiUtil, ListSelectClickHandlerBase, ListItem, VeLock, CryptUtil} = globalThis;\n",
+      "prepend": "import {SharedConsts} from '../../../../shared/SharedConsts.js';\nimport {Util} from '../core/util-foundry.js';\nimport {Consts} from '../core/util-versions.js';\nimport {UtilApplications} from '../core/util-hooks-applications.js';\nimport {AppFilter, AppSourceSelectorMulti} from '../data/data-pipeline-ui.js';\nimport {_DocTypeMeta, DataPipelinesListBlocklist} from './world-content-blocklist.js';\nimport {UtilDataSource} from '../charactermancer/charactermancer-additionalspells.js';\nimport {UtilFolders} from '../base/util-folders.js';\nimport {UtilDocuments, AppTaskRunnerBasic} from '../base/app-task-runner.js';\nimport {ChooseImporter} from '../importer/choose-importer.js';\nimport {UtilAdvancementsBackingCompendium} from '../actor/util-actors.js';\nconst {InputUiUtil, StorageUtil, BaseComponent, RenderableCollectionBase, ComponentUiUtil, ListSelectClickHandlerBase, ListItem, VeLock, CryptUtil} = globalThis;\n",
       "append": "\nexport {\n\tContentUpdaterSourceSelector,\n\tAPP_TITLE,\n};\n"
     }
   },
@@ -903,8 +1123,11 @@
     "line": "class MenuCollectionTools extends Menu {",
     "mode": "fvtt",
     "file": "fvtt/menu/menu-collection-tools-2.js",
-    "rewrite": false,
-    "bundle": ""
+    "rewrite": true,
+    "bundle": "import './splited/fvtt/menu/menu-collection-tools-2.js';",
+    "transform": {
+      "prepend": "import {Menu, CollectionTokenUpdater, CompendiumListOwnershipUpdater} from './menu-collection-tools.js';\nimport {Config} from '../core/config-settings.js';\nimport {LootGeneratorApp} from '../lootgen/lootgen-ui-fvtt.js';\nimport {WorldDataSourceSelector} from '../world/world-data-source-selector.js';\nimport {WorldContentBlocklistSourceSelector, WorldContentBlocklist} from '../world/world-content-blocklist.js';\nimport {ContentUpdaterSourceSelector, APP_TITLE} from '../world/content-updater.js';\nimport {ImportSpecialPackages} from '../importer/import-special-packages.js';\nimport {ImportSpecialImagePreloader} from '../world/import-special-image-preloader.js';\nconst {UtilCompat, foundry, Scene, Actor, Item, JournalEntry, RollTable, Macro, Cards, $, game} = globalThis;\n"
+    }
   },
   {
     "line": "class UtilRenderer {",
@@ -921,8 +1144,12 @@
     "line": "class MenuTitle extends Menu {",
     "mode": "fvtt",
     "file": "fvtt/menu/menu-collection-tools-3.js",
-    "rewrite": false,
-    "bundle": ""
+    "rewrite": true,
+    "bundle": "import {MenuTitle, ActorPolymorpher} from './splited/fvtt/menu/menu-collection-tools-3.js';",
+    "transform": {
+      "prepend": "import {Menu} from './menu-collection-tools.js';\nimport {UtilMigrate} from './util-renderer-migrate.js';\nimport {MixinUserChooseImporter} from '../base/import-list-base.js';\nimport {ImportListCreature} from '../importer/importer-spell-creature.js';\nimport {DataPipelinesListCreature} from '../data/data-pipelines-lists.js';\nimport {Util} from '../core/util-foundry.js';\nimport {UtilGameSettings} from '../core/util-versions.js';\nimport {Config} from '../core/config-settings.js';\nconst {Hooks, ui, game, InputUiUtil} = globalThis;\n",
+      "append": "\nexport {\n\tMenuTitle,\n\tMenuTitleSceneConfig,\n\tActorPolymorpher,\n};\n"
+    }
   },
   {
     "line": "class UtilSocket {",
@@ -939,8 +1166,12 @@
     "line": "class MenuTitleActor extends MenuTitle {",
     "mode": "fvtt",
     "file": "fvtt/menu/menu-collection-tools-4.js",
-    "rewrite": false,
-    "bundle": ""
+    "rewrite": true,
+    "bundle": "import './splited/fvtt/menu/menu-collection-tools-4.js';",
+    "transform": {
+      "prepend": "import {MenuToolInfo} from './menu-collection-tools.js';\nimport {MenuTitle, ActorPolymorpher} from './menu-collection-tools-3.js';\nimport {ChooseImporter} from '../importer/choose-importer.js';\nimport {EquipmentApp} from '../charactermancer/charactermancer-equipment.js';\nimport {ActorMultiattack} from './actor-multiattack.js';\nimport {Config} from '../core/config-settings.js';\nimport {UtilDocuments} from '../base/app-task-runner.js';\nconst {Actor, ui, UtilUi} = globalThis;\n",
+      "append": "\nexport {\n\tMenuTitleActor,\n\tMenuTitleItem,\n\tMenuTitleJournalSheet,\n\tMenuTitleRollTableConfig,\n\tMenuTitleArtBrowserApp,\n\tMenuTitleCompendium,\n};\n"
+    }
   },
   {
     "line": "class RivetBridge {",
@@ -1089,8 +1320,17 @@
     "line": "class DataPipelinesListSearchIndexPrereleaseBrew extends DataPipelinesListBase {",
     "mode": "fvtt",
     "file": "fvtt/integration/search-and-integrations.js",
-    "rewrite": false,
-    "bundle": ""
+    "rewrite": true,
+    "bundle": "import './splited/fvtt/integration/search-and-integrations.js';",
+    "transform": {
+      "prepend": "import {LGT} from '../core/util-foundry.js';\nimport {ImportOpts, VetoolsSaverImages, UtilDocuments, UtilUuidFauxCompendium} from '../base/app-task-runner.js';\nimport {ImportEntryOptsActor, ImporterCreature, SideDataInterfaceCreature} from '../importer/importer-spell-creature.js';\nimport {ImportItemUnarmedStrike} from '../importer/importer-class.js';\nimport {DataPipelinesListBase, DataSourceGenericOfficialAll} from '../charactermancer/charactermancer-race-util.js';\nimport {ImplementationRegistryDataPipelinesList} from '../data/data-pipeline-ui.js';\nimport {CONFIG_SEARCH_INDEX_PRERELEASE_BREW, CONFIG_CREATURE} from '../data/data-pipeline-config.js';\nimport {UtilHooks, UtilApplications} from '../core/util-hooks-applications.js';\nimport {Consts, UtilGameSettings} from '../core/util-versions.js';\nimport {ConfigConsts} from '../core/config-consts.js';\nimport {Config} from '../core/config-settings.js';\nimport {Vetools, UtilImage, UtilCanvas} from '../core/vetools-core.js';\nimport {UtilEntityGeneric} from '../base/entity-utils.js';\nimport {ImplementationRegistryImportList} from '../base/import-list-base.js';\nimport {UtilFolders} from '../base/util-folders.js';\nimport {DataPrimer} from '../data-primer/data-primer-maps.js';\nimport {ThreeDiTokenAdapterCreature} from '../data-primer/data-primer-base.js';\nimport {MenuTitle, MenuTitleSceneConfig} from '../menu/menu-collection-tools-3.js';\nimport {MenuTitleActor, MenuTitleItem, MenuTitleJournalSheet, MenuTitleRollTableConfig, MenuTitleCompendium, MenuTitleArtBrowserApp} from '../menu/menu-collection-tools-4.js';\nimport {ChooseImporter} from '../importer/choose-importer.js';\nimport {NoteImageCreator} from '../importer/importer-vehicle-object.js';\nimport {LootGeneratorApp} from '../lootgen/lootgen-ui-fvtt.js';\nimport {EquipmentApp} from '../charactermancer/charactermancer-equipment.js';\nimport {UtilTokens, CreatureRenamer, ImporterActor, ImportListActor, ImportActorTokenBuilder, CustomizerStateCreature, TokenInfo, VetoolsTokenAdapter, ImportCustomizerActor} from '../importer/importer-character.js';\nimport {ActorMultiImportHelper} from '../base/description-renderer.js';\n",
+      "replacements": [
+        {
+          "from": "DataPrimer$1",
+          "to": "DataPrimer"
+        }
+      ]
+    }
   },
   {
     "line": "class Changelog extends HandlebarsApplicationMixin$1(ApplicationV2$1) {",
@@ -1107,7 +1347,11 @@
     "line": "class ImportExplodableActorEntryObjectFeature extends ImportExplodableActorEntry {",
     "mode": "fvtt",
     "file": "fvtt/importer/importer-feature-vehicle-object.js",
-    "rewrite": false,
-    "bundle": ""
+    "rewrite": true,
+    "bundle": "import {ImporterObjectFeature, ImporterTrapFeature, ImporterVehicleFeature} from './splited/fvtt/importer/importer-feature-vehicle-object.js';",
+    "transform": {
+      "append": "\nexport {\n\tImporterObjectFeature,\n\tImporterTrapFeature,\n\tImporterVehicleFeature,\n};\n",
+      "prepend": "import {DataConverterVehicleFeature, DataConverterVehicleFeatureGetDocumentJsonOptions} from './importer-vehicle-object.js';\nimport {ImportEntryOptsActor} from './importer-spell-creature.js';\nimport {ImporterCharacter} from \"./importer-character.js\";\nimport {ImportExplodableActorEntry} from './importer-spell-creature.js';\n"
+    }
   }
 ]

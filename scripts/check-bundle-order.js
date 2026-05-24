@@ -230,7 +230,11 @@ const ANCHORS = [
     id: 'utilHandlebars',
     label: 'UtilHandlebars',
     originNeedle: 'class UtilHandlebars {',
-    targetNeedles: ['class UtilHandlebars {'],
+    targetNeedles: [
+      'class UtilHandlebars {',
+      "import {UtilHandlebars, UtilEvents, ImportSummary} from './splited/fvtt/base/util-handlebars.js';",
+    ],
+    isAllowExternalized: true,
   },
   {
     id: 'dataPrimerBase',
@@ -238,7 +242,7 @@ const ANCHORS = [
     originNeedle: 'class DataPrimerBase {',
     targetNeedles: [
       'class DataPrimerBase {',
-      "import {DataPrimerBase, LinkedEntityLoader, DataPrimerFauxFeatureClassSubclassBase, DataPrimerFauxFeaturesGeneric, DataPrimerFauxFeaturesBase, DataPrimerConsts, _DataPrimerFauxOptionalfeaturesUtils, DataPrimerFauxFeatureClassSubclassOptionalfeature, DataPrimerFauxOptionalfeaturesGeneric, DataPrimerFauxOptionalfeatures, ThreeDiTokenAdapterBase, ThreeDiTokenAdapterCreature, DataPrimerActor, DataPrimerCreature, ThreeDiTokenAdapterVehicle, DataPrimerVehicle, DataConverterFeature, CompendiumCacheKeyProviderClassSubclassFeature, UtilEntityClassSubclassFeature, SideDataInterfaceClassSubclassFeature, ImageFetcherClassSubclassFeature, UtilDataConverter, UtilProficiencyBonus, UtilDamageTypes} from './splited/fvtt/data-primer/data-primer-base.js';",
+      "import {DataPrimerBase,",
     ],
     isAllowExternalized: true,
   },

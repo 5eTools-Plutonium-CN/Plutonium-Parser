@@ -641,6 +641,22 @@
   },
   {
     "order": 81,
+    "outputFileName": "fvtt/data/data-source-base.js",
+    "mode": "fvtt",
+    "file": "fvtt/data/data-source-base.js",
+    "line": "class DataSourceOutputs {",
+    "includeInBundle": true
+  },
+  {
+    "order": 82,
+    "outputFileName": "fvtt/data/data-post-loader-base.js",
+    "mode": "fvtt",
+    "file": "fvtt/data/data-post-loader-base.js",
+    "line": "class DataPostLoaderBase {",
+    "includeInBundle": true
+  },
+  {
+    "order": 83,
     "outputFileName": "fvtt/charactermancer/charactermancer-race-util.js",
     "mode": "fvtt",
     "file": "fvtt/charactermancer/charactermancer-race-util.js",
@@ -648,7 +664,7 @@
     "includeInBundle": true
   },
   {
-    "order": 82,
+    "order": 84,
     "outputFileName": "fvtt/data-converter/data-converter-actor.js",
     "mode": "fvtt",
     "file": "fvtt/data-converter/data-converter-actor.js",
@@ -656,7 +672,7 @@
     "includeInBundle": true
   },
   {
-    "order": 83,
+    "order": 85,
     "outputFileName": "fvtt/data-converter/data-converter-item.js",
     "mode": "fvtt",
     "file": "fvtt/data-converter/data-converter-item.js",
@@ -664,7 +680,7 @@
     "includeInBundle": true
   },
   {
-    "order": 84,
+    "order": 86,
     "outputFileName": "fvtt/data-converter/data-converter-creature-feature.js",
     "mode": "fvtt",
     "file": "fvtt/data-converter/data-converter-creature-feature.js",
@@ -672,7 +688,7 @@
     "includeInBundle": true
   },
   {
-    "order": 85,
+    "order": 87,
     "outputFileName": "fvtt/data/data-pipeline-config.js",
     "mode": "fvtt",
     "file": "fvtt/data/data-pipeline-config.js",
@@ -680,7 +696,7 @@
     "includeInBundle": true
   },
   {
-    "order": 86,
+    "order": 88,
     "outputFileName": "fvtt/charactermancer/charactermancer-common.js",
     "mode": "fvtt",
     "file": "fvtt/charactermancer/charactermancer-common.js",
@@ -688,7 +704,7 @@
     "includeInBundle": true
   },
   {
-    "order": 87,
+    "order": 89,
     "outputFileName": "fvtt/charactermancer/charactermancer-feature-options.js",
     "mode": "fvtt",
     "file": "fvtt/charactermancer/charactermancer-feature-options.js",
@@ -696,7 +712,7 @@
     "includeInBundle": true
   },
   {
-    "order": 88,
+    "order": 90,
     "outputFileName": "fvtt/charactermancer/charactermancer-equipment.js",
     "mode": "fvtt",
     "file": "fvtt/charactermancer/charactermancer-equipment.js",
@@ -704,7 +720,7 @@
     "includeInBundle": true
   },
   {
-    "order": 89,
+    "order": 91,
     "outputFileName": "fvtt/importer/importer-character.js",
     "mode": "fvtt",
     "file": "fvtt/importer/importer-character.js",
@@ -712,7 +728,7 @@
     "includeInBundle": true
   },
   {
-    "order": 90,
+    "order": 92,
     "outputFileName": "fvtt/importer/importer-spell-creature.js",
     "mode": "fvtt",
     "file": "fvtt/importer/importer-spell-creature.js",
@@ -720,7 +736,7 @@
     "includeInBundle": true
   },
   {
-    "order": 91,
+    "order": 93,
     "outputFileName": "fvtt/importer/importer-race.js",
     "mode": "fvtt",
     "file": "fvtt/importer/importer-race.js",
@@ -728,7 +744,7 @@
     "includeInBundle": true
   },
   {
-    "order": 92,
+    "order": 94,
     "outputFileName": "fvtt/importer/importer-class.js",
     "mode": "fvtt",
     "file": "fvtt/importer/importer-class.js",
@@ -736,7 +752,7 @@
     "includeInBundle": true
   },
   {
-    "order": 93,
+    "order": 95,
     "outputFileName": "fvtt/importer/importer-background.js",
     "mode": "fvtt",
     "file": "fvtt/importer/importer-background.js",
@@ -744,7 +760,7 @@
     "includeInBundle": true
   },
   {
-    "order": 94,
+    "order": 96,
     "outputFileName": "fvtt/importer/importer-vehicle-object.js",
     "mode": "fvtt",
     "file": "fvtt/importer/importer-vehicle-object.js",
@@ -752,7 +768,7 @@
     "includeInBundle": true
   },
   {
-    "order": 95,
+    "order": 97,
     "outputFileName": "fvtt/importer/importer-adventure-book.js",
     "mode": "fvtt",
     "file": "fvtt/importer/importer-adventure-book.js",
@@ -760,7 +776,7 @@
     "includeInBundle": true
   },
   {
-    "order": 96,
+    "order": 98,
     "outputFileName": "fvtt/importer/import-special-packages.js",
     "mode": "fvtt",
     "file": "fvtt/importer/import-special-packages.js",
@@ -768,7 +784,7 @@
     "includeInBundle": true
   },
   {
-    "order": 97,
+    "order": 99,
     "outputFileName": "fvtt/data/data-pipelines-lists.js",
     "mode": "fvtt",
     "file": "fvtt/data/data-pipelines-lists.js",
@@ -776,7 +792,7 @@
     "includeInBundle": true
   },
   {
-    "order": 98,
+    "order": 100,
     "outputFileName": "fvtt/importer/choose-importer.js",
     "mode": "fvtt",
     "file": "fvtt/importer/choose-importer.js",
@@ -784,7 +800,7 @@
     "includeInBundle": true
   },
   {
-    "order": 99,
+    "order": 101,
     "outputFileName": "fvtt/menu/menu-collection-tools.js",
     "mode": "fvtt",
     "file": "fvtt/menu/menu-collection-tools.js",
@@ -792,7 +808,7 @@
     "includeInBundle": true
   },
   {
-    "order": 100,
+    "order": 102,
     "outputFileName": null,
     "mode": "5et",
     "file": "5et/lootgen/lootgen-output.js",
@@ -800,7 +816,7 @@
     "includeInBundle": false
   },
   {
-    "order": 101,
+    "order": 103,
     "outputFileName": null,
     "mode": "5et",
     "file": "5et/lootgen/lootgen-render.js",
@@ -808,7 +824,7 @@
     "includeInBundle": false
   },
   {
-    "order": 102,
+    "order": 104,
     "outputFileName": null,
     "mode": "5et",
     "file": "5et/lootgen/lootgen-ui.js",
@@ -816,7 +832,7 @@
     "includeInBundle": false
   },
   {
-    "order": 103,
+    "order": 105,
     "outputFileName": "fvtt/lootgen/lootgen-fvtt.js",
     "mode": "fvtt",
     "file": "fvtt/lootgen/lootgen-fvtt.js",
@@ -824,7 +840,7 @@
     "includeInBundle": true
   },
   {
-    "order": 104,
+    "order": 106,
     "outputFileName": "fvtt/patcher/patcher-texteditor.js",
     "mode": "fvtt",
     "file": "fvtt/patcher/patcher-texteditor.js",
@@ -832,7 +848,7 @@
     "includeInBundle": true
   },
   {
-    "order": 105,
+    "order": 107,
     "outputFileName": "fvtt/lootgen/lootgen-ui-fvtt.js",
     "mode": "fvtt",
     "file": "fvtt/lootgen/lootgen-ui-fvtt.js",
@@ -840,7 +856,7 @@
     "includeInBundle": true
   },
   {
-    "order": 106,
+    "order": 108,
     "outputFileName": "fvtt/world/world-data-source-selector.js",
     "mode": "fvtt",
     "file": "fvtt/world/world-data-source-selector.js",
@@ -848,7 +864,7 @@
     "includeInBundle": true
   },
   {
-    "order": 107,
+    "order": 109,
     "outputFileName": "fvtt/world/world-content-blocklist.js",
     "mode": "fvtt",
     "file": "fvtt/world/world-content-blocklist.js",
@@ -856,7 +872,7 @@
     "includeInBundle": true
   },
   {
-    "order": 108,
+    "order": 110,
     "outputFileName": "fvtt/world/content-updater.js",
     "mode": "fvtt",
     "file": "fvtt/world/content-updater.js",
@@ -864,7 +880,7 @@
     "includeInBundle": true
   },
   {
-    "order": 109,
+    "order": 111,
     "outputFileName": "fvtt/world/import-special-image-preloader.js",
     "mode": "fvtt",
     "file": "fvtt/world/import-special-image-preloader.js",
@@ -872,7 +888,7 @@
     "includeInBundle": true
   },
   {
-    "order": 110,
+    "order": 112,
     "outputFileName": "fvtt/menu/menu-collection-tools-2.js",
     "mode": "fvtt",
     "file": "fvtt/menu/menu-collection-tools-2.js",
@@ -880,7 +896,7 @@
     "includeInBundle": true
   },
   {
-    "order": 111,
+    "order": 113,
     "outputFileName": "fvtt/menu/util-renderer-migrate.js",
     "mode": "fvtt",
     "file": "fvtt/menu/util-renderer-migrate.js",
@@ -888,7 +904,7 @@
     "includeInBundle": true
   },
   {
-    "order": 112,
+    "order": 114,
     "outputFileName": "fvtt/menu/menu-collection-tools-3.js",
     "mode": "fvtt",
     "file": "fvtt/menu/menu-collection-tools-3.js",
@@ -896,7 +912,7 @@
     "includeInBundle": true
   },
   {
-    "order": 113,
+    "order": 115,
     "outputFileName": "fvtt/menu/util-socket-show-sheet.js",
     "mode": "fvtt",
     "file": "fvtt/menu/util-socket-show-sheet.js",
@@ -904,7 +920,7 @@
     "includeInBundle": true
   },
   {
-    "order": 114,
+    "order": 116,
     "outputFileName": "fvtt/menu/menu-collection-tools-4.js",
     "mode": "fvtt",
     "file": "fvtt/menu/menu-collection-tools-4.js",
@@ -912,7 +928,7 @@
     "includeInBundle": true
   },
   {
-    "order": 115,
+    "order": 117,
     "outputFileName": "fvtt/menu/rivet-bridge.js",
     "mode": "fvtt",
     "file": "fvtt/menu/rivet-bridge.js",
@@ -920,7 +936,7 @@
     "includeInBundle": true
   },
   {
-    "order": 116,
+    "order": 118,
     "outputFileName": "fvtt/menu/styler-core.js",
     "mode": "fvtt",
     "file": "fvtt/menu/styler-core.js",
@@ -928,7 +944,7 @@
     "includeInBundle": true
   },
   {
-    "order": 117,
+    "order": 119,
     "outputFileName": "fvtt/menu/styler-theme.js",
     "mode": "fvtt",
     "file": "fvtt/menu/styler-theme.js",
@@ -936,7 +952,7 @@
     "includeInBundle": true
   },
   {
-    "order": 118,
+    "order": 120,
     "outputFileName": "fvtt/menu/tab-renamer.js",
     "mode": "fvtt",
     "file": "fvtt/menu/tab-renamer.js",
@@ -944,7 +960,7 @@
     "includeInBundle": true
   },
   {
-    "order": 119,
+    "order": 121,
     "outputFileName": "fvtt/menu/actor-multiattack.js",
     "mode": "fvtt",
     "file": "fvtt/menu/actor-multiattack.js",
@@ -952,7 +968,7 @@
     "includeInBundle": true
   },
   {
-    "order": 120,
+    "order": 122,
     "outputFileName": "fvtt/menu/token-display.js",
     "mode": "fvtt",
     "file": "fvtt/menu/token-display.js",
@@ -960,7 +976,7 @@
     "includeInBundle": true
   },
   {
-    "order": 121,
+    "order": 123,
     "outputFileName": "fvtt/patcher/patcher-token.js",
     "mode": "fvtt",
     "file": "fvtt/patcher/patcher-token.js",
@@ -968,7 +984,7 @@
     "includeInBundle": true
   },
   {
-    "order": 122,
+    "order": 124,
     "outputFileName": "fvtt/patcher/patcher-chat-message.js",
     "mode": "fvtt",
     "file": "fvtt/patcher/patcher-chat-message.js",
@@ -976,7 +992,7 @@
     "includeInBundle": true
   },
   {
-    "order": 123,
+    "order": 125,
     "outputFileName": "fvtt/patcher/patcher-settings-config.js",
     "mode": "fvtt",
     "file": "fvtt/patcher/patcher-settings-config.js",
@@ -984,7 +1000,7 @@
     "includeInBundle": true
   },
   {
-    "order": 124,
+    "order": 126,
     "outputFileName": "fvtt/patcher/patcher-canvas-animation.js",
     "mode": "fvtt",
     "file": "fvtt/patcher/patcher-canvas-animation.js",
@@ -992,7 +1008,7 @@
     "includeInBundle": true
   },
   {
-    "order": 125,
+    "order": 127,
     "outputFileName": "fvtt/patcher/patcher-jquery.js",
     "mode": "fvtt",
     "file": "fvtt/patcher/patcher-jquery.js",
@@ -1000,7 +1016,7 @@
     "includeInBundle": true
   },
   {
-    "order": 126,
+    "order": 128,
     "outputFileName": "fvtt/patcher/integration-window-utils.js",
     "mode": "fvtt",
     "file": "fvtt/patcher/integration-window-utils.js",
@@ -1008,7 +1024,7 @@
     "includeInBundle": true
   },
   {
-    "order": 127,
+    "order": 129,
     "outputFileName": "fvtt/patcher/patcher-token-chat-actor.js",
     "mode": "fvtt",
     "file": "fvtt/patcher/patcher-token-chat-actor.js",
@@ -1016,7 +1032,7 @@
     "includeInBundle": true
   },
   {
-    "order": 128,
+    "order": 130,
     "outputFileName": "fvtt/integration/search-and-integrations.js",
     "mode": "fvtt",
     "file": "fvtt/integration/search-and-integrations.js",
@@ -1024,7 +1040,7 @@
     "includeInBundle": true
   },
   {
-    "order": 129,
+    "order": 131,
     "outputFileName": "fvtt/app/changelog-bugreport.js",
     "mode": "fvtt",
     "file": "fvtt/app/changelog-bugreport.js",
@@ -1032,7 +1048,7 @@
     "includeInBundle": true
   },
   {
-    "order": 130,
+    "order": 132,
     "outputFileName": "fvtt/importer/importer-feature-vehicle-object.js",
     "mode": "fvtt",
     "file": "fvtt/importer/importer-feature-vehicle-object.js",

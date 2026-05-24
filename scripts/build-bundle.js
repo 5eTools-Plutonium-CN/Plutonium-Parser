@@ -10,6 +10,27 @@ const patchIndexPath = path.join(PROJECT_ROOT, 'patch/index.json');
 const splitedDir = path.join(PROJECT_ROOT, 'plutonium-cn/js/splited');
 const splitManifestPath = path.join(PROJECT_ROOT, 'patch/manifest.json');
 const targetBundlePath = path.join(PROJECT_ROOT, 'plutonium-cn/js/Bundle.js');
+const splitedFvttDir = path.join(splitedDir, 'fvtt');
+
+const AUTO_IMPORT_SPECS = [
+  {symbol: 'SharedConsts', targetFile: path.join(PROJECT_ROOT, 'plutonium-cn/shared/SharedConsts.js')},
+  {symbol: 'DataPrimerConsts', targetFile: path.join(splitedFvttDir, 'data-primer/data-primer-base.js')},
+  {symbol: 'ARMOR_PROFICIENCIES', targetFile: path.join(splitedFvttDir, 'data-primer/data-primer-base.js')},
+  {symbol: 'VALID_ARMOR_PROFICIENCIES', targetFile: path.join(splitedFvttDir, 'data-primer/data-primer-base.js')},
+  {symbol: 'VALID_ARMOR_PROFICIENCIES__LIGHT', targetFile: path.join(splitedFvttDir, 'data-primer/data-primer-base.js')},
+  {symbol: 'VALID_ARMOR_PROFICIENCIES__MEDIUM', targetFile: path.join(splitedFvttDir, 'data-primer/data-primer-base.js')},
+  {symbol: 'VALID_ARMOR_PROFICIENCIES__HEAVY', targetFile: path.join(splitedFvttDir, 'data-primer/data-primer-base.js')},
+  {symbol: 'VALID_ARMOR_PROFICIENCIES__SHIELDS', targetFile: path.join(splitedFvttDir, 'data-primer/data-primer-base.js')},
+  {symbol: 'VALID_WEAPON_PROFICIENCIES', targetFile: path.join(splitedFvttDir, 'data-primer/data-primer-base.js')},
+  {symbol: 'VALID_WEAPON_PROFICIENCIES__SIMPLE', targetFile: path.join(splitedFvttDir, 'data-primer/data-primer-base.js')},
+  {symbol: 'VALID_WEAPON_PROFICIENCIES__MARTIAL', targetFile: path.join(splitedFvttDir, 'data-primer/data-primer-base.js')},
+  {symbol: 'VALID_TOOL_PROFICIENCIES', targetFile: path.join(splitedFvttDir, 'data-primer/data-primer-base.js')},
+  {symbol: 'VALID_TOOL_PROFICIENCIES__ARTISAN', targetFile: path.join(splitedFvttDir, 'data-primer/data-primer-base.js')},
+  {symbol: 'VALID_TOOL_PROFICIENCIES__GAMING', targetFile: path.join(splitedFvttDir, 'data-primer/data-primer-base.js')},
+  {symbol: 'VALID_TOOL_PROFICIENCIES__MUSICAL', targetFile: path.join(splitedFvttDir, 'data-primer/data-primer-base.js')},
+  {symbol: 'VALID_TOOL_PROFICIENCIES__VEHICLE', targetFile: path.join(splitedFvttDir, 'data-primer/data-primer-base.js')},
+  {symbol: 'DocumentBuilderItemPlayer', targetFile: path.join(splitedFvttDir, 'actor/util-actors.js')},
+];
 
 function getImportStatements(importContent) {
   const statements = [];
@@ -180,6 +201,77 @@ function loadRewriteRules() {
   return rules;
 }
 
+function walkJsFiles(dirPath) {
+  const out = [];
+  if (!fs.existsSync(dirPath)) return out;
+
+  for (const entry of fs.readdirSync(dirPath, {withFileTypes: true})) {
+    const fullPath = path.join(dirPath, entry.name);
+    if (entry.isDirectory()) {
+      out.push(...walkJsFiles(fullPath));
+      continue;
+    }
+    if (entry.isFile() && fullPath.endsWith('.js')) out.push(fullPath);
+  }
+
+  return out;
+}
+
+function getRelativeImportPath(fromFile, toFile) {
+  let relative = path.relative(path.dirname(fromFile), toFile).replace(/\\/g, '/');
+  if (!relative.startsWith('.')) relative = `./${relative}`;
+  return relative;
+}
+
+function hasNamedImport(content, symbol) {
+  const re = new RegExp(`^\\s*import\\s*\\{[\\s\\S]*?\\b${symbol}\\b[\\s\\S]*?\\}\\s*from\\s*['"][^'"]+['"];?\\s*$`, 'm');
+  return re.test(content);
+}
+
+function hasAnyImportOfSymbol(content, symbol) {
+  const re = new RegExp(`^\\s*import[\\s\\S]*?\\b${symbol}\\b[\\s\\S]*?from\\s*['"][^'"]+['"];?\\s*$`, 'm');
+  return re.test(content);
+}
+
+function declaresLocalSymbol(content, symbol) {
+  const re = new RegExp(`^\\s*(?:export\\s+)?(?:class|function|const|let|var)\\s+${symbol}\\b`, 'm');
+  return re.test(content);
+}
+
+function usesSymbol(content, symbol) {
+  const re = new RegExp(`\\b${symbol}\\b`);
+  return re.test(content);
+}
+
+function prependImport(content, statement) {
+  const imports = getImportStatements(content);
+  if (!imports.length) return `${statement}\n${content}`;
+
+  const lastImport = imports[imports.length - 1];
+  const ix = content.indexOf(lastImport);
+  if (ix === -1) return `${statement}\n${content}`;
+  const insertAt = ix + lastImport.length;
+  return `${content.slice(0, insertAt)}\n${statement}${content.slice(insertAt)}`;
+}
+
+function ensureAutoImports() {
+  for (const filePath of walkJsFiles(splitedFvttDir)) {
+    let content = fs.readFileSync(filePath, 'utf8');
+    let nextContent = content;
+
+    for (const spec of AUTO_IMPORT_SPECS) {
+      if (!usesSymbol(nextContent, spec.symbol)) continue;
+      if (declaresLocalSymbol(nextContent, spec.symbol)) continue;
+      if (hasAnyImportOfSymbol(nextContent, spec.symbol)) continue;
+
+      const importPath = getRelativeImportPath(filePath, spec.targetFile);
+      nextContent = prependImport(nextContent, `import {${spec.symbol}} from '${importPath}';`);
+    }
+
+    if (nextContent !== content) fs.writeFileSync(filePath, nextContent);
+  }
+}
+
 function applyModuleTransforms(rules) {
   rules
     .filter(rule => rule?.mode === 'fvtt' && rule?.file && rule?.transform)
@@ -190,13 +282,25 @@ function applyModuleTransforms(rules) {
 
       let content = fs.readFileSync(filePath, 'utf8');
 
-    if (transform.prepend && !content.startsWith(transform.prepend)) {
-      content = `${transform.prepend}${content}`;
-    }
+      if (transform.prepend && !content.startsWith(transform.prepend)) {
+        content = `${transform.prepend}${content}`;
+      }
 
-    if (transform.append && !content.trimEnd().endsWith(transform.append.trim())) {
-      content = `${content.trimEnd()}${transform.append}`;
-    }
+      if (transform.replacements?.length) {
+        for (const replacement of transform.replacements) {
+          if (!replacement?.from) continue;
+          if (typeof replacement.from === 'string') {
+            content = content.split(replacement.from).join(replacement.to ?? '');
+            continue;
+          }
+
+          content = content.replace(replacement.from, replacement.to ?? '');
+        }
+      }
+
+      if (transform.append && !content.trimEnd().endsWith(transform.append.trim())) {
+        content = `${content.trimEnd()}${transform.append}`;
+      }
 
       fs.writeFileSync(filePath, content);
     });
@@ -208,6 +312,7 @@ function main() {
 
   const rules = loadRewriteRules();
   applyModuleTransforms(rules);
+  ensureAutoImports();
   const ruleByLine = new Map(
     rules
       .filter(rule => rule?.line)
@@ -264,6 +369,7 @@ function main() {
   execFileSync(process.execPath, [checkOrderScriptPath], {stdio: 'inherit'});
   console.log('执行 Bundle.js 运行时依赖校验 ...');
   execFileSync(process.execPath, [checkRuntimeDepsScriptPath], {stdio: 'inherit'});
+
 }
 
 main();
