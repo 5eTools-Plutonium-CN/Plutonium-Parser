@@ -185,7 +185,18 @@ function createStorageStub() {
   };
 }
 
-function createContext() {
+function getModuleExportNames(filePaths) {
+  const exportedNames = new Set();
+
+  for (const filePath of filePaths) {
+    const raw = readText(filePath);
+    parseExportedNames(raw).forEach(name => exportedNames.add(name));
+  }
+
+  return exportedNames;
+}
+
+function createContext({moduleExportNames = new Set()} = {}) {
   const stub = createUniversalStub();
   const context = vm.createContext({
     console,
@@ -415,6 +426,7 @@ function createContext() {
       wis: 'Wisdom',
       cha: 'Charisma',
     },
+    CRS: ['0', '1/8', '1/4', '1/2', '1'],
     DMG_TYPES: ['acid', 'cold', 'fire'],
   };
 
@@ -428,6 +440,27 @@ function createContext() {
     },
     monster: {
       CHILD_PROPS_EXTENDED: [],
+    },
+    background: {
+      pGetFluff: async () => null,
+    },
+    item: {
+      pGetFluff: async () => null,
+    },
+    object: {
+      pGetFluff: async () => null,
+    },
+    spell: {
+      pGetFluff: async () => null,
+    },
+    trap: {
+      pGetFluff: async () => null,
+    },
+    deck: {
+      pGetFluff: async () => null,
+    },
+    recipe: {
+      pGetFluff: async () => null,
     },
     vehicle: {
       pGetFluff: async () => null,
@@ -454,12 +487,14 @@ function createContext() {
 
   Object.assign(context, {UtilEntityCreatureFeature, UrlUtil});
 
-  const globalNames = [
+  const fallbackGlobalNames = [
+    'Filter',
     'MiscUtil',
     'UrlUtil',
     'SortUtil',
     'CollectionUtil',
     'ComponentUiUtil',
+    'Util',
     'InputUiUtil',
     'DataUtil',
     'DataLoader',
@@ -482,12 +517,34 @@ function createContext() {
     'BlocklistUi',
     'PageFilterRaces',
     'PageFilterActions',
+    'PageFilterBackgrounds',
     'PageFilterVehicles',
     'PageFilterBestiary',
+    'PageFilterBestiaryFvtt',
     'PageFilterBase',
     'ModalFilterBase',
     'PageFilterClassesRaw',
+    'PageFilterClassesRawFvtt',
     'PageFilterBastions',
+    'PageFilterConditionsDiseases',
+    'PageFilterCultsBoons',
+    'PageFilterCharCreationOptions',
+    'PageFilterDecks',
+    'PageFilterDeities',
+    'PageFilterFeats',
+    'PageFilterItems',
+    'PageFilterLanguages',
+    'PageFilterObjects',
+    'PageFilterOptionalFeatures',
+    'PageFilterPsionics',
+    'PageFilterRecipes',
+    'PageFilterRewards',
+    'PageFilterSpells',
+    'PageFilterTables',
+    'PageFilterTrapsHazards',
+    'PageFilterVariantRules',
+    'RangeFilter',
+    'SourceFilter',
     'ModalFilterSpellsFvtt',
     'ModalFilterBackgroundsFvtt',
     'ModalFilterClassesFvtt',
@@ -495,8 +552,6 @@ function createContext() {
     'ModalFilterRacesFvtt',
     'ModalFilterItemsFvtt',
     'ImplementationRegistryBase',
-    'ImplementationRegistryImportList',
-    'MixinPageFilterThreeDi',
     'MixinModalFilterFvtt',
     'RenderableCollectionGenericRows',
     'RenderableCollectionSelectClickHandler',
@@ -505,28 +560,16 @@ function createContext() {
     'ActorItemCleaner',
     'LootGenUi',
     'LootGenOutput',
-    'DataConverter',
     'DataConverterFeat',
-    'DataConverterJournal',
     'DataConverterCreatureFeature',
     'DataConverterVehicleFeature',
-    'ImportList',
-    'SideDataInterfaceBase',
     'DataPipelinesListBase',
-    'DataPipelinesListGeneric',
     'ImportCustomizerBase',
     'ImportEntryManager',
     'SideDataInterfaceBackground',
     'SideDataInterfaceRace',
     'ImageFetcherRace',
     'ThreeDiTokenAdapterVehicle',
-    'ImporterBase',
-    'Vetools',
-    'ImporterCreature',
-    'ImporterCharacter',
-    'EntryParseStateModel',
-    'ImageFetcherBackground',
-    'ImageFetcherBase',
     'DescriptionRendererHookBase',
     'CONFIG_ACTION',
     'CONFIG_BACKGROUND',
@@ -580,7 +623,6 @@ function createContext() {
     'ShowSheet',
     'ActorSpellPreparedToggler',
     'CONFIG_SEARCH_INDEX_PRERELEASE_BREW',
-    'ImplementationRegistryDataPipelinesList',
     'ModalFilterBackgrounds',
     'ModalFilterClasses',
     'ModalFilterFeats',
@@ -590,11 +632,12 @@ function createContext() {
     'ListUiPreviewButtonHandlerBase',
   ];
 
-  globalNames.forEach(name => {
+  fallbackGlobalNames.forEach(name => {
+    if (moduleExportNames.has(name)) return;
     if (!(name in context)) context[name] = createUniversalStub(name);
   });
 
-  if (!('ImplementationRegistryDataPipelinesList' in context)) {
+  if (!moduleExportNames.has('ImplementationRegistryDataPipelinesList') && !('ImplementationRegistryDataPipelinesList' in context)) {
     context.ImplementationRegistryDataPipelinesList = {
       get: () => ({register: () => createUniversalStub('ImplementationRegistryDataPipelinesList.register')}),
     };
@@ -702,7 +745,11 @@ function stripModuleSyntax(content) {
 
 async function evaluateEntry(filePath, context) {
   const raw = readText(filePath);
+  const exportedNames = parseExportedNames(raw);
   assignImportStubs(raw, context);
+  const captureExportStatements = exportedNames
+    .map(name => `globalThis.__smokeExports[${JSON.stringify(name)}] = typeof ${name} !== "undefined" ? ${name} : undefined;`)
+    .join('\n');
   const source = `
 if (!Array.prototype.mergeMap) {
   Array.prototype.mergeMap = function (fn) {
@@ -720,9 +767,59 @@ if (!Array.prototype.first) {
     return this.find(fn);
   };
 }
-${stripModuleSyntax(raw)}`;
+globalThis.__smokeExports = {};
+${stripModuleSyntax(raw)}
+${captureExportStatements}`;
   const script = new vm.Script(source, {filename: filePath});
   script.runInContext(context, {timeout: 1000});
+
+  return {
+    raw,
+    exportedNames,
+    exportedValues: context.__smokeExports || {},
+  };
+}
+
+function shouldInstantiateExport(name, value) {
+  if (typeof value !== 'function') return false;
+  if (!/^(Importer|ImportList|ImportCustomizer)/.test(name)) return false;
+  if (['ImporterCreature', 'ImportListCreature', 'ImportListCreatureFeature', 'ImportListMap'].includes(name)) return false;
+  return true;
+}
+
+function getInstantiationArgs(name, context) {
+  if (/^ImportCustomizer/.test(name)) {
+    return [[], () => {}, {titleSearch: 'smoke', isActor: false}];
+  }
+
+  if (/^ImportList/.test(name)) return [{}];
+  if (/^Importer/.test(name)) return [];
+
+  return [];
+}
+
+function instantiateExports({filePath, context, raw, exportedValues}) {
+  const failures = [];
+  const exportedNames = parseExportedNames(raw);
+
+  for (const name of exportedNames) {
+    const value = exportedValues?.[name] ?? context[name];
+    if (!shouldInstantiateExport(name, value)) continue;
+
+    try {
+      const args = getInstantiationArgs(name, context);
+      // eslint-disable-next-line no-new
+      new value(...args);
+    } catch (err) {
+      failures.push({
+        file: path.relative(PROJECT_ROOT, filePath),
+        exportName: name,
+        message: err?.stack || String(err),
+      });
+    }
+  }
+
+  return failures;
 }
 
 async function main() {
@@ -730,15 +827,25 @@ async function main() {
   const rewrittenFvttFiles = rules
     .filter(it => it.mode === 'fvtt' && it.rewrite && it.file)
     .map(it => path.join(splitedDir, it.file));
+  const moduleExportNames = getModuleExportNames(rewrittenFvttFiles);
 
   const entries = [...rewrittenFvttFiles];
   const failures = [];
   const successes = [];
+  let instantiationChecks = 0;
 
   for (const filePath of entries) {
     try {
-      const context = createContext();
-      await evaluateEntry(filePath, context);
+      const context = createContext({moduleExportNames});
+      const {raw, exportedValues} = await evaluateEntry(filePath, context);
+      const instantiationFailures = instantiateExports({filePath, context, raw, exportedValues});
+      instantiationChecks += parseExportedNames(raw)
+        .filter(name => shouldInstantiateExport(name, exportedValues?.[name] ?? context[name]))
+        .length;
+      if (instantiationFailures.length) {
+        failures.push(...instantiationFailures);
+        continue;
+      }
       successes.push(path.relative(PROJECT_ROOT, filePath));
     } catch (err) {
       failures.push({
@@ -750,6 +857,7 @@ async function main() {
 
   console.log(`Smoke-evaluated entries: ${entries.length}`);
   console.log(`Successful: ${successes.length}`);
+  console.log(`Instantiation checks: ${instantiationChecks}`);
   console.log('Bundle.js is intentionally skipped here; this smoke test targets externalized fvtt ESM modules only.');
   if (successes.length) {
     console.log('\nSample successful entries:');

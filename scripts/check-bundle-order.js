@@ -274,6 +274,10 @@ function getLineNumber(content, needle) {
   return content.slice(0, index).split('\n').length;
 }
 
+function normalizeSuffixedIdentifiers(text) {
+  return text.replace(/\b([A-Za-z_$][A-Za-z0-9_$]*)\$[A-Za-z0-9_]+\b/g, (...m) => m[1]);
+}
+
 function getTargetMatch(content, needles) {
   for (const needle of needles) {
     const lineNumber = getLineNumber(content, needle);
@@ -286,11 +290,14 @@ function getTargetMatch(content, needles) {
 function main() {
   const originContent = fs.readFileSync(originBundlePath, 'utf8');
   const targetContent = fs.readFileSync(targetBundlePath, 'utf8');
+  const normalizedOriginContent = normalizeSuffixedIdentifiers(originContent);
+  const normalizedTargetContent = normalizeSuffixedIdentifiers(targetContent);
 
   const rows = ANCHORS.map(anchor => ({
     ...anchor,
-    originLineNumber: getLineNumber(originContent, anchor.originNeedle),
-    targetMatch: getTargetMatch(targetContent, anchor.targetNeedles),
+    originLineNumber: getLineNumber(originContent, anchor.originNeedle) ?? getLineNumber(normalizedOriginContent, normalizeSuffixedIdentifiers(anchor.originNeedle)),
+    targetMatch: getTargetMatch(targetContent, anchor.targetNeedles)
+      || getTargetMatch(normalizedTargetContent, anchor.targetNeedles.map(needle => normalizeSuffixedIdentifiers(needle))),
   }));
 
   const missingInOrigin = rows.filter(row => row.originLineNumber == null);
