@@ -1,0 +1,44 @@
+--- a/fvtt/base/folders-importer-base.js
++++ b/fvtt/base/folders-importer-base.js
+@@ -409,10 +409,10 @@
+ 
+ 		const ix = await InputUiUtil.pGetUserEnum({
+ 			values: versions,
+-			placeholder: "Select Version...",
+-			title: `Select the Version to Import`,
++			placeholder: "选择版本...",
++			title: `选择导入的版本`,
+ 			fnDisplay: it => {
+-				if (it == null) return `(Base version)`;
++				if (it == null) return `(基础版)`;
+ 				return `${it.name}${entity.source !== it.source ? ` (${Parser.sourceJsonToAbv(it.source)})` : ""}`;
+ 			},
+ 			isAllowNull: true,
+@@ -1225,13 +1225,13 @@
+ 				.vee.onn("click", evt => Config.pOpen({evt, initialVisibleGroup: "import"}));
+ 
+ 			return InputUiUtil.pGetUserBoolean({
+-				title: `Import via ${Config.get("ui", "isStreamerMode") ? "SRD Importer" : SharedConsts.MODULE_TITLE}?`,
++				title: `通过${Config.get("ui", "isStreamerMode") ? "SRD Importer" : SharedConsts.MODULE_TITLE}导入?`,
+ 				eleDescription: veT`<div>
+-					<p>This will ignore any in-Foundry modifications made to the item.</p>
+-					<p class="ve-muted ve-italic">This prompt can be disabled by changing the &quot;${dispConfigOption}&quot; Config option.</p>
++					<p>这将忽略所有在Foundry中对此物品所做的任何修改。</p>
++					<p class="ve-muted ve-italic">可以通过更改&quot;${dispConfigOption}&quot; 配置选项来禁用此提示。</p>
+ 				</div>`,
+-				textYes: "Yes, use the importer",
+-				textNo: "No, use normal drag-drop",
++				textYes: "是，使用导入器",
++				textNo: "不，使用普通拖拽流程",
+ 			});
+ 		}
+ 
+@@ -1299,7 +1299,7 @@
+ 						id: Consts.DEFAULT_APP_ID,
+ 						classes: ["ve-app"],
+ 						window: {
+-							title: `Filter/Search for ${self._modalTitle}`,
++							title: `筛选/搜索 ${self._modalTitle}`,
+ 							resizable: true,
+ 							contentClasses: ["ve-app-window"],
+ 						},

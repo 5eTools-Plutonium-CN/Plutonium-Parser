@@ -1,0 +1,313 @@
+--- a/fvtt/menu/menu-collection-tools.js
++++ b/fvtt/menu/menu-collection-tools.js
+@@ -464,7 +464,7 @@
+ 				id: Consts.DEFAULT_APP_ID,
+ 				classes: ["ve-app"],
+ 				window: {
+-					title: "Directory Cleaner",
++					title: "目录清理器",
+ 					resizable: true,
+ 					contentClasses: ["ve-app-window"],
+ 				},
+@@ -530,7 +530,7 @@
+ 				id: Consts.DEFAULT_APP_ID,
+ 				classes: ["ve-app"],
+ 				window: {
+-					title: "Bulk Directory Mover",
++					title: "目录批量移动器",
+ 					resizable: true,
+ 					contentClasses: ["ve-app-window"],
+ 				},
+@@ -662,7 +662,7 @@
+ 				id: Consts.DEFAULT_APP_ID,
+ 				classes: ["ve-app"],
+ 				window: {
+-					title: "Bulk Ownership Editor",
++					title: "权限批量修改器",
+ 					resizable: true,
+ 					contentClasses: ["ve-app-window"],
+ 				},
+@@ -793,7 +793,7 @@
+ 		veE(eleScroller.children[0]).vee.find(`[name="btn-filter-players"]`)
+ 			.vee.onn("click", async () => {
+ 				const {eleModalInner, doClose, doAutoResize: doAutoResizeModal} = await UtilApplications.pGetShowApplicationModal({
+-					title: `Filter Players`,
++					title: `筛选玩家`,
+ 				});
+ 
+ 				const comp = BaseComponent.fromObject(
+@@ -825,7 +825,7 @@
+ 						return {eleRow};
+ 					});
+ 
+-				const btnFilter = veT`<button class="ve-btn ve-btn-default ve-w-100">Save</button>`
++				const btnFilter = veT`<button class="ve-btn ve-btn-default ve-w-100">保存</button>`
+ 					.vee.onn("click", async () => {
+ 						this._players
+ 							.forEach(ply => {
+@@ -1287,7 +1287,7 @@
+ 				id: Consts.DEFAULT_APP_ID,
+ 				classes: ["ve-app"],
+ 				window: {
+-					title: "Bulk Prototype Token Editor",
++					title: "Token批量编辑器",
+ 					resizable: true,
+ 					contentClasses: ["ve-app-window"],
+ 				},
+@@ -1453,25 +1453,25 @@
+ 			anyChanges = true;
+ 
+ 			switch (template.nameMode) {
+-				case "Full Name": update.name = actor.name; break;
+-				case "First Name": update.name = getFirstName(); break;
+-				case "Last Name": update.name = getLastName(); break;
+-				case "Quoted Part or Full Name": {
++				case "全名": update.name = actor.name; break;
++				case "名": update.name = getFirstName(); break;
++				case "姓": update.name = getLastName(); break;
++				case "引号内容或全名": {
+ 					const quotedPart = getQuotedNamePart();
+ 					update.name = quotedPart || actor.name;
+ 					break;
+ 				}
+-				case "Quoted Part or First Name": {
++				case "引号内容或名": {
+ 					const quotedPart = getQuotedNamePart();
+ 					update.name = quotedPart || getFirstName();
+ 					break;
+ 				}
+-				case "Quoted Part or Last Name": {
++				case "引号内容或姓": {
+ 					const quotedPart = getQuotedNamePart();
+ 					update.name = quotedPart || getLastName();
+ 					break;
+ 				}
+-				case "Regex": {
++				case "正则": {
+ 					const m = new RegExp(template.nameRegexFormula, template.isNameRegexIgnoreCase ? "i" : "").exec(actor.name);
+ 					if (m) update.name = m[1];
+ 					break;
+@@ -1641,7 +1641,7 @@
+ 			id: Consts.DEFAULT_APP_ID,
+ 			classes: ["ve-app"],
+ 			window: {
+-				title: `Prototype Token Updater Configuration`,
++				title: `Token更新配置`,
+ 				resizable: true,
+ 				contentClasses: ["ve-app-window"],
+ 			},
+@@ -1751,7 +1751,7 @@
+ 		} = this._onRender_pDoLoadAndRender_vision({_comp});
+ 
+ 		// region Save
+-		const btnSave = veT`<button class="ve-btn ve-btn-5et ve-w-100">Save</button>`
++		const btnSave = veT`<button class="ve-btn ve-btn-5et ve-w-100">保存</button>`
+ 			.vee.onn("click", async () => {
+ 				try {
+ 					await pSaveState();
+@@ -1767,70 +1767,70 @@
+ 		eleHtml.vee.addClass(`toku__form`);
+ 		veT(eleHtml)`
+ 		<div class="ve-flex-col ve-h-100 ve-min-h-0 ve-w-100 ve-overflow-y-auto ve-overflow-x-hidden ve-pr-1">
+-			<label class="ve-split-v-center ve-mb-1" title="Update Token Name">
+-				<div class="toku__sect-head">Name</div>
++			<label class="ve-split-v-center ve-mb-1" title="更新Token名">
++				<div class="toku__sect-head">名称</div>
+ 				${cbSectName.vee.addClass("toku__cb-head")}
+ 			</label>
+ 			<div class="ve-flex-col ve-w-100">
+-				<label class="ve-my-1 ve-split-v-center toku__row"><div>Update Mode</div>${selNameMode}</label>
++				<label class="ve-my-1 ve-split-v-center toku__row"><div>更新模式</div>${selNameMode}</label>
+ 				${eleStageNameQuotes}
+ 				${eleStageNameRegex}
+-				<label class="ve-my-1 ve-split-v-center toku__row"><div>Display Name</div>${selNamePermissions}</label>
++				<label class="ve-my-1 ve-split-v-center toku__row"><div>显示名称</div>${selNamePermissions}</label>
+ 			</div>
+ 
+ 			<hr class="ve-hr-1">
+ 
+-			<label class="ve-split-v-center ve-mb-1" title="Update Token Link">
+-				<div class="toku__sect-head">Link</div>
++			<label class="ve-split-v-center ve-mb-1" title="更新绑定的Token">
++				<div class="toku__sect-head">绑定</div>
+ 				${cbSectLink.vee.addClass("toku__cb-head")}
+ 			</label>
+ 			<div class="ve-flex-col ve-w-100">
+-				<label class="ve-my-1 ve-split-v-center toku__row"><div>Link Actor Data</div>${cbLinkActorData}</label>
++				<label class="ve-my-1 ve-split-v-center toku__row"><div>绑定角色的数据</div>${cbLinkActorData}</label>
+ 			</div>
+ 
+ 			<hr class="ve-hr-1">
+ 
+-			<label class="ve-split-v-center ve-mb-1" title="Update Unlinked Token Options">
+-				<div class="toku__sect-head">Unlinked</div>
++			<label class="ve-split-v-center ve-mb-1" title="更新解绑的Token配置">
++				<div class="toku__sect-head">解绑</div>
+ 				${cbSectUnlinked.vee.addClass("toku__cb-head")}
+ 			</label>
+ 			<div class="ve-flex-col ve-w-100">
+-				<label class="ve-my-1 ve-split-v-center toku__row"><div>Append Number to name of Unlinked Tokens?</div>${selUnlinkedAppendNumber}</label>
+-				<label class="ve-my-1 ve-split-v-center toku__row"><div>Prepend Adjective to name of Unlinked Tokens?</div>${selUnlinkedPrependAdjective}</label>
++				<label class="ve-my-1 ve-split-v-center toku__row"><div>是否为解绑的Token名添加数字后缀?</div>${selUnlinkedAppendNumber}</label>
++				<label class="ve-my-1 ve-split-v-center toku__row"><div>是否为解绑的Token名添加数字前缀?</div>${selUnlinkedPrependAdjective}</label>
+ 			</div>
+ 
+ 			<hr class="ve-hr-1">
+ 
+-			<label class="ve-split-v-center ve-mb-1" title="Update Token Disposition">
+-				<div class="toku__sect-head">Disposition</div>
++			<label class="ve-split-v-center ve-mb-1" title="更新Token态度">
++				<div class="toku__sect-head">态度</div>
+ 				${cbSectDisposition.vee.addClass("toku__cb-head")}
+ 			</label>
+ 			<div class="ve-flex-col ve-w-100">
+-				<label class="ve-my-1 ve-split-v-center toku__row"><div>Token Disposition</div>${selDisposition}</label>
++				<label class="ve-my-1 ve-split-v-center toku__row"><div>Token态度</div>${selDisposition}</label>
+ 			</div>
+ 
+ 			<hr class="ve-hr-1">
+ 
+-			<label class="ve-split-v-center ve-mb-1" title="Update Token Image">
+-				<div class="toku__sect-head">Image</div>
++			<label class="ve-split-v-center ve-mb-1" title="更新Token图片">
++				<div class="toku__sect-head">图片</div>
+ 				${cbSectImage.vee.addClass("toku__cb-head")}
+ 			</label>
+ 			<div class="ve-flex-col ve-w-100">
+-				<label class="ve-my-1 ve-split-v-center toku__row"><div>Image</div>${selImageSyncMode}</label>
++				<label class="ve-my-1 ve-split-v-center toku__row"><div>图片</div>${selImageSyncMode}</label>
+ 				<label class="ve-my-1 ve-split-v-center toku__row">
+-					<div>Scale</div>
++					<div>缩放</div>
+ 					<div class="ve-flex-v-center ve-max-w-200p ve-w-100">${sliderScale}${iptScale}${btnResetScale}</div>
+ 				</label>
+ 			</div>
+ 
+ 			<hr class="ve-hr-1">
+ 
+-			<label class="ve-split-v-center ve-mb-1" title="Update Token Resources">
+-				<div class="toku__sect-head">Resources</div>
++			<label class="ve-split-v-center ve-mb-1" title="更新Token资源">
++				<div class="toku__sect-head">资源</div>
+ 				${cbSectResources.vee.addClass("toku__cb-head")}
+ 			</label>
+ 			<div class="ve-flex-col ve-w-100">
+-				<label class="ve-my-1 ve-split-v-center toku__row"><div>Display Bars</div>${selBarPermissions}</label>
++				<label class="ve-my-1 ve-split-v-center toku__row"><div>菜单显示</div>${selBarPermissions}</label>
+ 				<label class="ve-my-1 ve-split-v-center toku__row"><div>Bar 1 Attribute (Characters)</div>${selBarAttributeCharacter1}</label>
+ 				<label class="ve-my-1 ve-split-v-center toku__row"><div>Bar 2 Attribute (Characters)</div>${selBarAttributeCharacter2}</label>
+ 				<label class="ve-my-1 ve-split-v-center toku__row"><div>Bar 1 Attribute (NPCs)</div>${selBarAttributeNpc1}</label>
+@@ -1839,28 +1839,28 @@
+ 
+ 			<hr class="ve-hr-1">
+ 
+-			<label class="ve-split-v-center ve-mb-1" title="Update Token Vision">
+-				<div class="toku__sect-head">Vision</div>
++			<label class="ve-split-v-center ve-mb-1" title="更新Token视觉">
++				<div class="toku__sect-head">视觉</div>
+ 				${cbSectVision.vee.addClass("toku__cb-head")}
+ 			</label>
+ 			<div class="ve-flex-col ve-w-100">
+-				<label class="ve-my-1 ve-split-v-center toku__row"><div>Has Vision</div>${selHasVision}</label>
+-				<label class="ve-my-1 ve-split-v-center toku__row"><div>Vision Range <span class="ve-muted ve-small">(Distance)</span></div>${iptVisionRange}</label>
+-				<label class="ve-my-1 ve-split-v-center toku__row"><div>Vision Mode</div>${selVisionMode}</label>
+-				<label class="ve-my-1 ve-split-v-center toku__row"><div>Sight Angle <span class="ve-muted ve-small">(Degrees)</span></div>${iptVisionAngle}</label>
++				<label class="ve-my-1 ve-split-v-center toku__row"><div>拥有视觉</div>${selHasVision}</label>
++				<label class="ve-my-1 ve-split-v-center toku__row"><div>视觉范围 <span class="ve-muted ve-small">(Distance)</span></div>${iptVisionRange}</label>
++				<label class="ve-my-1 ve-split-v-center toku__row"><div>视觉模式</div>${selVisionMode}</label>
++				<label class="ve-my-1 ve-split-v-center toku__row"><div>视野角度 <span class="ve-muted ve-small">(Degrees)</span></div>${iptVisionAngle}</label>
+ 			</div>
+ 
+ 			<hr class="ve-hr-1">
+ 
+-			<label class="ve-split-v-center ve-mb-1" title="Update Token Light">
+-				<div class="toku__sect-head">Light</div>
++			<label class="ve-split-v-center ve-mb-1" title="更新Token光照">
++				<div class="toku__sect-head">光照</div>
+ 				${cbSectLight.vee.addClass("toku__cb-head")}
+ 			</label>
+ 			<div class="ve-flex-col ve-w-100">
+-				<label class="ve-my-1 ve-split-v-center toku__row"><div>Emit Dim <span class="ve-muted ve-small">(Distance)</span></div>${iptDimLight}</label>
+-				<label class="ve-my-1 ve-split-v-center toku__row"><div>Emit Bright <span class="ve-muted ve-small">(Distance)</span></div>${iptBrightLight}</label>
+-				<label class="ve-my-1 ve-split-v-center toku__row"><div>Emission Angle <span class="ve-muted ve-small">(Degrees)</span></div>${iptLightAngle}</label>
+-				<label class="ve-my-1 ve-split-v-center toku__row"><div>Light Opacity <span class="ve-muted ve-small">(0-1)</span></div>${iptLightOpacity}</label>
++				<label class="ve-my-1 ve-split-v-center toku__row"><div>发出微光光照<span class="ve-muted ve-small">(Distance)</span></div>${iptDimLight}</label>
++				<label class="ve-my-1 ve-split-v-center toku__row"><div>发出明亮光照<span class="ve-muted ve-small">(Distance)</span></div>${iptBrightLight}</label>
++				<label class="ve-my-1 ve-split-v-center toku__row"><div>光照角度<span class="ve-muted ve-small">(Degrees)</span></div>${iptLightAngle}</label>
++				<label class="ve-my-1 ve-split-v-center toku__row"><div>光照透明度<span class="ve-muted ve-small">(0-1)</span></div>${iptLightOpacity}</label>
+ 			</div>
+ 		</div>
+ 
+@@ -1877,8 +1877,8 @@
+ 		const cbParseNameSingleQuotes = ComponentUiUtil.getCbBool(_comp, "isNameParseSingleQuotes");
+ 
+ 		const eleStageNameQuotes = veT`<div class="ve-flex-v-center toku__row">
+-			<label class="ve-flex-v-center ve-mr-2 ve-ml-auto"><div class="ve-mr-1">Accept Double Quotes</div>${cbParseNameDoubleQuotes}</label>
+-			<label class="ve-flex-v-center"><div class="ve-mr-1">Accept Single Quotes</div>${cbParseNameSingleQuotes}</label>
++			<label class="ve-flex-v-center ve-mr-2 ve-ml-auto"><div class="ve-mr-1">包含双引号</div>${cbParseNameDoubleQuotes}</label>
++			<label class="ve-flex-v-center"><div class="ve-mr-1">A包含单引号</div>${cbParseNameSingleQuotes}</label>
+ 		</div>`;
+ 
+ 		const iptRegex = ComponentUiUtil.getIptStr(_comp, "nameRegexFormula", {html: `<input class="ve-code" type="text">`});
+@@ -1895,13 +1895,13 @@
+ 		</div>`;
+ 
+ 		const NAME_UPDATE_MODES = [
+-			new CollectionTokenUpdater.Template.NameUpdateMode("Full Name", eleStageNameQuotes, eleStageNameRegex),
+-			new CollectionTokenUpdater.Template.NameUpdateMode("First Name", eleStageNameQuotes, eleStageNameRegex),
+-			new CollectionTokenUpdater.Template.NameUpdateMode("Last Name", eleStageNameQuotes, eleStageNameRegex),
+-			new CollectionTokenUpdater.Template.NameUpdateMode("Quoted Part or Full Name", eleStageNameQuotes, eleStageNameRegex),
+-			new CollectionTokenUpdater.Template.NameUpdateMode("Quoted Part or First Name", eleStageNameQuotes, eleStageNameRegex),
+-			new CollectionTokenUpdater.Template.NameUpdateMode("Quoted Part or Last Name", eleStageNameQuotes, eleStageNameRegex),
+-			new CollectionTokenUpdater.Template.NameUpdateMode("Regex", eleStageNameQuotes, eleStageNameRegex),
++			new CollectionTokenUpdater.Template.NameUpdateMode("全名", eleStageNameQuotes, eleStageNameRegex),
++			new CollectionTokenUpdater.Template.NameUpdateMode("名", eleStageNameQuotes, eleStageNameRegex),
++			new CollectionTokenUpdater.Template.NameUpdateMode("姓", eleStageNameQuotes, eleStageNameRegex),
++			new CollectionTokenUpdater.Template.NameUpdateMode("引号内容或全名", eleStageNameQuotes, eleStageNameRegex),
++			new CollectionTokenUpdater.Template.NameUpdateMode("引号内容或名", eleStageNameQuotes, eleStageNameRegex),
++			new CollectionTokenUpdater.Template.NameUpdateMode("引号内容或姓", eleStageNameQuotes, eleStageNameRegex),
++			new CollectionTokenUpdater.Template.NameUpdateMode("正则", eleStageNameQuotes, eleStageNameRegex),
+ 		];
+ 		const selNameMode = ComponentUiUtil.getSelEnum(_comp, "nameMode", {values: NAME_UPDATE_MODES.map(it => it.name), isAllowNull: true, displayNullAs: "(No update)"});
+ 		const hkNameMode = () => {
+@@ -2139,15 +2139,15 @@
+ 
+ 	activate () {
+ 		switch (this.name) {
+-			case "Full Name":
+-			case "First Name":
+-			case "Last Name":
++			case "全名":
++			case "名":
++			case "姓名":
+ 				this._eleStageNameQuotes.vee.hide(); this._eleStageNameRegex.vee.hide(); break;
+-			case "Quoted Part or Full Name":
+-			case "Quoted Part or First Name":
+-			case "Quoted Part or Last Name":
++			case "引号内容或全名":
++			case "引号内容或名":
++			case "引号内容或姓":
+ 				this._eleStageNameQuotes.vee.show(); this._eleStageNameRegex.vee.hide(); break;
+-			case "Regex":
++			case "正则":
+ 				this._eleStageNameQuotes.vee.hide(); this._eleStageNameRegex.vee.show(); break;
+ 		}
+ 	}
+@@ -2160,7 +2160,7 @@
+ 				id: Consts.DEFAULT_APP_ID,
+ 				classes: ["ve-app"],
+ 				window: {
+-					title: "Directory Deduplicator",
++					title: "目录拷贝器",
+ 					resizable: true,
+ 					contentClasses: ["ve-app-window"],
+ 				},
+@@ -2379,7 +2379,7 @@
+ 				id: Consts.DEFAULT_APP_ID,
+ 				classes: ["ve-app"],
+ 				window: {
+-					title: "Compendium Ownership Updater",
++					title: "合集包权限更新器",
+ 					resizable: true,
+ 					contentClasses: ["ve-app-window"],
+ 				},

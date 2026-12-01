@@ -1,0 +1,426 @@
+--- a/fvtt/charactermancer/charactermancer-equipment.js
++++ b/fvtt/charactermancer/charactermancer-equipment.js
+@@ -29,10 +29,10 @@
+ 		if (!Object.keys(this._compCurrency.startingEquipment || {}).length || this._compCurrency.hasShownGoldWarning) return true;
+ 
+ 		const isUseGold = await InputUiUtil.pGetUserBoolean({
+-			title: `Are you sure?`,
++			title: `你确定吗？`,
+ 			htmlDescription,
+-			textYes: "Yes",
+-			textNo: "Cancel",
++			textYes: "确定",
++			textNo: "取消",
+ 		});
+ 		if (!isUseGold) return false;
+ 
+@@ -46,7 +46,7 @@
+ 				if (
+ 					!(
+ 						await this._pIsIgnoreGoldWarning({
+-							htmlDescription: `Using gold to buy starting equipment is an alternative to standard starting equipment.<br>Are you sure you want to use gold?`,
++							htmlDescription: `用钱购买装备是标准起始装备的替代规则。<br>你确定用钱买吗？`,
+ 						})
+ 					)
+ 				) return;
+@@ -58,7 +58,7 @@
+ 				const optsToMessage = {sound: null};
+ 				if (this._actor) {
+ 					optsToMessage.speaker = {actor: this._actor.id};
+-					optsToMessage.flavor = `<div>${this._actor.name} rolls starting gold!</div>`;
++					optsToMessage.flavor = `<div>${this._actor.name}正在随机起始金币！</div>`;
+ 				}
+ 
+ 				roll
+@@ -107,12 +107,12 @@
+ 	}
+ 
+ 	_getBtnClearRolledGold () {
+-		return veT`<button class="ve-btn ve-btn-5et ve-btn-default ve-btn-xs ve-ml-1" title="Reset"><span class="glyphicon glyphicon-refresh"></span></button>`
++		return veT`<button class="ve-btn ve-btn-5et ve-btn-default ve-btn-xs ve-ml-1" title="重置"><span class="glyphicon glyphicon-refresh"></span></button>`
+ 			.vee.onn("click", async () => {
+ 				if (
+ 					!(await InputUiUtil.pGetUserBoolean({
+-						title: `Are you sure?`,
+-						htmlDescription: `This will discard your current starting gold roll or value.`,
++						title: `确定要这么做吗？`,
++						htmlDescription: `此操作将重置起始金币值。`,
+ 					}))
+ 				) return;
+ 				this._compCurrency.cpRolled = null;
+@@ -137,13 +137,13 @@
+ 				.vee.toggle(this._compCurrency.startingEquipment)
+ 				.vee.tooltip(
+ 					this._compCurrency.rollableExpressionGold
+-						? `Manually enter a starting gold amount, as an alternate to rolling.`
+-						: `Manually enter a starting gold amount`,
++						? `手动输入起始金币数量而不是随机生成`
++						: `手动输入起始金币数量`,
+ 				)
+ 				.vee.txt(
+ 					this._compCurrency.rollableExpressionGold
+-						? `Enter Starting Gold`
+-						: `Enter Custom Starting Gold`,
++						? `输入起始金币`
++						: `输入自定义起始金币`,
+ 				);
+ 
+ 			// Show the roll/manual controls if we have any starting equipment; specific parts may be hidden as per the above
+@@ -210,10 +210,10 @@
+ 
+ 	_getColumnHeaders () {
+ 		const btnMeta = [
+-			{sort: "name", text: "Name", width: "3-2"},
+-			{sort: "type", text: "Type", width: "3-2"},
+-			{sort: "cost", text: "Cost", width: "1-8"},
+-			{sort: "source", text: "Source", width: "1-8"},
++			{sort: "name", text: "名字", width: "3-2"},
++			{sort: "type", text: "类型", width: "3-2"},
++			{sort: "cost", text: "花费", width: "1-8"},
++			{sort: "source", text: "来源", width: "1-8"},
+ 		];
+ 		return this.constructor._getFilterColumnHeaders(btnMeta);
+ 	}
+@@ -408,14 +408,14 @@
+ 		const hkCurrency = () => {
+ 			const remainingCp = this._compCurrency.getRemainingCp();
+ 			dispCurrencyRemaining.vee.html(`
+-				<div title="The total cost of all items listed below." class="ve-mr-1">
++				<div title="下方列出的物品的总价格。" class="ve-mr-1">
+ 					<b class="ve-mr-1">Total Spent:</b>
+ 					<span>${this.constructor._getHumanReadableCoinage(this._compCurrency.cpSpent)}</span>
+ 				</div>
+ 
+ 				<span>(</span>
+-				<div title="The total remaining gold available to this character. This amount is a combination of the currency on their sheet, plus any contextual modifiers (such as class starting gold when importing a class).">
+-					<b class="ve-mr-1">Remaining:</b>
++				<div title="当前角色可用的全部余额。这个数值是所有可用金币的总和，包含了所有的调整值（例如导入职业时的起始金币）。">
++					<b class="ve-mr-1">余额:</b>
+ 					<span ${remainingCp < 0 ? `class="veapp__msg-error ve-bold"` : ""}>${this.constructor._getHumanReadableCoinage(remainingCp)}</span>
+ 				</div>
+ 				<span>)</span>
+@@ -568,9 +568,9 @@
+ 			wrpItemList,
+ 			{
+ 				isBuildUi: true,
+-				btnOpen: veT`<button class="ve-btn ve-btn-5et veapp__btn-filter" name="btn-filter">Filter</button>`,
+-				btnToggleSummaryHidden: veT`<button class="ve-btn ve-btn-5et" title="Toggle Filter Summary Display" name="btn-toggle-summary"><span class="glyphicon glyphicon-resize-small"></span></button>`,
+-				btnReset: veT`<button class="ve-btn ve-btn-5et veapp__btn-list-reset" name="btn-reset">Reset</button>`,
++				btnOpen: veT`<button class="ve-btn ve-btn-5et veapp__btn-filter" name="btn-filter">筛选</button>`,
++				btnToggleSummaryHidden: veT`<button class="ve-btn ve-btn-5et" title="是否显示筛选摘要" name="btn-toggle-summary"><span class="glyphicon glyphicon-resize-small"></span></button>`,
++				btnReset: veT`<button class="ve-btn ve-btn-5et veapp__btn-list-reset" name="btn-reset">重置</button>`,
+ 			},
+ 		);
+ 
+@@ -595,11 +595,11 @@
+ 		this._compEquipmentAvailable.addHookItemDatas(hkItemDatas);
+ 		hkItemDatas();
+ 
+-		const btnClearPurchases = veT`<button class="ve-btn ve-btn-5et ve-btn-xxs ve-btn-default" title="Remove All Purchases"><span class="glyphicon glyphicon-minus"></span></button>`
++		const btnClearPurchases = veT`<button class="ve-btn ve-btn-5et ve-btn-xxs ve-btn-default" title="清空购物车"><span class="glyphicon glyphicon-minus"></span></button>`
+ 			.vee.onn("click", async () => {
+ 				if (!this._state.itemPurchases.length) return;
+ 
+-				if (!(await InputUiUtil.pGetUserBoolean({title: `Are you sure you want to remove all purchased items from the list?`}))) return;
++				if (!(await InputUiUtil.pGetUserBoolean({title: `你确定要清空购物车吗？`}))) return;
+ 				this._state.itemPurchases = [];
+ 			});
+ 
+@@ -636,10 +636,10 @@
+ 			<div class="ve-w-40 ve-min-h-0 ve-flex-col">
+ 				<div class="ve-flex-v-center ve-pb-1 ve-mb-1 ve-bb-1p">
+ 					<div class="imp-cls__wrp-equi-btns ve-no-shrink ve-flex-vh-center">${btnClearPurchases}</div>
+-					<div class="imp-cls__disp-equi-count ve-no-shrink ve-text-center" title="Quantity">Qt.</div>
+-					<div class="ve-w-100">Name</div>
+-					<div class="imp-cls__disp-equi-cost ve-no-shrink ve-text-right">Cost</div>
+-					<div class="imp-cls__disp-equi-cost ve-no-shrink ve-text-right">Line Total</div>
++					<div class="imp-cls__disp-equi-count ve-no-shrink ve-text-center" title="数量">数</div>
++					<div class="ve-w-100">名称</div>
++					<div class="imp-cls__disp-equi-cost ve-no-shrink ve-text-right">单价</div>
++					<div class="imp-cls__disp-equi-cost ve-no-shrink ve-text-right">总价</div>
+ 				</div>
+ 
+ 				${wrpBoughtList}
+@@ -888,8 +888,8 @@
+ 		const isValid = this._isValid_standard();
+ 		return {
+ 			isFormComplete: isValid,
+-			messageInvalidTitle: isValid ? null : `Unused Choices`,
+-			messageInvalid: `You have not made all available choices. Are you sure you want to continue?`,
++			messageInvalidTitle: isValid ? null : `发现未选择的选项`,
++			messageInvalid: `你没有完成所有的可选项，你确定就这样继续吗？`,
+ 			data: {
+ 				equipmentItemEntries,
+ 			},
+@@ -962,7 +962,7 @@
+ 		const btnResetFilters = this._compEquipmentAvailable.getBtnResetFilters();
+ 
+ 		const btnRoll = this._getBtnRollStartingGold();
+-		const dispRollOrManual = veT`<i class="ve-mx-1">\u2013 or \u2013</i>`;
++		const dispRollOrManual = veT`<i class="ve-mx-1">\u2013 或 \u2013</i>`;
+ 		const btnManual = this._getBtnEnterStartingGold();
+ 
+ 		const wrpRollOrManual = this._getWrpRollOrManual({dispRollOrManual, btnRoll, btnManual});
+@@ -970,9 +970,9 @@
+ 		this._doBindRollableExpressionHooks({btnChooseSources, dispRollOrManual, btnRoll, btnManual, wrpRollOrManual});
+ 
+ 		const eleRowSkipToShop = veT`<div class="ve-w-100 ve-py-1 ve-flex-v-center">
+-			<div class="ve-mr-1">Alternatively, </div>
++			<div class="ve-mr-1">或者, </div>
+ 			${wrpRollOrManual}
+-			<div class="ve-ml-1">and skip to the shop.</div>
++			<div class="ve-ml-1">并直接去购买。</div>
+ 		</div>`.vee.appendTo(wrpTabStandard);
+ 
+ 		veT`<div class="ve-pb-1 ve-flex-v-center">
+@@ -986,16 +986,16 @@
+ 		const btnResetStartingGold = veT`<button class="ve-btn ve-btn-5et ve-btn-default ve-btn-xs">Reset Starting Gold</button>`
+ 			.vee.onn("click", async () => {
+ 				const isSure = await InputUiUtil.pGetUserBoolean({
+-					title: `Are you sure?`,
+-					htmlDescription: `This will discard your current starting gold roll or value.`,
++					title: `你确定吗？`,
++					htmlDescription: `这将丢弃你当前随机或选择的起始金币`,
+ 				});
+ 				if (!isSure) return;
+ 				this._compCurrency.cpRolled = null;
+ 			});
+ 		const eleRowHasCpRolled = veT`<div class="ve-w-100 ve-py-1 ve-flex-v-center">
+-			<div class="ve-mr-2">You have rolled or entered a value for starting gold instead of using starting equipment.</div>
++			<div class="ve-mr-2">你随机生成或输入了起始金币数量以代替标准起始装备。</div>
+ 			${btnResetStartingGold}
+-			<div class="ve-ml-1">to use the equipment listed below.</div>
++			<div class="ve-ml-1">使用下方的装备。</div>
+ 		</div>`.vee.appendTo(wrpTabStandard);
+ 
+ 		const hkCpRolled = () => {
+@@ -1698,7 +1698,7 @@
+ }
+ 
+ class _EquipmentTypeExpander_weapon extends _EquipmentTypeExpanderBase {
+-	name = "Weapon";
++	name = "武器";
+ 	equipmentType = "weapon";
+ 
+ 	_getAvailableItems ({itemDatas}) {
+@@ -1708,7 +1708,7 @@
+ }
+ 
+ class _EquipmentTypeExpander_weaponSimple extends _EquipmentTypeExpanderBase {
+-	name = "Simple Weapon";
++	name = "简易武器";
+ 	equipmentType = "weaponSimple";
+ 
+ 	_getAvailableItems ({itemDatas}) {
+@@ -1718,7 +1718,7 @@
+ }
+ 
+ class _EquipmentTypeExpander_weaponSimpleMelee extends _EquipmentTypeExpanderBase {
+-	name = "Simple Melee Weapon";
++	name = "简易近战武器";
+ 	equipmentType = "weaponSimpleMelee";
+ 
+ 	_getAvailableItems ({itemDatas}) {
+@@ -1728,7 +1728,7 @@
+ }
+ 
+ class _EquipmentTypeExpander_weaponSimpleRanged extends _EquipmentTypeExpanderBase {
+-	name = "Simple Ranged Weapon";
++	name = "简易远程武器";
+ 	equipmentType = "weaponSimpleRanged";
+ 
+ 	_getAvailableItems ({itemDatas}) {
+@@ -1738,7 +1738,7 @@
+ }
+ 
+ class _EquipmentTypeExpander_weaponMartial extends _EquipmentTypeExpanderBase {
+-	name = "Martial Weapon";
++	name = "军用武器";
+ 	equipmentType = "weaponMartial";
+ 
+ 	_getAvailableItems ({itemDatas}) {
+@@ -1748,7 +1748,7 @@
+ }
+ 
+ class _EquipmentTypeExpander_weaponMartialMelee extends _EquipmentTypeExpanderBase {
+-	name = "Martial Melee Weapon";
++	name = "军用近战武器";
+ 	equipmentType = "weaponMartialMelee";
+ 
+ 	_getAvailableItems ({itemDatas}) {
+@@ -1758,7 +1758,7 @@
+ }
+ 
+ class _EquipmentTypeExpander_weaponMartialRanged extends _EquipmentTypeExpanderBase {
+-	name = "Martial Ranged Weapon";
++	name = "军用远程武器";
+ 	equipmentType = "weaponMartialRanged";
+ 
+ 	_getAvailableItems ({itemDatas}) {
+@@ -1768,7 +1768,7 @@
+ }
+ 
+ class _EquipmentTypeExpander_weaponMelee extends _EquipmentTypeExpanderBase {
+-	name = "Melee Weapon";
++	name = "近战武器";
+ 	equipmentType = "weaponMelee";
+ 
+ 	_getAvailableItems ({itemDatas}) {
+@@ -1778,7 +1778,7 @@
+ }
+ 
+ class _EquipmentTypeExpander_weaponRanged extends _EquipmentTypeExpanderBase {
+-	name = "Ranged Weapon";
++	name = "远程武器";
+ 	equipmentType = "weaponRanged";
+ 
+ 	_getAvailableItems ({itemDatas}) {
+@@ -1788,7 +1788,7 @@
+ }
+ 
+ class _EquipmentTypeExpander_instrumentMusical extends _EquipmentTypeExpanderBase {
+-	name = "Musical Instrument";
++	name = "乐器";
+ 	equipmentType = "instrumentMusical";
+ 
+ 	_getAvailableItems ({itemDatas}) {
+@@ -1798,7 +1798,7 @@
+ }
+ 
+ class _EquipmentTypeExpander_armorLight extends _EquipmentTypeExpanderBase {
+-	name = "Light Armor";
++	name = "轻甲";
+ 	equipmentType = "armorLight";
+ 
+ 	_getAvailableItems ({itemDatas}) {
+@@ -1808,7 +1808,7 @@
+ }
+ 
+ class _EquipmentTypeExpander_armorMedium extends _EquipmentTypeExpanderBase {
+-	name = "Medium Armor";
++	name = "中甲";
+ 	equipmentType = "armorMedium";
+ 
+ 	_getAvailableItems ({itemDatas}) {
+@@ -1818,7 +1818,7 @@
+ }
+ 
+ class _EquipmentTypeExpander_armorHeavy extends _EquipmentTypeExpanderBase {
+-	name = "Heavy Armor";
++	name = "重甲";
+ 	equipmentType = "armorHeavy";
+ 
+ 	_getAvailableItems ({itemDatas}) {
+@@ -1828,7 +1828,7 @@
+ }
+ 
+ class _EquipmentTypeExpander_focusSpellcastingArcane extends _EquipmentTypeExpanderBase {
+-	name = "Arcane Focus";
++	name = "奥术法器";
+ 	equipmentType = "focusSpellcastingArcane";
+ 
+ 	_getAvailableItems ({itemDatas}) {
+@@ -1838,7 +1838,7 @@
+ }
+ 
+ class _EquipmentTypeExpander_focusSpellcastingDruidic extends _EquipmentTypeExpanderBase {
+-	name = "Druidic Focus";
++	name = "德鲁伊法器";
+ 	equipmentType = "focusSpellcastingDruidic";
+ 
+ 	_getAvailableItems ({itemDatas}) {
+@@ -1848,7 +1848,7 @@
+ }
+ 
+ class _EquipmentTypeExpander_focusSpellcastingHoly extends _EquipmentTypeExpanderBase {
+-	name = "Holy Symbol";
++	name = "圣徽";
+ 	equipmentType = "focusSpellcastingHoly";
+ 
+ 	_getAvailableItems ({itemDatas}) {
+@@ -1858,7 +1858,7 @@
+ }
+ 
+ class _EquipmentTypeExpander_setGaming extends _EquipmentTypeExpanderBase {
+-	name = "Gaming Set";
++	name = "赌具";
+ 	equipmentType = "setGaming";
+ 
+ 	_getAvailableItems ({itemDatas}) {
+@@ -1868,7 +1868,7 @@
+ }
+ 
+ class _EquipmentTypeExpander_toolArtisan extends _EquipmentTypeExpanderBase {
+-	name = "Artisan's Tool";
++	name = "工匠工具";
+ 	equipmentType = "toolArtisan";
+ 
+ 	_getAvailableItems ({itemDatas}) {
+@@ -1929,7 +1929,7 @@
+ 		}
+ 
+ 		this._appSourceSelector = new AppSourceSelectorMulti({
+-			title: `Select Item Sources`,
++			title: `选择物品来源`,
+ 			filterNamespace: `ImportListCharacter_StartingEquipment_filter`,
+ 			savedSelectionKey: `ImportListCharacter_StartingEquipment_savedSelection`,
+ 			pipelinesToDisplay: await DataPipelinesListItem.pGetPipelines(),
+@@ -1995,7 +1995,7 @@
+ 	/* -------------------------------------------- */
+ 
+ 	_getSetName (equipmentType) {
+-		return EQUIPMENT_TYPE_EXPANDERS[equipmentType]?.name || "(Unknown)";
++		return EQUIPMENT_TYPE_EXPANDERS[equipmentType]?.name || "(未知)";
+ 	}
+ 
+ 	/* -------------------------------------------- */
+@@ -2030,9 +2030,9 @@
+ 	async pGetUserChoiceFromEquipmentTypes (equipmentTypes) {
+ 		this._doValidateInit();
+ 
+-		const equiChoicesName = equipmentTypes.map(equipmentType => this._getSetName(equipmentType)).joinConjunct(", ", " or ");
++		const equiChoicesName = equipmentTypes.map(equipmentType => this._getSetName(equipmentType)).joinConjunct(", ", " 或 ");
+ 		const {eleModalInner, doClose, doAutoResize: doAutoResizeModal, pGetResolved} = await UtilApplications.pGetShowApplicationModal({
+-			title: `Choose Item${equiChoicesName ? ` \u2014 ${equiChoicesName}` : ""}`,
++			title: `选择物品${equiChoicesName ? ` \u2014 ${equiChoicesName}` : ""}`,
+ 		});
+ 
+ 		const eleRows = equipmentTypes
+@@ -2057,22 +2057,22 @@
+ 	/* -------------------------------------------- */
+ 
+ 	getBtnSetFilters () {
+-		return veT`<button class="ve-btn ve-btn-5et ve-btn-xs ve-btn-default" title="Set the filters to apply on items in &quot;(select an item)&quot; pickers and &quot;Choose Item ...&quot; windows.">Set Item Filters</button>`
++		return veT`<button class="ve-btn ve-btn-5et ve-btn-xs ve-btn-default" title="Set the filters to apply on items in &quot;(select an item)&quot; pickers and &quot;Choose Item ...&quot; windows.">设置物品筛选</button>`
+ 			.vee.onn("click", () => {
+ 				this._modalFilter.handleHiddenOpenButtonClick();
+ 			});
+ 	}
+ 
+ 	getBtnResetFilters () {
+-		return veT`<button class="ve-btn ve-btn-5et ve-btn-xs ve-btn-default" title="Reset Item Filters"><span class="glyphicon glyphicon-refresh"></span></button>`
++		return veT`<button class="ve-btn ve-btn-5et ve-btn-xs ve-btn-default" title="重置物品筛选"><span class="glyphicon glyphicon-refresh"></span></button>`
+ 			.vee.onn("click", async evt => {
+ 				if (
+ 					!(
+ 						await InputUiUtil.pGetUserBoolean({
+-							title: "Reset Item Filters",
+-							htmlDescription: "Are you sure?",
+-							textNo: "Cancel",
+-							textYes: "Reset",
++							title: "重置物品筛选",
++							htmlDescription: "你确定吗？",
++							textNo: "取消",
++							textYes: "重置",
+ 						})
+ 					)
+ 				) return;
+@@ -2329,7 +2329,7 @@
+ 			id: Consts.DEFAULT_APP_ID,
+ 			classes: ["ve-app"],
+ 			window: {
+-				title: `${compCurrency.rollableExpressionGold ? `Starting ` : ""}Equipment${opts.appSubTitle ? `\u2014${opts.appSubTitle}` : ""}${opts.actor ? ` (Actor "${opts.actor.name}")` : ""}`,
++				title: `${compCurrency.rollableExpressionGold ? `起始` : ""}装备${opts.appSubTitle ? `\u2014${opts.appSubTitle}` : ""}${opts.actor ? ` (角色 "${opts.actor.name}")` : ""}`,
+ 				resizable: true,
+ 				contentClasses: ["ve-app-window"],
+ 			},

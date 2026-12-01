@@ -1,0 +1,74 @@
+--- a/fvtt/importer/import-special-packages.js
++++ b/fvtt/importer/import-special-packages.js
+@@ -124,7 +124,7 @@
+ 			id: Consts.DEFAULT_APP_ID,
+ 			classes: ["ve-app"],
+ 			window: {
+-				title: "Package Importer",
++				title: "软件包导入器",
+ 				resizable: true,
+ 				contentClasses: ["ve-app-window"],
+ 			},
+@@ -380,7 +380,7 @@
+ 					});
+ 
+ 				return veT`<div class="ve-py-1 ve-split-v-center">
+-					<div class="ve-mr-1">&quot;${meta.title || "(Unnamed)"}&quot;${meta._lAuthor ? ` <i>by</i> ${meta._lAuthor.joinConjunct(", ", " and ")}` : ""}:</div>
++					<div class="ve-mr-1">&quot;${meta.title || "(未命名)"}&quot;${meta._lAuthor ? ` <i>by</i> ${meta._lAuthor.joinConjunct(", ", " and ")}` : ""}:</div>
+ 					${dispUrl}
+ 				</div>`;
+ 			})
+@@ -580,7 +580,7 @@
+ 
+ 	_gameProp = "journal";
+ 	_configGroup = "importHazard";
+-	_defaultFolderPath = ["Hazards"];
++	_defaultFolderPath = ["危害"];
+ 	static _DataConverter = DataConverterHazard;
+ }
+ 
+@@ -593,7 +593,7 @@
+ 	static get DEFAULT_OPTIONS () { return this._getDefaultOptions(); }
+ 
+ 	static get ID () { return "hazards"; }
+-	static get DISPLAY_NAME_TYPE_PLURAL () { return "Hazards"; }
++	static get DISPLAY_NAME_TYPE_PLURAL () { return "危害"; }
+ 	static get PROPS () { return ["hazard"]; }
+ 
+ 	static _ = ImplementationRegistryImportList.get().register(this);
+@@ -994,7 +994,7 @@
+ 
+ 	_gameProp = "actors";
+ 	_configGroup = "importTrap";
+-	_defaultFolderPath = ["Traps"];
++	_defaultFolderPath = ["陷阱"];
+ 	_pFnGetFluff = Renderer.trap.pGetFluff.bind(Renderer.trap);
+ 	static _DataConverter = DataConverterTrap;
+ 
+@@ -1297,7 +1297,7 @@
+ 	static get DEFAULT_OPTIONS () { return this._getDefaultOptions(); }
+ 
+ 	static get ID () { return "traps"; }
+-	static get DISPLAY_NAME_TYPE_PLURAL () { return "Traps"; }
++	static get DISPLAY_NAME_TYPE_PLURAL () { return "陷阱"; }
+ 	static get PROPS () { return ["trap"]; }
+ 
+ 	static _ = ImplementationRegistryImportList.get().register(this);
+@@ -1490,7 +1490,7 @@
+ 
+ 	_gameProp = "cards";
+ 	_configGroup = "importDeck";
+-	_defaultFolderPath = ["Decks"];
++	_defaultFolderPath = ["牌组"];
+ 	static _DataConverter = DataConverterDeck;
+ }
+ 
+@@ -1503,7 +1503,7 @@
+ 	static get DEFAULT_OPTIONS () { return this._getDefaultOptions(); }
+ 
+ 	static get ID () { return "decks"; }
+-	static get DISPLAY_NAME_TYPE_PLURAL () { return "Decks"; }
++	static get DISPLAY_NAME_TYPE_PLURAL () { return "牌组"; }
+ 	static get PROPS () { return ["deck"]; }
+ 
+ 	static _ = ImplementationRegistryImportList.get().register(this);

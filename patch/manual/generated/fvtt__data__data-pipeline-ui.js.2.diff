@@ -1,0 +1,11 @@
+--- a/fvtt/data/data-pipeline-ui.js
++++ b/fvtt/data/data-pipeline-ui.js
+@@ -852,7 +852,7 @@
+ 				if (evt.key === "Enter") btnAccept.vee.trigger("click");
+ 			});
+ 
+-			const btnAccept = veT`<button class="ve-mt-auto ve-btn ve-btn-5et">Confirm</button>`
++			const btnAccept = veT`<button class="ve-mt-auto ve-btn ve-btn-5et">确认</button>`
+ 				.vee.onn("click", () => this._pAcceptAndResolveSelection({eleOvrLoading}));
+ 
+ 			veT(eleHtml)`

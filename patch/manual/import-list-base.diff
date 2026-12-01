@@ -1,0 +1,149 @@
+--- a/fvtt/base/import-list-base.js
++++ b/fvtt/base/import-list-base.js
+@@ -1,7 +1,7 @@
+ class ImportList extends MixinHidableApplication(HandlebarsApplicationMixin$m(ApplicationV2$m)) {
+-	static get ID () { throw new Error("Unimplemented!"); }
+-	static get DISPLAY_NAME_TYPE_SINGLE () { throw new Error("Unimplemented!"); }
+-	static get DISPLAY_NAME_TYPE_PLURAL () { throw new Error("Unimplemented!"); }
++	static get ID () { throw new Error("无法导入!"); }
++	static get DISPLAY_NAME_TYPE_SINGLE () { throw new Error("无法导入!"); }
++	static get DISPLAY_NAME_TYPE_PLURAL () { throw new Error("无法导入!"); }
+ 	static get PROPS () { return null; }
+ 
+ 	static get FOLDER_TYPE () { return "Item"; }
+@@ -11,7 +11,7 @@
+ 			id: Consts.DEFAULT_APP_ID,
+ 			classes: ["ve-app"],
+ 			window: {
+-				title: `Import ${this.DISPLAY_NAME_TYPE_PLURAL}`,
++				title: `导入 ${this.DISPLAY_NAME_TYPE_PLURAL}`,
+ 				resizable: true,
+ 				contentClasses: ["ve-app-window"],
+ 			},
+@@ -52,7 +52,7 @@
+ 	/** If instances of this importer should never be cached. */
+ 	_isNonCacheableInstance = null;
+ 	/** Run button text. */
+-	_titleButtonRun = "Import";
++	_titleButtonRun = "导入";
+ 	/** Namespace for this importer (will be prefixed as required (e.g. with "importer_") when used) */
+ 	_namespace = null;
+ 	/** Sort function for list items. */
+@@ -229,13 +229,13 @@
+ 			cols: [
+ 				...this._prepareContext_cols_otherPre(),
+ 				{
+-					name: "Name",
++					name: "名字",
+ 					width: this._colWidthName,
+ 					field: "name",
+ 				},
+ 				...this._prepareContext_cols_other(),
+ 				{
+-					name: "Source",
++					name: "来源",
+ 					width: this._colWidthSource,
+ 					field: "source",
+ 					titleProp: "sourceLong",
+@@ -552,7 +552,7 @@
+ 		const listItems = await this._pHandleClickRunButton_pGetSelectedListItems();
+ 		if (listItems == null) return;
+ 
+-		if (!listItems.length) return ui.notifications.warn(`Please select something to import!`);
++		if (!listItems.length) return ui.notifications.warn(`请先选择要导入的东西！`);
+ 
+ 		if (await this._pHandleClickRunButton_pIsLargeImportCancel_directory({listItems})) return;
+ 		if (await this._pHandleClickRunButton_pIsLargeImportCancel_pack({listItems})) return;
+@@ -583,11 +583,11 @@
+ 		if (this._pack || listItems.length <= 100 || Config.get("ui", "isDisableLargeImportWarning")) return false;
+ 
+ 		const isContinue = await InputUiUtil.pGetUserBoolean({
+-			title: `Warning: Large Import`,
+-			htmlDescription: `You have selected ${listItems.length} ${listItems.length === 1 ? "entity" : "entities"} to import.<br>Importing a large number of entities may degrade game performance (consider importing to a compendium instead).<br>Do you wish to continue?`,
+-			textYesRemember: "Continue and Remember",
+-			textYes: "Continue",
+-			textNo: "Cancel",
++			title: `警告：导入数量过多！`,
++			htmlDescription: `你选择了${listItems.length}个要导入的项目。<br>导入过量的项目可能导致游戏性能降低（建议导入到合集包中）。<br>你确定要这么做吗？`,
++			textYesRemember: "确定并记住我的选择",
++			textYes: "确定",
++			textNo: "取消",
+ 			fnRemember: val => Config.set("ui", "isDisableLargeImportWarning", val),
+ 		});
+ 
+@@ -598,11 +598,11 @@
+ 		if (!this._pack || listItems.length <= 500 || Config.get("ui", "isDisableLargeImportWarning")) return false;
+ 
+ 		const isContinue = await InputUiUtil.pGetUserBoolean({
+-			title: `Warning: Large Compendium`,
+-			htmlDescription: `You have selected ${listItems.length} ${listItems.length === 1 ? "entity" : "entities"} to import${this._pack.index.size ? ` to a compendium with ${this._pack.index.size} existing document${this._pack.index.size !== 1 ? "s" : ""}` : ""}.<br>Importing a large number of documents to a single compendium may degrade game performance.<br>Do you wish to continue?`,
+-			textYesRemember: "Continue and Remember",
+-			textYes: "Continue",
+-			textNo: "Cancel",
++			title: `警告：合集包过大！`,
++			htmlDescription: `你选择了${listItems.length}个要导入的项目。${this._pack.index.size ? `目标合集包中已有${this._pack.index.size}个文件。` : ""}.<br>导入过量的文件到一个合集包中可能导致游戏性能降低。<br>你确定要这么做吗？`,
++			textYesRemember: "确定并记住我的选择",
++			textYes: "确定",
++			textNo: "取消",
+ 			fnRemember: val => Config.set("ui", "isDisableLargeImportWarning", val),
+ 		});
+ 
+@@ -723,8 +723,8 @@
+ 							: []
+ 					),
+ 				],
+-				titleInitial: "Importing...",
+-				titleComplete: "Import Complete",
++				titleInitial: "导入中...",
++				titleComplete: "导入完成",
+ 			})
+ 		).pRun();
+ 	}
+@@ -876,13 +876,13 @@
+ 		static get DEFAULT_OPTIONS () {
+ 			return {
+ 				window: {
+-					title: `Select ${this.DISPLAY_NAME_TYPE_SINGLE}`,
++					title: `选择 ${this.DISPLAY_NAME_TYPE_SINGLE}`,
+ 				},
+ 			};
+ 		}
+ 
+ 		_isNotDroppable = true;
+-		_titleButtonRun = "Select";
++		_titleButtonRun = "选择";
+ 		_isAlwaysRadio = true;
+ 
+ 		_isForceImportToTempDirectory = false;
+@@ -1303,24 +1303,24 @@
+ 			],
+ 			groups: {
+ 				languagesStandard: {
+-					name: "Standard Languages",
++					name: "标准语言",
+ 				},
+ 
+ 				// region 2014
+ 				languagesExotic: {
+-					name: "Exotic Languages",
+-					hint: "With your DM's permission, you can choose an exotic language.",
++					name: "特种语言",
++					hint: "在你的DM允许的情况下，你可以选择一种特种语言。",
+ 				},
+ 				languagesSecret: {
+-					name: "Secret Languages",
+-					hint: "With your DM's permission, you can choose a secret language.",
++					name: "秘密语言",
++					hint: "在你的DM允许的情况下，你可以选择一种秘密语言。",
+ 				},
+ 				// endregion
+ 
+ 				// region 2024
+ 				languagesRare: {
+-					name: "Rare Languages",
+-					hint: "Some features let a character learn a rare language.",
++					name: "稀有语言",
++					hint: "某些特性可以让角色掌握一种稀有语言。",
+ 				},
+ 				// endregion
+ 			},

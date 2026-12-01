@@ -1,0 +1,20 @@
+--- a/fvtt/charactermancer/charactermancer-equipment.js
++++ b/fvtt/charactermancer/charactermancer-equipment.js
+@@ -2428,7 +2428,7 @@
+ 	_onRender_renderTab (eleHtml, comp) {
+ 		comp.pRender(eleHtml)
+ 			.then(wrpTabInner => {
+-				const btnAccept = veT`<button class="ve-btn ve-btn-5et ve-btn-default ${this._isStandalone ? "mr-3" : "mr-2"}">Confirm</button>`
++				const btnAccept = veT`<button class="ve-btn ve-btn-5et ve-btn-default ${this._isStandalone ? "mr-3" : "mr-2"}">确认</button>`
+ 					.vee.onn("click", async () => {
+ 						const activeComps = [this._compDefault, this._compGold].filter(it => it.isAvailable);
+ 
+@@ -2463,7 +2463,7 @@
+ 						await this._pResolveAndClose(combinedFormData);
+ 					});
+ 
+-				const btnSkip = this._isStandalone ? null : veT`<button class="ve-btn ve-btn-default ve-mr-3">Skip</button>`
++				const btnSkip = this._isStandalone ? null : veT`<button class="ve-btn ve-btn-default ve-mr-3">跳过</button>`
+ 					.vee.onn("click", () => this._pResolveAndClose(VeCt.SYM_UI_SKIP));
+ 
+ 				wrpTabInner.vee.appends(`<hr class=hr-1>`);

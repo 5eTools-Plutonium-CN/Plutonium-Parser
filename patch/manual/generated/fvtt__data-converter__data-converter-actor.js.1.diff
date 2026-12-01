@@ -1,0 +1,74 @@
+--- a/fvtt/data-converter/data-converter-actor.js
++++ b/fvtt/data-converter/data-converter-actor.js
+@@ -15,6 +15,7 @@
+ 			[this._UtilEntityFeature.getNamespacedProp("source")]: parentEnt.source,
+ 			...Object.fromEntries(Parser.ABIL_ABVS.map(abv => [this._UtilEntityFeature.getNamespacedProp(abv), parentEnt[abv]])),
+ 			[this._UtilEntityFeature.getNamespacedProp("size")]: parentEnt.size,
++			[this._UtilEntityFeature.getNamespacedProp("ENG_name")]: parentEnt.ENG_name,
+ 		};
+ 	}
+ 
+@@ -51,7 +52,7 @@
+ 	) {
+ 		const out = {
+ 			...parentInfo,
+-
++			ENG_name: ent.ENG_name,
+ 			name: ent.name,
+ 			...ent,
+ 			source: ent.source || parentInfo.source,
+@@ -60,6 +61,7 @@
+ 		};
+ 
+ 		if (out.name) out.name = Renderer.stripTags(out.name);
++		if (out.ENG_name) out.ENG_name = Renderer.stripTags(out.ENG_name);
+ 
+ 		if (isIgnoreActorData) out._fvttIsIgnoreActorData = true;
+ 
+@@ -160,8 +162,13 @@
+ 	static _getImgFallback (ent, {foundryType = null} = {}) {
+ 		switch (ent.__prop) {
+ 			case "monsterAction": {
++				if (ent.ENG_name) {
++					if (ent.ENG_name.toLowerCase().startsWith("breath weapons")) return `icons/magic/fire/blast-jet-stream-embers-yellow.webp`;
++
++					if (UtilEntityCreatureFeature.isActionEyeRay(ent)) return `icons/commodities/biological/eye-tentacle-green-yellow.webp`;
++				}
+ 				if (ent.name) {
+-					if (ent.name.toLowerCase().startsWith("breath weapons")) return `icons/magic/fire/blast-jet-stream-embers-yellow.webp`;
++					if (ent.name.toLowerCase().startsWith("吐息武器")) return `icons/magic/fire/blast-jet-stream-embers-yellow.webp`;
+ 
+ 					if (UtilEntityCreatureFeature.isActionEyeRay(ent)) return `icons/commodities/biological/eye-tentacle-green-yellow.webp`;
+ 				}
+@@ -540,12 +547,12 @@
+ 		// Ensure the flat damage is not a condition, e.g.
+ 		//  - "Tree Blight" (CoS) -> "by dealing 6 slashing damage [to the blight]"
+ 		//  - "Arasta" (MOT) -> "if it takes at least 20 fire damage"
+-		const ptNotCondition = /(?<!(?:if it takes(?: at least)?|by dealing) )/.source;
++		const ptNotCondition = /(?<!(?:if it takes(?: at least)?|by dealing) |受到?累计|受到?至少)/.source;
+ 
+ 		// Ensure trailing conditional plus damage is not rolled in, e.g.
+ 		//  - "Champion" (MPMM) -> "if the champion has more than half of its total hit points remaining"
+ 		//  - "Arkhan the Cruel" (BGDIA) -> "plus 4 piercing damage and 9 (2d8) cold damage if the javelin was used to make a melee attack."
+-		const ptNotTrailingCondition = /(?! (?:if|and))/.source;
++		const ptNotTrailingCondition = /(?!(?: if| and|如果|并且|和))/.source;
+ 
+ 		// Handle:
+ 		//   - A word gap (in the case of most creatures)
+@@ -561,14 +568,14 @@
+ 		const ptDiceOrFlat = /(?:\d+ \([^)]+\)|\d+|{@damage [^}]+})/.source;
+ 		// Handle
+ 		//   - Beast of the Land (XPHB)
+-		const ptPlusYourAbility = new RegExp(`( plus your (?:${Object.values(Parser.ATB_ABV_TO_FULL).join("|")}) modifier)?`).source;
++		const ptPlusYourAbility = new RegExp(`(?: plus your (?:${Object.values(Parser.ATB_ABV_TO_FULL).join("|")}) modifier|加上?你的(?:${Object.values(Parser.ATB_ABV_TO_FULL).join("|")})调整值)?`).source;
+ 		const ptDamageTypes = this._getRePtDamageTypes();
+ 
+ 		// Insane regex to handle cases like:
+ 		//   - "Orc War Chief" (MM)
+ 		//   - "Deepking Horgar Steelshadow V" (OotA)
+ 		//   - "Aberrant Spirit" (TCE)
+-		return new RegExp(`${ptNotCondition}${ptPrefix}(?:(?<chunkDamage>${ptDiceOrFlat}${ptPlusYourAbility} ${ptDamageTypes}(?:,? (?:plus |and |\\+\\s*)${ptDiceOrFlat} ${ptDamageTypes}${ptNotTrailingCondition})*)|(?:(?<orDamage>${ptDice}),? or (?=${ptDice} (?<orTypes>${ptDamageTypes}))))`, "gi");
++		return new RegExp(`${ptNotCondition}${ptPrefix}(?:(?<chunkDamage>${ptDiceOrFlat}${ptPlusYourAbility} ${ptDamageTypes}(?:,? (?:plus |and |\\+\\s*)${ptDiceOrFlat} ${ptDamageTypes}${ptNotTrailingCondition})*)|(?:(?<orDamage>${ptDice}),? or (?=${ptDice} (?<orTypes>${ptDamageTypes})))|(?<chunkDamage>${ptDiceOrFlat}点?${ptPlusYourAbility}的?${ptDamageTypes}(?:[,，]?(?:加上?|和|\\+\\s*)${ptDiceOrFlat}点?${ptDamageTypes}${ptNotTrailingCondition})*)|(?:(?<orDamage>${ptDice})[,，]?或(?=${ptDice}点?(?<orTypes>${ptDamageTypes}))))`, "gi");
+ 	}
+ 
+ 	_getDamageChunkInfosInitial ({str}) {

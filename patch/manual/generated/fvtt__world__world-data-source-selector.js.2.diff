@@ -1,0 +1,10 @@
+--- a/fvtt/world/world-data-source-selector.js
++++ b/fvtt/world/world-data-source-selector.js
+@@ -1,6 +1,6 @@
+ class WorldDataSourceSelector extends HandlebarsApplicationMixin$8(ApplicationV2$8) {
+ 	// region External
+-	static APP_TITLE = "World Data Source Selector";
++	static APP_TITLE = "世界数据源选择器";
+ 
+ 	static async pHandleButtonClick () {
+ 		return this._pOpen();

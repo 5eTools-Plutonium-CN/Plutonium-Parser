@@ -1,0 +1,11 @@
+--- a/fvtt/data/data-bundle.js
++++ b/fvtt/data/data-bundle.js
+@@ -88,7 +88,7 @@
+ 			this._isAutoSelectAll
+ 			&& UtilDataSource.isTooManySources({cntSources: this._pipelines.length})
+ 		) {
+-			const ptHelp = `This may take a (very) long time! If this seems like too much, ${game.user.isGM ? "your GM" : "you"} may have to adjust ${game.user.isGM ? "your" : "the"} "Data Sources" Config options/${game.user.isGM ? "your" : "the"} "World Data Source Selector" list to limit the number of sources selected by default.`;
++			const ptHelp = `This may take a (very) long time! If this seems like too much, ${game.user.isGM ? "your GM" : "you"} may have to adjust ${game.user.isGM ? "your" : "the"} "Data Sources" Config options/${game.user.isGM ? "your" : "the"} "世界数据源选择器" list to limit the number of sources selected by default.`;
+ 
+ 			console.warn(...LGT, `${this._pipelines.length} source${this._pipelines.length === 1 ? "" : "s"} are being loaded! ${ptHelp}`);
+ 

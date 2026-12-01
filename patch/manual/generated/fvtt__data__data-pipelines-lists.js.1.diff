@@ -1,0 +1,38 @@
+--- a/fvtt/data/data-pipelines-lists.js
++++ b/fvtt/data/data-pipelines-lists.js
+@@ -65,7 +65,7 @@
+ 
+ 	/* -------------------------------------------- */
+ 
+-	static get NAME () { return "Character Creation Option"; }
++	static get NAME () { return "角色创建选项"; }
+ }
+ 
+ class DataPipelinesListClass extends DataPipelinesListGeneric {
+@@ -81,7 +81,7 @@
+ 
+ 	/* -------------------------------------------- */
+ 
+-	static get NAME () { return "Class/Subclass Feature"; }
++	static get NAME () { return "职业/子职特性"; }
+ }
+ 
+ class DataPipelinesListConditionDisease extends DataPipelinesListGeneric {
+@@ -91,7 +91,7 @@
+ 
+ 	/* -------------------------------------------- */
+ 
+-	static get NAME () { return "Condition/Disease"; }
++	static get NAME () { return "状态/疾病"; }
+ }
+ 
+ class DataPipelinesListCreature extends DataPipelinesListGeneric {
+@@ -121,7 +121,7 @@
+ 
+ 	/* -------------------------------------------- */
+ 
+-	static get NAME () { return "Cult/Boon"; }
++	static get NAME () { return "邪教/赠礼"; }
+ }
+ 
+ class DataPipelinesListDeck extends DataPipelinesListGeneric {

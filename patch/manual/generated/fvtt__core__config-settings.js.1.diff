@@ -1,0 +1,116 @@
+--- a/fvtt/core/config-settings.js
++++ b/fvtt/core/config-settings.js
+@@ -1144,7 +1144,7 @@
+ 			id: Consts.DEFAULT_APP_ID,
+ 			classes: ["ve-app"],
+ 			window: {
+-				title: "Config Editor",
++				title: "设置编辑器",
+ 				resizable: true,
+ 				contentClasses: ["ve-app-window"],
+ 			},
+@@ -1212,24 +1212,24 @@
+ 				}));
+ 
+ 			const btnApply = this._getBtnSave({
+-				textSaving: "Applying...",
+-				textSaved: "Applied!",
+-				textFailed: "Failed to apply",
+-				text: "Apply",
++				textSaving: "应用中...",
++				textSaved: "已应用!",
++				textFailed: "应用失败",
++				text: "应用",
+ 			});
+ 
+ 			const btnSave = this._getBtnSave({
+ 				isClose: true,
+-				textSaving: "Saving...",
+-				textSaved: "Saved!",
+-				textFailed: "Failed to save",
++				textSaving: "保存中...",
++				textSaved: "已保存!",
++				textFailed: "保存失败",
+ 				text: "OK",
+ 			});
+ 
+-			const btnCancel = veT`<button class="ve-btn ve-btn-5et ve-btn-default ve-min-w-100p">Cancel</button>`
++			const btnCancel = veT`<button class="ve-btn ve-btn-5et ve-btn-default ve-min-w-100p">取消</button>`
+ 				.vee.onn("click", () => this.close());
+ 
+-			const iptSearch = veT`<input type="search" placeholder="Find setting..." class="ve-input-xs ve-form-control">`;
++			const iptSearch = veT`<input type="search" placeholder="搜索设置..." class="ve-input-xs ve-form-control">`;
+ 			UiUtil.bindTypingEnd({
+ 				ipt: iptSearch,
+ 				fnKeyup: () => {
+@@ -1238,13 +1238,13 @@
+ 				},
+ 			});
+ 
+-			const btnChangelog = veT`<button class="ve-btn ve-btn-5et ve-btn-xs ve-ml-1">Changelog</button>`
++			const btnChangelog = veT`<button class="ve-btn ve-btn-5et ve-btn-xs ve-ml-1">更新日志</button>`
+ 				.vee.onn("click", async () => {
+ 					const {Changelog} = await Promise.resolve().then(function () { return Changelog$1; });
+ 					Changelog.open();
+ 				});
+ 
+-			const btnReportBug = veT`<button class="ve-btn ve-btn-5et ve-btn-xs ve-ml-1"><i class="fas fa-bug"></i> Report a Bug</button>`
++			const btnReportBug = veT`<button class="ve-btn ve-btn-5et ve-btn-xs ve-ml-1"><i class="fas fa-bug"></i> 反馈 Bug</button>`
+ 				.vee.onn("click", () => this.constructor._doShowBugReportForm());
+ 
+ 			const wrpBtnsPatreon = this._getWrpBtnsPatreon();
+@@ -1260,10 +1260,10 @@
+ 			const btnResetAll = veT`<button class="ve-btn ve-btn-5et ve-btn-xs ve-ml-1" title="Reset All Settings"><i class="fa fa-rotate-left ve-mr-0"></i></button>`
+ 				.vee.onn("click", async () => {
+ 					const isContinue = await InputUiUtil.pGetUserBoolean({
+-						title: "Reset All",
+-						htmlDescription: "Are you sure you want to reset all config settings?",
+-						textNo: "Cancel",
+-						textYes: "Continue",
++						title: "全部重置",
++						htmlDescription: "你确定要重置所有配置吗？",
++						textNo: "取消",
++						textYes: "继续",
+ 					});
+ 					if (!isContinue) return;
+ 
+@@ -1308,7 +1308,7 @@
+ 	}
+ 
+ 	_getWrpBtnsPatreon () {
+-		const btnPatreon = veT`<a class="ve-btn ve-btn-5et ve-btn-xs ml-1" href="https://www.patreon.com/Giddy5e" rel="noopener noreferrer"><i class="fab fa-patreon"></i> Become a Patron</a>`;
++		const btnPatreon = veT`<a class="ve-btn ve-btn-5et ve-btn-xs ml-1" href="https://5e.kiwee.top" rel="noopener noreferrer"><i class="fab fa-patreon"></i> 捐赠</a>`;
+ 
+ 		const wrpBtnsPatreon = veT`<div class="ve-btn-group ve-ml-1 ve-flex-vh-center">
+ 			${btnPatreon}
+@@ -1320,7 +1320,7 @@
+ 	_onRender_getWrpImportExport () {
+ 		if (!game.user.isGM) return null;
+ 
+-		const btnExport = veT`<button class="ve-btn ve-btn-5et ve-btn-xs" title="Export Config"><i class="fas fa-file-export fa-fw"></i> Export</button>`
++		const btnExport = veT`<button class="ve-btn ve-btn-5et ve-btn-xs" title="导出设置"><i class="fas fa-file-export fa-fw"></i> 导出</button>`
+ 			.vee.onn("click", () => {
+ 				DataUtil.userDownload(
+ 					`${SharedConsts.MODULE_ID}-config`,
+@@ -1335,7 +1335,7 @@
+ 				);
+ 			});
+ 
+-		const btnImport = veT`<button class="ve-btn ve-btn-5et ve-btn-xs" title="Import Config"><i class="fas fa-file-import fa-fw"></i> Import</button>`
++		const btnImport = veT`<button class="ve-btn ve-btn-5et ve-btn-xs" title="导入设置"><i class="fas fa-file-import fa-fw"></i> 导入</button>`
+ 			.vee.onn("click", async () => {
+ 				const {jsons, errors} = await InputUiUtil.pGetUserUploadJson({
+ 					expectedFileTypes: ["config"],
+@@ -1427,10 +1427,10 @@
+ 
+ 			${metasSettings ? veT`<div class="ve-w-100 ve-flex-col">${metasSettings.map(it => it.eleRow)}</div>` : null}
+ 
+-			${metasSettingsAdvanced ? `${metasSettings ? `<hr class="cfg__hr-tab-section">` : ""}<div class="cfg__head-tab-section ve-my-1">Advanced Settings</div>` : ""}
++			${metasSettingsAdvanced ? `${metasSettings ? `<hr class="cfg__hr-tab-section">` : ""}<div class="cfg__head-tab-section ve-my-1">高级设置</div>` : ""}
+ 			${metasSettingsAdvanced ? veT`<div class="ve-w-100 ve-flex-col">${metasSettingsAdvanced.map(it => it.eleRow)}</div>` : null}
+ 
+-			${metasSettingsHacks ? `${metasSettings || metasSettingsAdvanced ? `<hr class="cfg__hr-tab-section">` : ""}<div class="cfg__head-tab-section ve-my-1 ve-help" title="These settings may be incompatible with other modules, or even Foundry itself. If something doesn't work, turn these off first.">Experimental Settings</div>` : ""}
++			${metasSettingsHacks ? `${metasSettings || metasSettingsAdvanced ? `<hr class="cfg__hr-tab-section">` : ""}<div class="cfg__head-tab-section ve-my-1 ve-help" title="这些设置可能和其他模组(甚至是Plutonium自己)冲突，如果出现问题了，请先将这些设置关闭。">实验性设置</div>` : ""}
+ 			${metasSettingsHacks ? veT`<div class="ve-w-100 ve-flex-col">${metasSettingsHacks.map(it => it.eleRow)}</div>` : null}
+ 		</div>`;
+ 

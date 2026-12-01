@@ -48,6 +48,43 @@ node scripts/ast-patcher.js
 
 ## 四、patch目录配置文件说明
 
+### 保留 `splited` 中的手工修改
+
+`plutonium-cn/js/splited/` 是由上游 `Bundle.js` 生成的目录。直接编辑其中的文件会在下次运行 `node scripts/build-bundle.js` 时被覆盖。
+
+需要长期保留的局部修改请登记在 `patch/manual-patches.json`。构建流程会在拆分后、合并前运行 `scripts/apply-manual-patches.js`，按目标文件和原文内容应用替换。例如：
+
+```json
+{
+  "patches": [
+    {
+      "file": "fvtt/app/changelog-bugreport.js",
+      "replacements": [
+        {
+          "id": "translate-report-heading",
+          "search": "**Support Request**",
+          "replace": "**支持请求**"
+        }
+      ]
+    }
+  ]
+}
+```
+
+`file` 路径相对于 `plutonium-cn/js/splited/`。`search` 和 `replace` 可以是多行字符串；JSON 中的换行需写作 `\n`。默认要求原文恰好匹配一次，也可以通过 `expectedMatches` 指定匹配次数。原文找不到、出现次数不符或目标文件缺失时，构建会失败并提示更新补丁。重复运行补丁脚本时，已替换的内容会被识别并跳过。
+
+较大的代码修改可以改用 unified diff 文件：在对应补丁项中设置 `diffFile`，其路径相对于 `patch/`。构建通过 `git apply` 应用 diff；如果上游代码变化导致补丁无法应用，构建会失败。已应用的 diff 可重复识别并跳过。
+
+手工编辑生成的 FVTT 分块后，可以自动登记新差异：
+
+```bash
+node scripts/generate-manual-patches.js fvtt/charactermancer/charactermancer-additionalspells.js
+```
+
+不提供文件路径时，会扫描 manifest 中所有已生成的 FVTT 分块。脚本会以当前上游代码加上已登记补丁作为基线，将新差异保存到 `patch/manual/generated/`，并追加到 `manual-patches.json`。登记后会从干净的上游分块重放全部补丁，并与手动文件逐字节比较；验证失败会报错并移除刚生成的 diff。请在运行 `split-script.js` 或 `build-bundle.js` 之前生成补丁，因为拆分会覆盖手工编辑的分块。新补丁使用 `diffFiles` 列表，多个批次按顺序应用。
+
+也可以单独运行 `node scripts/apply-manual-patches.js`，但必须先运行拆分脚本。这个机制目前只作用于 `splited` 目录；`split-script.js` 还会覆盖 `plutonium-cn/js/5et/` 中从 5etools 镜像复制的文件。
+
 ### 配置入口：index.json
 `patch/index.json`文件用于配置拆分后的JS脚本的命名规则。其结构如下：
 ```json

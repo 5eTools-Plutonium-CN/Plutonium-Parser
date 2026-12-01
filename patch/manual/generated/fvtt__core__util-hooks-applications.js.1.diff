@@ -1,0 +1,17 @@
+--- a/fvtt/core/util-hooks-applications.js
++++ b/fvtt/core/util-hooks-applications.js
+@@ -537,12 +537,12 @@
+ 						return this.close();
+ 					});
+ 
+-				const btnCancel = veT`<button class="ve-btn ve-btn-default">Cancel</button>`
++				const btnCancel = veT`<button class="ve-btn ve-btn-default">取消</button>`
+ 					.vee.onn("click", () => {
+ 						resolve(null); return this.close();
+ 					});
+ 
+-				const btnSkip = opts.isUnskippable ? null : veT`<button class="ve-btn ve-btn-default ve-ml-3">Skip</button>`
++				const btnSkip = opts.isUnskippable ? null : veT`<button class="ve-btn ve-btn-default ve-ml-3">跳过</button>`
+ 					.vee.onn("click", () => {
+ 						resolve(VeCt.SYM_UI_SKIP); return this.close();
+ 					});

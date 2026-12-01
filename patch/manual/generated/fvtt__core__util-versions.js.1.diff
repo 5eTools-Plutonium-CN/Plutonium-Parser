@@ -1,0 +1,22 @@
+--- a/fvtt/core/util-versions.js
++++ b/fvtt/core/util-versions.js
+@@ -71,8 +71,8 @@
+ class UtilGameSettings {
+ 	static prePreInit () {
+ 		game.settings.register(SharedConsts.MODULE_ID, "isDbgMode", {
+-			name: `Debug Mode`,
+-			hint: `Enable additional developer-only debugging functionality. Not recommended, as it may reduce stability.`,
++			name: `Debug模式`,
++			hint: `启用额外的开发者专用功能。不推荐开启，这将降低此模组的稳定性。Enable additional developer-only debugging functionality. Not recommended, as it may reduce stability.`,
+ 			default: false,
+ 			type: Boolean,
+ 			scope: "world",
+@@ -175,7 +175,7 @@
+ 
+ 	static Z_INDEX_MAX_FOUNDRY = 9999;
+ 
+-	static ACTOR_TEMP_NAME = "Importing...";
++	static ACTOR_TEMP_NAME = "导入中...";
+ 
+ 	static CHAR_MAX_LEVEL = 20;
+ 

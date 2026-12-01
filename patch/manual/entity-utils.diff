@@ -1,0 +1,207 @@
+--- a/fvtt/base/entity-utils.js
++++ b/fvtt/base/entity-utils.js
+@@ -347,7 +347,7 @@
+ 			.filter(Boolean);
+ 	}
+ 
+-	_getLookupMeta_name ({ent}) { return ent.name ? {name: this.constructor._getCacheKeyPart(ent.name)} : null; }
++	_getLookupMeta_name ({ent}) { return ent.ENG_name ? {name: this.constructor._getCacheKeyPart(ent.ENG_name)} : null; }
+ 	_getLookupMeta_srdName ({ent, prop}) { return typeof ent[prop] === "string" ? {name: this.constructor._getCacheKeyPart(ent[prop])} : null; }
+ 	_getLookupMeta_displayName ({ent}) { return ent._displayName ? {name: this.constructor._getCacheKeyPart(ent._displayName)} : null; }
+ }
+@@ -416,22 +416,22 @@
+ 	 * good for matching stats, but bad for finding images.
+ 	 */
+ 	static getEntityAliases (ent, {isStrict = false} = {}) {
+-		if (!ent.name) return [];
++		if (!ent.ENG_name) return [];
+ 
+ 		const out = [];
+ 
+-		out.push({...ent, name: `${ent.name}`.toPlural()});
++		out.push({...ent, name: `${ent.ENG_name}`.toPlural()});
+ 
+-		if (ent.name.toLowerCase().includes("feet")) out.push({...ent, name: ent.name.replace(/feet/g, "ft.")});
++		if (ent.ENG_name.toLowerCase().includes("feet")) out.push({...ent, name: ent.ENG_name.replace(/feet/g, "ft.")});
+ 
+ 		// e.g. "Wand of the War Mage, +1" -> "Wand of the War Mage +1"
+ 		// Note that this also "fixes" 5etools' "shield, +1" being a generic variant, whereas "shield +1" is the specific variant.
+ 		//   If anybody ever decides the generic variant is what they wanted to import, they'll be in for a bad time, but
+ 		//   that's an acceptable loss to reduce the very-reasonable support requests this generates.
+-		if (ent.name.includes(", ")) out.push({...ent, name: ent.name.replace(/, /g, " ")});
++		if (ent.ENG_name.includes(", ")) out.push({...ent, name: ent.ENG_name.replace(/, /g, " ")});
+ 
+ 		// "Holy Water (Flask)" -> "Flask of Holy Water"
+-		const mBrackets = /^([^(]+) \(([^)]+)\)$/.exec(ent.name.trim());
++		const mBrackets = /^([^(]+) \(([^)]+)\)$/.exec(ent.ENG_name.trim());
+ 		if (mBrackets) out.push({...ent, name: `${mBrackets[2]} of ${mBrackets[1]}`});
+ 
+ 		// "Oil (Flask)" -> "Oil Flask"
+@@ -575,6 +575,7 @@
+ 			"Leatherworker's Tools": "int",
+ 			"Mason's Tools": "int",
+ 			"Navigator's Tools": "wis",
++			"领航工具": "wis",
+ 			"Painter's Supplies": "int",
+ 			"Poisoner's Kit": "wis",
+ 			"Potter's Tools": "int",
+@@ -602,6 +603,7 @@
+ 			"Leatherworker's Tools": "dex",
+ 			"Mason's Tools": "str",
+ 			"Navigator's Tools": "wis",
++			"领航工具": "wis",
+ 			"Painter's Supplies": "wis",
+ 			"Poisoner's Kit": "int",
+ 			"Potter's Tools": "int",
+@@ -951,13 +953,13 @@
+ 	static _RE_RECHARGE_TEXT = /\(Recharge (?<rechargeOn>\d+)(?:[-\u2011-\u2014]\d+)?\)/gi;
+ 
+ 	static isRecharge (ent) {
+-		if (!ent.name) return false;
++		if (!ent.ENG_name) return false;
+ 
+ 		this._RE_RECHARGE_TAG.lastIndex = 0;
+ 		this._RE_RECHARGE_TEXT.lastIndex = 0;
+ 
+-		return this._RE_RECHARGE_TAG.test(ent.name)
+-			|| this._RE_RECHARGE_TEXT.test(ent.name);
++		return this._RE_RECHARGE_TAG.test(ent.ENG_name)
++			|| this._RE_RECHARGE_TEXT.test(ent.ENG_name);
+ 	}
+ 
+ 	static getUsesRecoveryInfoFromName (name) {
+@@ -2097,7 +2099,11 @@
+ 		const isChooseAffected = /up to \w+ (?:willing )?creatures/i.test(strStripped)
+ 			|| /Choose any number of (?:willing )?creatures/i.test(strStripped)
+ 			|| /Choose a number of (?:nonmagical )?objects/i.test(strStripped)
+-			|| /\w+ (?:willing )?creatures? of your choice/i.test(strStripped);
++			|| /\w+ (?:willing )?creatures? of your choice/i.test(strStripped)
++			|| /至多.[个名](?:自愿)?的?生物/i.test(strStripped)
++			|| /选择施法距离内任意数量的?(?:自愿)?生物/i.test(strStripped)
++			|| /在施法距离内指定一定数量的.*(?:非魔法)?物件/i.test(strStripped)
++			|| /你选择的(?:自愿)?生物/i.test(strStripped);
+ 		if (isChooseAffected) targetInfo.targetAffectsChoice = true;
+ 	}
+ 
+@@ -2105,7 +2111,9 @@
+ 		// "Each creature"/"three creatures"/"eight willing creatures"
+ 		// "nonmagical objects"
+ 		const mAffectsTypeRaw = /\w+ (?:(?<isWillingCreature>willing) )?(?<typeRaw>creature)s?(?: or (?:an )?(?<typeRawAlt>object)s?)?\b/i.exec(strStripped)
+-			|| /nonmagical (?<typeRaw>object)s?/i.exec(strStripped);
++			|| /nonmagical (?<typeRaw>object)s?/i.exec(strStripped)
++			||/[个名]?(?:(?<isWillingCreature>自愿的?))?(?<typeRaw>生物)(?:或(?<typeRawAlt>物件))?/i.exec(strStripped)
++			|| /(?:非魔法)(?<typeRaw>物件)/i.exec(strStripped);
+ 		if (mAffectsTypeRaw) {
+ 			const {isWillingCreature, typeRaw, typeRawAlt} = mAffectsTypeRaw.groups;
+ 			const type = typeRaw.toLowerCase().trim();
+@@ -2132,14 +2140,15 @@
+ 		// See e.g. https://rpg.stackexchange.com/a/178450
+ 		// Examples:
+ 		//  - "Scorching Ray" (XPHB)
+-		const mTargetGeneric = /\bat one target within range or at several\b/i.test(strStripped);
++		const mTargetGeneric = /(?:\bat one target within range or at several\b|施法距离内的一个或多个目标)/i.test(strStripped);
+ 		if (mTargetGeneric) {
+ 			targetInfo.targetAffectsType = "any";
+ 		}
+ 	}
+ 
+ 	_mutApproximateTargetInfoMeta_targetAffectsCount ({targetInfo, strStripped}) {
+-		const mAffectsCount = /\b(?<amountRaw>\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen) (?:or fewer )?(?:(?:willing|\w+) )?creatures?(?! or several)/i.exec(strStripped);
++		const mAffectsCount = /\b(?<amountRaw>\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen) (?:or fewer )?(?:(?:willing|\w+) )?creatures?(?! or several)/i.exec(strStripped)
++			|| /(?<amountRaw>\d+|一|二|三|四|五|六|七|八|九|十|十一|十二|十三|十四|十五|十六)[个名](?:或更少的?)?(?:(?:自愿|[\w\u4e00-\u9fa5]+)的?)?生物?(?!或分别)/i.exec(strStripped);
+ 		if (mAffectsCount) {
+ 			const {amountRaw} = mAffectsCount.groups;
+ 
+@@ -2156,7 +2165,9 @@
+ 			return;
+ 		}
+ 
+-		const mSingle = /\b(a creature (?:that you can see )?within range|the target|the creature (?:that|which))\b/i.exec(strStripped);
++		const mSingle = /\b(a creature (?:that you can see )?within range|the target|the creature (?:that|which))\b/i.exec(strStripped)
++			|| /(施法距离内一个(?:你能看见的)?生物)/i.exec(strStripped)
++			|| /(施法距离内(?:你能看见的)?一个生物)/i.exec(strStripped);
+ 		if (mSingle) {
+ 			targetInfo.targetAffectsCount = 1;
+ 		}
+@@ -2181,7 +2192,7 @@
+ 		if (this._foundryAttackType) return;
+ 
+ 		// "20-foot Cube"
+-		const mCube = /(?<size>\d+)[- ]foot cube/i.exec(strStripped);
++		const mCube = /(?<size>\d+)[- ]?(?:foot cube|英?尺的?立方)/i.exec(strStripped);
+ 		if (mCube) {
+ 			targetInfo.targetTemplateSize = mCube.groups.size.trim();
+ 			targetInfo.targetTemplateType = "cube";
+@@ -2191,7 +2202,7 @@
+ 		}
+ 
+ 		// "15-foot Cone"
+-		const mCone = /(?<size>\d+)[- ]foot Cone/i.exec(strStripped);
++		const mCone = /(?<size>\d+)[- ]?(?:foot Cone|英?尺的?锥[形状])/i.exec(strStripped);
+ 		if (mCone) {
+ 			targetInfo.targetTemplateSize = mCone.groups.size.trim();
+ 			targetInfo.targetTemplateType = "cone";
+@@ -2203,7 +2214,9 @@
+ 		// "Cylinder that is 10 feet tall with a 60-foot radius"
+ 		// "10-foot-radius, 40-foot-high Cylinder"
+ 		const mCylinder = /Cylinder that is (?<sizeH>\d+) feet (?:high|tall) with a (?<sizeR>\d+)[- ]foot radius/i.exec(strStripped)
+-			|| /(?<sizeR>\d+)[- ]foot[- ]radius,? (?<sizeH>\d+)[- ]foot[- ](?:high|tall) Cylinder/i.exec(strStripped);
++			|| /(?<sizeR>\d+)[- ]foot[- ]radius,? (?<sizeH>\d+)[- ]foot[- ](?:high|tall) Cylinder/i.exec(strStripped)
++			|| /高 ?(?<sizeH>\d+) ?英?尺[,，、]半径 ?(?<sizeR>\d+) ?英?尺的?柱状/i.exec(strStripped)
++			|| /半径 ?(?<sizeR>\d+) ?英?尺[,，、]高 ?(?<sizeH>\d+) ?英?尺的?柱状/i.exec(strStripped);
+ 		if (mCylinder) {
+ 			targetInfo.targetTemplateSize = mCylinder.groups.sizeR.trim();
+ 			targetInfo.targetTemplateHeight = mCylinder.groups.sizeH.trim();
+@@ -2214,7 +2227,9 @@
+ 		}
+ 
+ 		// "10-foot Emanation"
+-		const mEmanation = /(?<size>\d+)[- ]foot (?:Emanation|radius)/i.exec(strStripped);
++		const mEmanation = /(?<size>\d+)[- ]foot (?:Emanation|radius)/i.exec(strStripped)
++			|| /(?<size>\d+) ?英?尺的?光环/i.exec(strStripped)
++			|| /半径 ?(?<size>\d+) ?英?尺/i.exec(strStripped);
+ 		if (mEmanation) {
+ 			targetInfo.targetTemplateSize = mEmanation.groups.size.trim();
+ 			targetInfo.targetTemplateType = "radius";
+@@ -2224,7 +2239,9 @@
+ 		}
+ 
+ 		// "20-foot-radius Sphere"
+-		const mSphere = /(?<size>\d+)[- ]foot[- ]radius Sphere/i.exec(strStripped);
++		const mSphere = /(?<size>\d+)[- ]foot[- ]radius Sphere/i.exec(strStripped)
++			|| /(?<size>\d+) ?英?尺半径的?球状/i.exec(strStripped)
++			|| /半径 ?(?<size>\d+) ?英?尺的?球状/i.exec(strStripped);
+ 		if (mSphere) {
+ 			targetInfo.targetTemplateSize = mSphere.groups.size.trim();
+ 			targetInfo.targetTemplateType = "sphere";
+@@ -2234,7 +2251,8 @@
+ 		}
+ 
+ 		// "20-foot square"
+-		const mSquare = /(?<size>\d+)[- ]foot square/i.exec(strStripped);
++		const mSquare = /(?<size>\d+)[- ]foot square/i.exec(strStripped)
++			|| /(?<size>\d+) ?英?尺的?方[状形]/i.exec(strStripped);
+ 		if (mSquare) {
+ 			targetInfo.targetTemplateSize = mSquare.groups.size.trim();
+ 			targetInfo.targetTemplateType = "square";
+@@ -2244,7 +2262,9 @@
+ 		}
+ 
+ 		// "100-foot-long, 5-foot-wide Line"
+-		const mLine = /(?<sizeL>\d+)[- ]foot[- ]long(?:,? (?<sizeW>\d+)[- ]foot[- ]wide)? Line/i.exec(strStripped);
++		const mLine = /(?<sizeL>\d+)[- ]foot[- ]long(?:,? (?<sizeW>\d+)[- ]foot[- ]wide)? Line/i.exec(strStripped)
++			|| /(?<sizeL>\d+) ?英?尺长(?:[,，、]? ?(?<sizeW>\d+) ?英?尺宽)?的?线[形状]/i.exec(strStripped)
++			|| /长 ?(?<sizeL>\d+) ?英?尺(?:[,，、]?宽 ?(?<sizeW>\d+) ?英?尺)?的?线[形状]/i.exec(strStripped);
+ 		if (mLine) {
+ 			targetInfo.targetTemplateSize = mLine.groups.sizeL.trim();
+ 			targetInfo.targetTemplateWidth = (mLine.groups.sizeW || "").trim();
+@@ -2277,7 +2297,8 @@
+ 		}
+ 
+ 		// "wall up to 100 feet long, 20 feet high, and 5 feet thick"
+-		const mWall = /wall (?:up to )?(?<sizeL>\d+) feet long,? (?<sizeH>\d+) feet high, and (?<sizeW>\d+) feet thick/i.exec(strStripped);
++		const mWall = /wall (?:up to )?(?<sizeL>\d+) feet long,? (?<sizeH>\d+) feet high, and (?<sizeW>\d+) feet thick/i.exec(strStripped)
++			|| /长度?(?:不过|至多)?为? ?(?<sizeL>\d+) ?英?尺[,，、]?高度?(?:不过|至多)?为? ?(?<sizeH>\d+) ?英?尺[,，、]?厚度?(?:不过|至多)?为? ?(?<sizeW>\d+) ?英?尺/i.exec(strStripped);
+ 		if (mWall) {
+ 			targetInfo.targetTemplateSize = mWall.groups.sizeL.trim();
+ 			targetInfo.targetTemplateWidth = mWall.groups.sizeW.trim();

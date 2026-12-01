@@ -1,0 +1,9 @@
+--- a/fvtt/world/import-special-image-preloader.js
++++ b/fvtt/world/import-special-image-preloader.js
+@@ -1,5 +1,5 @@
+ class ImportSpecialImagePreloader extends HandlebarsApplicationMixin$5(ApplicationV2$5) {
+-	static APP_TITLE = "Importer Image Preloader";
++	static APP_TITLE = "导入器图片预载器";
+ 
+ 	constructor () {
+ 		super(

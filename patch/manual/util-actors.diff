@@ -1,0 +1,383 @@
+--- a/fvtt/actor/util-actors.js
++++ b/fvtt/actor/util-actors.js
+@@ -535,6 +535,7 @@
+ 
+ 	static _PROPS_DAMAGE_IMM_VULN_RES = new Set(["immune", "resist", "vulnerable"]);
+ 	static _SET_PHYSICAL_DAMAGE = new Set(["bludgeoning", "piercing", "slashing"]);
++	static _SET_CN_PHYSICAL_DAMAGE = new Set(["钝击", "穿刺", "挥砍"]);
+ 
+ 	static _getActorDamageResImmVulnConditionImm_addDamageTypesOrConditionTypes (
+ 		{ent, validTypesArr, fnRender, prop, allSet, bypassSet, customStack},
+@@ -542,6 +543,8 @@
+ 		if (!ent[prop]) return;
+ 
+ 		ent[prop].forEach(it => {
++			it = Parser.dmgTypeToEn(it);
++			it = Parser.conditionToEn(it);
+ 			if (validTypesArr.includes(it)) {
+ 				allSet.add(it);
+ 				return;
+@@ -551,18 +554,19 @@
+ 				this._PROPS_DAMAGE_IMM_VULN_RES.has(prop)
+ 				&& it[prop]
+ 				&& it[prop] instanceof Array
+-				&& CollectionUtil.setEq(new Set(it[prop]), this._SET_PHYSICAL_DAMAGE)
++				&& CollectionUtil.setEq(new Set(it[prop]), this._SET_CN_PHYSICAL_DAMAGE)
+ 				&& it.note
+ 				&& it.cond
+ 			) {
+-				const mNote = /\bnon[- ]?magical\b.*?(?:\baren't (?<bypass>silvered|adamantine)\b)?$/.exec(it.note);
++				// 非银质武器且非魔法攻击的
++				const mNote = /(?:非(?<bypass>银质|精金).*?且)?非[- ]?魔法/.exec(it.note);
+ 
+ 				if (mNote) {
+ 					bypassSet.add("mgc");
+ 
+ 					switch ((mNote.groups.bypass || "").toLowerCase()) {
+-						case "silvered": bypassSet.add("sil"); break;
+-						case "adamantine": bypassSet.add("ada"); break;
++						case "银质": bypassSet.add("sil"); break;
++						case "精金": bypassSet.add("ada"); break;
+ 					}
+ 
+ 					it[prop].forEach(sub => allSet.add(sub));
+@@ -1323,14 +1327,14 @@
+ 	static async pGetUserCreatePack ({folderType}) {
+ 		const dispPackName = veT`<div class="ve-w-100 ve-italic"></div>`;
+ 		const packLabel = await InputUiUtil.pGetUserString({
+-			title: `Enter New "${folderType}" Compendium Name`,
++			title: `输入新“${folderType}”类型合集包名称`,
+ 			fnIsValid: str => Parser.stringToSlug(str).length,
+ 			elePost: veT`<label class="ve-mb-2 ve-split-v-center ve-muted">
+-					<div class="ve-mr-2 ve-bold ve-no-wrap">Compendium ID:</div>
++					<div class="ve-mr-2 ve-bold ve-no-wrap">合集包 ID:</div>
+ 					${dispPackName}
+ 				</label>`,
+ 			cbPostRender: ({comp, propValue}) => {
+-				const hkId = () => dispPackName.vee.txt(comp._state[propValue] ? (Parser.stringToSlug(comp._state[propValue]) || "(Invalid)") : "\u2014");
++				const hkId = () => dispPackName.vee.txt(comp._state[propValue] ? (Parser.stringToSlug(comp._state[propValue]) || "(不可用)") : "\u2014");
+ 				comp._addHookBase(propValue, hkId);
+ 				hkId();
+ 			},
+@@ -1659,7 +1663,7 @@
+ 					_id,
+ 					type: "ItemGrant",
+ 					level,
+-					name: "Features",
++					name: "特性",
+ 					img: parentEmbeddedDocument.img,
+ 					// region
+ 					// Required (as of dnd5e 1.6.0) to avoid a crash when flipping the Configuration toggle on the
+@@ -2018,7 +2022,7 @@
+ 					.filter(Boolean),
+ 			},
+ 			level,
+-			name: "Saving Throws",
++			name: "豁免检定",
+ 			classRestriction,
+ 			value: savingThrowsChosenFvtt != null
+ 				? {
+@@ -2075,7 +2079,7 @@
+ 					.filter(Boolean),
+ 			},
+ 			level,
+-			name: "Skills",
++			name: "技能",
+ 			classRestriction,
+ 			value: skillsChosenFvtt != null
+ 				? {
+@@ -2146,7 +2150,7 @@
+ 					.filter(Boolean),
+ 			},
+ 			level,
+-			name: "Languages",
++			name: "语言",
+ 			value: languagesChosenFvtt != null
+ 				? {
+ 					chosen: languagesChosenFvtt
+@@ -2220,7 +2224,7 @@
+ 				choices: [],
+ 			},
+ 			level,
+-			name: "Armor Training",
++			name: "护甲受训",
+ 			value: armorProficienciesChosenFvtt != null
+ 				? {
+ 					chosen: armorProficienciesChosenFvtt
+@@ -2290,7 +2294,7 @@
+ 				choices: [],
+ 			},
+ 			level,
+-			name: "Weapon Proficiencies",
++			name: "武器熟练",
+ 			value: weaponProficienciesChosenFvtt != null
+ 				? {
+ 					chosen: weaponProficienciesChosenFvtt
+@@ -2363,7 +2367,7 @@
+ 				choices: [],
+ 			},
+ 			level,
+-			name: "Tool Proficiencies",
++			name: "工具熟练",
+ 			value: toolProficienciesChosenFvtt != null
+ 				? {
+ 					chosen: toolProficienciesChosenFvtt
+@@ -2394,7 +2398,7 @@
+ 				choices: [],
+ 			},
+ 			level,
+-			name: "Damage Resistances",
++			name: "伤害抗性",
+ 			value: resistChosenFvtt != null
+ 				? {
+ 					chosen: resistChosenFvtt
+@@ -2412,7 +2416,7 @@
+ 		return {
+ 			_id: foundry.utils.randomID(),
+ 			type: "ScaleValue",
+-			name: "Max Prepared Spells",
++			name: "准备法术最大数量",
+ 			configuration: {
+ 				type: "number",
+ 				identifier,
+@@ -2805,7 +2809,7 @@
+ 		this._pGetDocumentData_mutOther({entry, opts, state});
+ 
+ 		state.name = state.name.trim().replace(/\s+/g, " ");
+-		if (!state.name) state.name = "(Unnamed)"; // Empty names are invalid in Foundry
++		if (!state.name) state.name = "(未命名)"; // Empty names are invalid in Foundry
+ 
+ 		state.fvttType ||= "feat";
+ 		if (!state.rangeUnits && state.hasRangeData()) state.rangeUnits = "ft";
+@@ -4724,7 +4728,7 @@
+ 	/* -------------------------------------------- */
+ 
+ 	_getRePtDamageTypes () {
+-		return /(?:\b\w+(?:, \w+)*(?:,? or \w+)? )?damage/.source;
++		return /(?:[\u4e00-\u9fa5]+(?:、[\u4e00-\u9fa5]+)*(?:、? ?或 ?[\u4e00-\u9fa5]+)? ?)?伤害/.source || /(?:\b\w+(?:, \w+)*(?:,? or \w+)? )?damage/.source;
+ 	}
+ 
+ 	/**
+@@ -4954,6 +4958,10 @@
+ 		return new RegExp(`(?:(?<dmgFlat${suffix}>\\d+)|\\(?{@(?:dice|damage) (?<diceText1${suffix}>[^|}]+)(?:\\|[^}]+)?}(?:(?:\\s*\\+\\s*| plus )(?:your (?<plusYourModifier${suffix}>spellcasting ability|Strength|Dexterity|Constitution|Intelligence|Wisdom|Charisma) mod(?:ifier)?|(?<plusTheSpellsLevel${suffix}>the spell's level)|your (?<plusYourClassLevel${suffix}>[^ ]+ level)))?(?: (?:plus|and) {@(?:dice|damage) (?<diceText2${suffix}>[^|}]+)(?:\\|[^}]+)?})?\\)?)`).source;
+ 	}
+ 
++	_getCnRePtDamage ({suffix}) {
++		return new RegExp(`(?:(?<dmgFlat${suffix}>\\d+)|[(（]?{@(?:dice|damage) (?<diceText1${suffix}>[^|}]+)(?:\\|[^}]+)?}(?:(?:\\s*\\+\\s*|加上?)(?:你的(?<plusYourModifier${suffix}>施法|力量|敏捷|感知|智慧|魅力|体质)|(?<plusTheSpellsLevel${suffix}>法术环阶))调整值)?(?: (?:外?加上?)?\\s?{@(?:dice|damage) (?<diceText2${suffix}>[^|}]+)(?:\\|[^}]+)?})?[)）]?)`).source;
++	}
++
+ 	_getRePtHealing () {
+ 		return /{@variantrule Hit Points\|XPHB}|Hit Points|HP/.source;
+ 	}
+@@ -4969,14 +4977,14 @@
+ 		// For players:
+ 		//   - "plus your spellcasting ability"
+ 		const ptTypeLeading = new RegExp(
+-			`(?:(?<typesTextLeading>${ptDamageTypes})|(?<healTextLeading>${ptHealingType})) equal to `,
++			`(?:(?:相当于|等同于)(?<typesTextLeading>${ptDamageTypes})|(?<healTextLeading>${ptHealingType}))`,
+ 		).source;
+-		const ptDamageLeading = this._getRePtDamage({suffix: "Leading"});
++		const ptDamageLeading = this._getCnRePtDamage({suffix: "Leading"});
+ 
+ 		const ptTypeTrailing = new RegExp(
+ 			` (?:(?<typesTextTrailing>${ptDamageTypes})|(?<healTextTrailing>${ptHealingType}))`,
+ 		).source;
+-		const ptDamageTrailing = this._getRePtDamage({suffix: "Trailing"});
++		const ptDamageTrailing = this._getCnRePtDamage({suffix: "Trailing"});
+ 
+ 		return new RegExp(
+ 			`(?<leading>${ptTypeLeading}${ptDamageLeading})|(?<trailing>${ptDamageTrailing}${ptTypeTrailing})`,
+@@ -5153,12 +5161,12 @@
+ 
+ 	_getRePtPlusYourMod () {
+ 		return new RegExp(
+-			`(?:(?:\\s*\\+\\s*| plus )your (?:(?:spellcasting ability|${Object.values(Parser.ATB_ABV_TO_FULL).join("|")}) mod(?:ifier)?|[^ ]+ level))?`,
++			`(?:(?:\\s*\\+\\s*| plus |加上?)(?: your |你的)(?:(?:spellcasting ability|${Object.values(Parser.ATB_ABV_TO_FULL).join("|")}|施法(?:能力)?) mod(?:ifier)?|调整值|[^ ]+ level))?`,
+ 		).source;
+ 	}
+ 
+ 	_getRePtHealingType () {
+-		return /{@variantrule Hit Points\|XPHB}|Hit Points|HP/.source;
++		return /{@variantrule Hit Points\|XPHB}|Hit Points|HP|{@variantrule 生命值\|XPHB}|生命值?/.source;
+ 	}
+ 
+ 	/* -------------------------------------------- */
+@@ -5170,8 +5178,11 @@
+ 	 */
+ 	_getReDamageChunks () {
+ 		const ptDiceTag = /(?:damage|dice)/.source;
++		// e.g. {@damage 1d4}
+ 		const ptDice = new RegExp(`{@${ptDiceTag} [^}]+}`).source;
++		// e.g. 闪电或火焰伤害
+ 		const ptDamageTypes = this._getRePtDamageTypes();
++		// e.g. {@variantrule 生命值\|XPHB}|生命值?
+ 		const ptHealingType = this._getRePtHealingType();
+ 		const ptDamageHealingTypes = new RegExp(`(?:${ptDamageTypes}|${ptHealingType})`).source;
+ 		const ptPlusYourMod = this._getRePtPlusYourMod();
+@@ -5180,14 +5191,26 @@
+ 		const rePtLeading = new RegExp(
+ 			`${ptDamageHealingTypes} equal to ${ptDice}${ptPlusYourMod}`,
+ 		).source;
++		// e.g. {@damage 1d4}点?+你的施法调整值的?钝击伤害
++		const cnRePtLeading = new RegExp(
++			`(?:相当于|等同于)?${ptDice}点?${ptPlusYourMod}的?${ptDamageHealingTypes}`
++		).source;
+ 
+ 		// Damage type after damage
+ 		const rePtTailing = new RegExp(
+ 			`${ptDice}${ptPlusYourMod} ${ptDamageHealingTypes}(?:,? (?:plus |and |\\+\\s*)${ptDice} ${ptDamageHealingTypes})*`,
+ 		).source;
+ 
++		const cnRePtTailing = new RegExp(
++			`(?:相当于|等同于)?${ptDice}点?${ptPlusYourMod}的?${ptDamageHealingTypes}\s?(?:[,，]?\s?(?:加上?|\\+\\s*)${ptDice}点?${ptDamageHealingTypes})*`
++		).source;
++		// return new RegExp(
++		// 	`(?<chunkLeading>${rePtLeading})|(?<chunkTrailing>${rePtTailing})`,
++		// 	"gi",
++		// );
++
+ 		return new RegExp(
+-			`(?<chunkLeading>${rePtLeading})|(?<chunkTrailing>${rePtTailing})`,
++			`(?<chunkLeading>(?:${rePtLeading})|(?:${cnRePtLeading}))|(?<chunkTrailing>(?:${rePtTailing})|(?:${cnRePtTailing}))`,
+ 			"gi",
+ 		);
+ 	}
+@@ -5247,7 +5270,7 @@
+ 				const {modName} = m.at(-1);
+ 				const modNameClean = modName.toLowerCase().trim();
+ 
+-				const isSpellcastingAbility = modNameClean === "spellcasting ability";
++				const isSpellcastingAbility = (modNameClean === "spellcasting ability" || modNameClean === "施法属性");
+ 
+ 				return this._getReplacedPt_spellcastingModifier({isSpellcastingAbility, modNameClean});
+ 			})
+@@ -5588,6 +5611,12 @@
+ 					return isFound = true;
+ 				}
+ 
++				const mCnProfBonusSpellcasting = /8\s*[+加]\s*(?:你的熟练加值|pb)\s*[+加]\s*[^.!?]*施法属性/i.exec(strStripped);
++				if (mCnProfBonusSpellcasting) {
++					state.saveDcCalculation = "spellcasting";
++
++					return isFound = true;
++				}
+ 				// "8 + pb + mod"
+ 				const mProfBonus = /8\s*\+\s*(?:your proficiency bonus|pb)\s*\+\s*(?:your )?(?<ptAbility>.*?) modifier/i.exec(strStripped);
+ 				if (mProfBonus) {
+@@ -5606,6 +5635,24 @@
+ 					}
+ 
+ 					// (`saveDcCalculation: null` is "Custom")
++					return isFound = true;
++				}
++
++				const mCnProfBonus = /8\s*[+加]\s*(?:你的熟练加值|pb)\s*[+加]\s*(?:你的)?(?<ptAbility>.*?)(?:调整值|加值)/i.exec(strStripped);
++				if (mCnProfBonus) {
++					const {ptAbility} = mCnProfBonus.groups;
++
++					const customAbilities = [];
++					ptAbility.replace(/(?<abil>力量|敏捷|体质|智力|感知|魅力|str|dex|con|int|wis|cha)(?:调整值|加值)/gi, (...m) => {
++						const {abil} = m.at(-1);
++						customAbilities.push(Parser.attFullToAbv(abil.toLowerCase()));
++					});
++
++					if (customAbilities.length) {
++						state.saveDcCalculation = customAbilities[0]; 
++						return isFound = true;
++					}
++
+ 
+ 					return isFound = true;
+ 				}
+@@ -5616,6 +5663,16 @@
+ 				const mSpellSave = /(?<abil>strength|dexterity|constitution|intelligence|wisdom|charisma|str|dex|con|int|wis|cha) (?:saving throw|save) against your (.*? )spell save DC/i.exec(strStripped);
+ 				if (mSpellSave) {
+ 					state.saveAbility = [mSpellSave.groups.abil.toLowerCase().slice(0, 3)];
++					state.saveDcCalculation = "spellcasting";;
++
++					return isFound = true;
++				}
++
++				const mCnSpellSave = /对抗你的?(?:法术的?豁免|施法) ?DC的(?<abil>力量|敏捷|体质|智力|感知|魅力|str|dex|con|int|wis|cha)的? ?(?:豁免检定|豁免)/i.exec(strStripped)
++					|| /(?<abil>力量|敏捷|体质|智力|感知|魅力|str|dex|con|int|wis|cha) ?(?:豁免检定|豁免)来?对抗你的?(?:法术的?豁免|施法) ?DC/i.exec(strStripped)
++					|| /以(?:法术的?豁免|施法) ?DC.*?(?<abil>力量|敏捷|体质|智力|感知|魅力|str|dex|con|int|wis|cha)的? ?(?:豁免检定|豁免)/i.exec(strStripped);
++				if (mCnSpellSave) {
++					state.saveAbility = [Parser.attFullToAbv(mCnSpellSave.groups.abil.toLowerCase())];
+ 					state.saveDcCalculation = "spellcasting";
+ 
+ 					return isFound = true;
+@@ -5629,6 +5686,14 @@
+ 					return isFound = true;
+ 				}
+ 
++				const mCnClassFeature = /(?<abil>力量|敏捷|体质|智力|感知|魅力|str|dex|con|int|wis|cha)的? ?(?:豁免检定|豁免) ?[(（]DC ?8 ?(?:\+|加上?)你的(?<abilMod>力量|敏捷|体质|智力|感知|魅力|str|dex|con|int|wis|cha)(?:调整值|加值)和熟练加值[)）]/i.exec(strStripped);
++				if (mCnClassFeature) {
++					state.saveAbility = [Parser.attFullToAbv(mCnClassFeature.groups.abil.toLowerCase())];
++					state.saveDcCalculation = Parser.attFullToAbv(mCnClassFeature.groups.abilMod.toLowerCase());
++
++					return isFound = true;
++				}
++
+ 				const mGeneric = /(?:make a|succeed on a) (?<abil>strength|dexterity|constitution|intelligence|wisdom|charisma|str|dex|con|int|wis|cha) (?:saving throw|save)/gi.exec(strStripped);
+ 				if (mGeneric) {
+ 					state.saveAbility = [mGeneric.groups.abil.toLowerCase().slice(0, 3)];
+@@ -5636,6 +5701,14 @@
+ 
+ 					return isFound = true;
+ 				}
++
++				const mCnGeneric = /(?:进行一[次个]|通过一[次个]) ?(?<abil>力量|敏捷|体质|智力|感知|魅力|str|dex|con|int|wis|cha)的? ?(?:豁免检定|豁免)/gi.exec(strStripped);
++				if (mCnGeneric) {
++					state.saveAbility = [Parser.attFullToAbv(mCnGeneric.groups.abil.toLowerCase())];
++					state.saveDcCalculation = "spellcasting";
++
++					return isFound = true;
++				}
+ 			},
+ 		});
+ 
+@@ -6235,13 +6308,14 @@
+ 
+ 	static _RE_PT_DC_TAG = /{@dc (?<dc>[^|}]+)(?:\|[^}]+)?}/.source;
+ 	static _RE_PT_ABILITY = /(?<ability>Strength|Dexterity|Constitution|Intelligence|Wisdom|Charisma|str|dex|con|int|wis|cha)/.source;
++	static _RE_CN_PT_ABILITY = /(?<ability>力量|敏捷|体质|感知|智力|魅力|str|dex|con|int|wis|cha)/.source;
+ 
+ 	static _getReDcText ({isCheck = false} = {}) {
+ 		const ptSuffix = isCheck
+-			? /(?:check|ability check)/.source
+-			: /(?:save|saving throw)/.source;
++			? /(?:check|ability check|检定|属性检定)/.source
++			: /(?:save|saving throw|检定|豁免|豁免检定|豁免掷骰)/.source;
+ 
+-		return new RegExp(`(?:${this._RE_PT_DC_TAG}|DC\\s*(?<dcAlt>\\d+))\\s*${this._RE_PT_ABILITY} ${ptSuffix}`, "i");
++		return new RegExp(`(?:${this._RE_PT_DC_TAG}|DC\\s*(?<dcAlt>\\d+))(?:\\s*${this._RE_PT_ABILITY} ${ptSuffix}|\\s*的?\\s*${this._RE_CN_PT_ABILITY}\\s*${ptSuffix})`, "i");
+ 	}
+ 
+ 	/* ----- */
+@@ -6269,8 +6343,9 @@
+ 		const reDcActSave = new RegExp(`{@actSave (?<abilityAbv>str|dex|con|int|wis|cha)} ${this._RE_PT_DC_TAG}`, "i");
+ 		const reDcText = this._getReDcText();
+ 
+-		const reDcActSaveYourDc = new RegExp(`{@actSave (?<abilityAbv>str|dex|con|int|wis|cha)} DC equals your spell save DC`, "i");
++		const reDcActSaveYourDc = new RegExp(`{@actSave (?<abilityAbv>str|dex|con|int|wis|cha)}(?: DC equals your spell save DC| ?DC ?等同?于你的法术豁免 ?DC)`, "i");
+ 		const reDcTextYourDc = new RegExp(`${this._RE_PT_ABILITY} saving throw against your spell save DC`, "i");
++		const reCnDcTextYourDc = new RegExp(`对抗你的?法术豁免 ?DC ?的${this._RE_CN_PT_ABILITY}豁免`, "i");
+ 
+ 		// Use the first as the save DC info found
+ 		UtilWalker.WALKER_READONLY_GENERIC_BOR.walk(entries, {string: str => {
+@@ -6303,6 +6378,15 @@
+ 					dcFormula: `@${SharedConsts.MODULE_ID_FAKE}.userchar.spellSaveDc`,
+ 				});
+ 			}
++
++			const mCnYourDc = reCnDcTextYourDc.exec(str);
++			if (mCnYourDc) {
++				return out = this._getAsSavingThrowData({
++					ability: Parser.attFullToAbv(mCnYourDc.groups.ability.toLowerCase()),
++					dcCalculation: SAVE_DC_CALCULATION_CUSTOM_FORMULA,
++					dcFormula: `@${SharedConsts.MODULE_ID_FAKE}.userchar.spellSaveDc`,
++				});
++			}
+ 		}});
+ 
+ 		if (!out) return {isFoundParse: false};

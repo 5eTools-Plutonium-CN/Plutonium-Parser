@@ -1,0 +1,78 @@
+--- a/fvtt/importer/importer-vehicle-object.js
++++ b/fvtt/importer/importer-vehicle-object.js
+@@ -781,9 +781,9 @@
+ 
+ 			const coverTypeClean = coverType.toLowerCase().trim();
+ 			switch (coverTypeClean) {
+-				case "half cover": return 0.5;
+-				case "three-quarters cover": return 0.75;
+-				case "total cover": return 1;
++				case "half cover": case "半掩护": return 0.5;
++				case "three-quarters cover": case "四分之三掩护": return 0.75;
++				case "total cover": case "全掩护": return 1;
+ 				default: throw new Error(`Unknown cover type "${coverTypeClean}"`);
+ 			}
+ 		}
+@@ -1245,7 +1245,7 @@
+ 
+ 	_gameProp = "actors";
+ 	_configGroup = "importObject";
+-	_defaultFolderPath = ["Objects"];
++	_defaultFolderPath = ["物件"];
+ 	_pFnGetFluff = Renderer.object.pGetFluff.bind(Renderer.object);
+ 	static _DataConverter = DataConverterObject;
+ 
+@@ -1471,7 +1471,7 @@
+ 
+ 	_gameProp = "actors";
+ 	_configGroup = "importVehicle";
+-	_defaultFolderPath = ["Vehicles"];
++	_defaultFolderPath = ["载具"];
+ 	_pFnGetFluff = Renderer.vehicle.pGetFluff.bind(Renderer.vehicle);
+ 	_ClsCustomizer = ImportCustomizerVehicle;
+ 	static _DataConverter = DataConverterVehicle;
+@@ -1997,7 +1997,7 @@
+ 	static get DEFAULT_OPTIONS () { return this._getDefaultOptions(); }
+ 
+ 	static get ID () { return "vehicles"; }
+-	static get DISPLAY_NAME_TYPE_PLURAL () { return "Vehicles"; }
++	static get DISPLAY_NAME_TYPE_PLURAL () { return "载具"; }
+ 	static get PROPS () { return ["vehicle"]; }
+ 
+ 	static _ = ImplementationRegistryImportList.get().register(this);
+@@ -2026,7 +2026,7 @@
+ 			buttonsAdditional: [
+ 				{
+ 					name: "btn-run-mods",
+-					text: "Customize and Import...",
++					text: "修改并导入...",
+ 				},
+ 			],
+ 		};
+@@ -2045,7 +2045,7 @@
+ 
+ 	_gameProp = "items";
+ 	_configGroup = "importVehicleUpgrade";
+-	_defaultFolderPath = ["Vehicles Upgrades"];
++	_defaultFolderPath = ["载具升级"];
+ 	_pFnGetFluff = Renderer.vehicle.pGetFluff.bind(Renderer.vehicle);
+ 	static _DataConverter = DataConverterVehicleUpgrade;
+ }
+@@ -2059,7 +2059,7 @@
+ 	static get DEFAULT_OPTIONS () { return this._getDefaultOptions(); }
+ 
+ 	static get ID () { return "vehicle-upgrades"; }
+-	static get DISPLAY_NAME_TYPE_PLURAL () { return "Vehicle Upgrades"; }
++	static get DISPLAY_NAME_TYPE_PLURAL () { return "载具升级"; }
+ 	static get PROPS () { return ["vehicleUpgrade"]; }
+ 
+ 	static _ = ImplementationRegistryImportList.get().register(this);
+@@ -2115,7 +2115,7 @@
+ 	static get DEFAULT_OPTIONS () { return this._getDefaultOptions(); }
+ 
+ 	static get ID () { return "objects"; }
+-	static get DISPLAY_NAME_TYPE_PLURAL () { return "Objects"; }
++	static get DISPLAY_NAME_TYPE_PLURAL () { return "物件"; }
+ 	static get PROPS () { return ["object"]; }
+ 
+ 	static _ = ImplementationRegistryImportList.get().register(this);

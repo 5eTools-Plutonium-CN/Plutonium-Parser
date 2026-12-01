@@ -1,0 +1,20 @@
+--- a/fvtt/importer/importer-character.js
++++ b/fvtt/importer/importer-character.js
+@@ -391,7 +391,7 @@
+ 		this._lastMeta = null;
+ 	}
+ 
+-	get modalTitle () { return "Ability Score Increase"; }
++	get modalTitle () { return "属性值提升"; }
+ 
+ 	render (wrp) {
+ 		let stgSelGroup = null;
+@@ -450,7 +450,7 @@
+ 			},
+ 		);
+ 
+-		stgGroup.vee.appends(`<div class="ve-mb-1">Choose ${Parser.numberToText(count)} ability score${count === 1 ? "" : "s"} to increase by ${amount}:</div>`);
++		stgGroup.vee.appends(`<div class="ve-mb-1">选择${Parser.numberToText(count)}项属性提升${amount}点:</div>`);
+ 		this._lastMeta.ele.vee.addClass("ve-no-shrink").vee.appendTo(stgGroup);
+ 	}
+ 

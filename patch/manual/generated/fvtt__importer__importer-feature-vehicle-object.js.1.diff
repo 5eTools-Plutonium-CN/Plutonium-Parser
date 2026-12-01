@@ -1,0 +1,29 @@
+--- a/fvtt/importer/importer-feature-vehicle-object.js
++++ b/fvtt/importer/importer-feature-vehicle-object.js
+@@ -56,7 +56,7 @@
+ class ImporterObjectFeature extends ImporterCharacter {
+ 	_gameProp = "items";
+ 	_configGroup = "importObjectFeature";
+-	_defaultFolderPath = ["Object Features"];
++	_defaultFolderPath = ["物件特性"];
+ 	static _DataConverter = DataConverterObjectFeature;
+ 
+ 	async _pImportEntry_pImportToActor (ent, importOpts, dataOpts) {
+@@ -110,7 +110,7 @@
+ class ImporterTrapFeature extends ImporterCharacter {
+ 	_gameProp = "items";
+ 	_configGroup = "importTrapFeature";
+-	_defaultFolderPath = ["Trap Features"];
++	_defaultFolderPath = ["陷阱特性"];
+ 	static _DataConverter = DataConverterTrapFeature;
+ 
+ 	async _pImportEntry_pImportToActor (ent, importOpts, dataOpts) {
+@@ -363,7 +363,7 @@
+ class ImporterVehicleFeature extends ImporterCharacter {
+ 	_gameProp = "items";
+ 	_configGroup = "importVehicleUpgrade"; // Share a config group with the similar "upgrades"
+-	_defaultFolderPath = ["Vehicle Features"];
++	_defaultFolderPath = ["载具特性"];
+ 	static _DataConverter = DataConverterVehicleFeature;
+ 
+ 	async _pImportEntry_pImportToActor (ent, importOpts, dataOpts) {

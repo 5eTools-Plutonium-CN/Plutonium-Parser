@@ -7,7 +7,7 @@ const zlib = require('zlib');
 const { execSync } = require('child_process');
 
 // 常量定义
-const MODULE_JSON_URL = "https://raw.githubusercontent.com/TheGiddyLimit/plutonium-next/master/module.json";
+const MODULE_JSON_URL = "https://github.com/TheGiddyLimit/plutonium-next/releases/download/v2.20.5/module-foundry14.json";
 const PROXY_URL = "https://gh-proxy.org";
 
 /**

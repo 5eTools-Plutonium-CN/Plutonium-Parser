@@ -28,7 +28,7 @@
     "bundle": "import './5et/utils-changelog.js'"
   },
   {
-    "line": "globalThis.Renderer = function () {",
+    "line": "globalThis.Renderer = class {",
     "mode": "5et",
     "file": "5et/render.js",
     "rewrite": true,
@@ -42,7 +42,7 @@
     "bundle": "import './5et/render-dice.js'"
   },
   {
-    "line": "let RendererMarkdown$1 = class RendererMarkdown {",
+    "line": "let RendererMarkdown$1 = class RendererMarkdown extends Renderer {",
     "mode": "5et",
     "file": "5et/render-markdown.js",
     "rewrite": true,
@@ -82,6 +82,13 @@
     "file": "5et/filter-classes.js",
     "rewrite": true,
     "bundle": "import './5et/filter-classes.js'"
+  },
+  {
+    "line": "class DataLoaderConst {",
+    "mode": "5et",
+    "file": "5et/utils-dataloader.js",
+    "rewrite": true,
+    "bundle": "import './5et/utils-dataloader.js'"
   },
   {
     "line": "class PageFilterClassesRaw extends PageFilterClassesBase {",
@@ -266,7 +273,7 @@
     "bundle": "import './5et/filter-vehicles.js'"
   },
   {
-    "line": "class ListHelpers {",
+    "line": "class _ListHelpers {",
     "mode": "5et",
     "file": "5et/list2.js",
     "rewrite": true,
@@ -306,13 +313,6 @@
     "file": "5et/utils-config.js",
     "rewrite": true,
     "bundle": "import './5et/utils-config.js';"
-  },
-  {
-    "line": "class _DataLoaderConst {",
-    "mode": "5et",
-    "file": "5et/utils-dataloader.js",
-    "rewrite": true,
-    "bundle": "import './5et/utils-dataloader.js'"
   },
   {
     "line": "class SharedConsts {",
@@ -413,7 +413,7 @@
     "bundle": ""
   },
   {
-    "line": "class AppTaskRunner extends HandlebarsApplicationMixin$l(ApplicationV2$l) {",
+    "line": "class AppTaskRunner extends HandlebarsApplicationMixin$n(ApplicationV2$n) {",
     "mode": "fvtt",
     "file": "fvtt/base/app-task-runner.js",
     "rewrite": true,
@@ -427,7 +427,7 @@
     "bundle": ""
   },
   {
-    "line": "class ImportList extends MixinHidableApplication(HandlebarsApplicationMixin$k(ApplicationV2$k)) {",
+    "line": "class ImportList extends MixinHidableApplication(HandlebarsApplicationMixin$m(ApplicationV2$m)) {",
     "mode": "fvtt",
     "file": "fvtt/base/import-list-base.js",
     "rewrite": true,
@@ -700,25 +700,235 @@
     "bundle": ""
   },
   {
-    "line": "const TOOLTIP_NOTHING = `Failed to generate a result! This is normally due to all potential matches being filtered out. You may want to adjust your filters to be more permissive.`;",
+    "line": "const BUDGET_MODE_XP = \"xp\";",
     "mode": "5et",
-    "file": "5et/lootgen/lootgen-output.js",
+    "file": "5et/encounterbuilder/consts/encounterbuilder-consts.js",
     "rewrite": true,
-    "bundle": "import {\n\tLootGenOutput,\n\tLootGenOutputGemsArtObjects,\n\tLootGenOutputDragonMundaneItems,\n\tLootGenOutputMagicItems,\n} from './5et/lootgen/lootgen-output.js';"
+    "bundle": ""
   },
   {
-    "line": "class LootGenRender {",
+    "line": "class EncounterBuilderCacheBase {",
     "mode": "5et",
-    "file": "5et/lootgen/lootgen-render.js",
+    "file": "5et/encounterbuilder/cache/encounterbuilder-cache-base.js",
     "rewrite": true,
-    "bundle": "import {LootGenRender} from './5et/lootgen/lootgen-render.js';"
+    "bundle": "import {EncounterBuilderCacheGeneric} from './5et/encounterbuilder/cache/encounterbuilder-cache-base.js'"
   },
   {
-    "line": "class LootGenUi extends BaseComponent {",
+    "line": "class EncounterBuilderCreatureGroupRegistry {",
     "mode": "5et",
-    "file": "5et/lootgen/lootgen-ui.js",
+    "file": "5et/encounterbuilder/encounterbuilder-models-creaturegroup.js",
     "rewrite": true,
-    "bundle": "import {LootGenUi} from './5et/lootgen/lootgen-ui.js';"
+    "bundle": "import {EncounterBuilderCreatureGroupBase, EncounterBuilderCreatureGroupEntityCreature, EncounterBuilderCreatureGroupRegistry} from './5et/encounterbuilder/encounterbuilder-models-creaturegroup.js'"
+  },
+  {
+    "line": "class EncounterBuilderSpendInfo {",
+    "mode": "5et",
+    "file": "5et/encounterbuilder/encounterbuilder-models-other.js",
+    "rewrite": true,
+    "bundle": "import {EncounterPartyPlayerMeta} from './5et/encounterbuilder/encounterbuilder-models-other.js'"
+  },
+  {
+    "line": "class EncounterBuilderComponent extends BaseComponent {",
+    "mode": "5et",
+    "file": "5et/encounterbuilder/encounterbuilder-component.js",
+    "rewrite": true,
+    "bundle": "import {EncounterBuilderComponent} from './5et/encounterbuilder/encounterbuilder-component.js'"
+  },
+  {
+    "line": "class EncounterBuilderRandomizerBase {",
+    "mode": "5et",
+    "file": "5et/encounterbuilder/randomizer/encounterbuilder-randomizer-base.js",
+    "rewrite": true,
+    "bundle": ""
+  },
+  {
+    "line": "class CreatureSlot {",
+    "mode": "5et",
+    "file": "5et/encounterbuilder/templater/encounterbuilder-templater-models.js",
+    "rewrite": true,
+    "bundle": ""
+  },
+  {
+    "line": "class _EncounterSizeInfo {",
+    "mode": "5et",
+    "file": "5et/encounterbuilder/templater/encounterbuilder-templater-sizer.js",
+    "rewrite": true,
+    "bundle": ""
+  },
+  {
+    "line": "class _CategorizedCreatureSlotBundles {",
+    "mode": "5et",
+    "file": "5et/encounterbuilder/templater/encounterbuilder-templater-base.js",
+    "rewrite": true,
+    "bundle": ""
+  },
+  {
+    "line": "class EncounterBuilderTemplaterRandom extends EncounterBuilderTemplaterBase {",
+    "mode": "5et",
+    "file": "5et/encounterbuilder/templater/encounterbuilder-templater-random.js",
+    "rewrite": true,
+    "bundle": ""
+  },
+  {
+    "line": "class _ResolvedEncounterShape {",
+    "mode": "5et",
+    "file": "5et/encounterbuilder/templater/encounterbuilder-templater-templated.js",
+    "rewrite": true,
+    "bundle": ""
+  },
+  {
+    "line": "const ENCOUNTER_SHAPE_RANDOM_NAME = \"Random\";",
+    "mode": "5et",
+    "file": "5et/encounterbuilder/encounterbuilder-consts.js",
+    "rewrite": true,
+    "bundle": ""
+  },
+  {
+    "line": "class EncounterBuilderRandomizerTemplated extends EncounterBuilderRandomizerBase {",
+    "mode": "5et",
+    "file": "5et/encounterbuilder/randomizer/encounterbuilder-randomizer-templated.js",
+    "rewrite": true,
+    "bundle": ""
+  },
+  {
+    "line": "class EncounterBuilderAdjusterBase {",
+    "mode": "5et",
+    "file": "5et/encounterbuilder/adjuster/encounterbuilder-adjuster-base.js",
+    "rewrite": true,
+    "bundle": ""
+  },
+  {
+    "line": "class EncounterBuilderTemplaterSeeded extends EncounterBuilderTemplaterBase {",
+    "mode": "5et",
+    "file": "5et/encounterbuilder/templater/encounterbuilder-templater-seeded.js",
+    "rewrite": true,
+    "bundle": ""
+  },
+  {
+    "line": "class EncounterbuilderAdjusterTemplated extends EncounterBuilderAdjusterBase {",
+    "mode": "5et",
+    "file": "5et/encounterbuilder/adjuster/encounterbuilder-adjuster-slots.js",
+    "rewrite": true,
+    "bundle": ""
+  },
+  {
+    "line": "class EncounterBuilderTtkBase {",
+    "mode": "5et",
+    "file": "5et/encounterbuilder/ttk/encounterbuilder-ttk-base.js",
+    "rewrite": true,
+    "bundle": ""
+  },
+  {
+    "line": "const _APPROX_OUTPUT_FIGHTER_CHAMPION = [",
+    "mode": "5et",
+    "file": "5et/encounterbuilder/ttk/encounterbuilder-ttk-classic.js",
+    "rewrite": true,
+    "bundle": ""
+  },
+  {
+    "line": "const _APPROX_OUTPUT_FIGHTER_PSI_WARRIOR = [",
+    "mode": "5et",
+    "file": "5et/encounterbuilder/ttk/encounterbuilder-ttk-one.js",
+    "rewrite": true,
+    "bundle": ""
+  },
+  {
+    "line": "class TierHtmlProviderBase {",
+    "mode": "5et",
+    "file": "5et/encounterbuilder/rules/encounterbuilder-rules-base.js",
+    "rewrite": true,
+    "bundle": ""
+  },
+  {
+    "line": "class EncounterPartyMetaUtils {",
+    "mode": "5et",
+    "file": "5et/encounterbuilder/partymeta/encounter-partymeta-base.js",
+    "rewrite": true,
+    "bundle": ""
+  },
+  {
+    "line": "const TIER_TRIVIAL = \"trivial\";",
+    "mode": "5et",
+    "file": "5et/encounterbuilder/consts/encounterbuilder-consts-classic.js",
+    "rewrite": true,
+    "bundle": ""
+  },
+  {
+    "line": "class EncounterPartyMetaClassic extends EncounterPartyMetaBase {",
+    "mode": "5et",
+    "file": "5et/encounterbuilder/partymeta/encounter-partymeta-classic.js",
+    "rewrite": true,
+    "bundle": ""
+  },
+  {
+    "line": "class EncounterbuilderUiThermometer extends BaseComponent {",
+    "mode": "5et",
+    "file": "5et/encounterbuilder/encounterbuilder-ui-thermometer.js",
+    "rewrite": true,
+    "bundle": ""
+  },
+  {
+    "line": "class _TierHtmlProviderClassic extends TierHtmlProviderBase {",
+    "mode": "5et",
+    "file": "5et/encounterbuilder/rules/encounterbuilder-rules-classic.js",
+    "rewrite": true,
+    "bundle": "import {EncounterBuilderRulesClassic} from './5et/encounterbuilder/rules/encounterbuilder-rules-classic.js'"
+  },
+  {
+    "line": "const TIER_LOW = \"low\";",
+    "mode": "5et",
+    "file": "5et/encounterbuilder/consts/encounterbuilder-consts-one.js",
+    "rewrite": true,
+    "bundle": ""
+  },
+  {
+    "line": "class EncounterPartyMetaOne extends EncounterPartyMetaBase {",
+    "mode": "5et",
+    "file": "5et/encounterbuilder/partymeta/encounter-partymeta-one.js",
+    "rewrite": true,
+    "bundle": ""
+  },
+  {
+    "line": "class _TierHtmlProviderOne extends TierHtmlProviderBase {",
+    "mode": "5et",
+    "file": "5et/encounterbuilder/rules/encounterbuilder-rules-one.js",
+    "rewrite": true,
+    "bundle": "import {EncounterBuilderRulesOne} from './5et/encounterbuilder/rules/encounterbuilder-rules-one.js'"
+  },
+  {
+    "line": "const TIER_EASY = \"easy\";",
+    "mode": "5et",
+    "file": "5et/encounterbuilder/consts/encounterbuilder-consts-mcdmfleemortals.js",
+    "rewrite": true,
+    "bundle": ""
+  },
+  {
+    "line": "class EncounterPartyMetaMcdmFleeMortals extends EncounterPartyMetaBase {",
+    "mode": "5et",
+    "file": "5et/encounterbuilder/partymeta/encounter-partymeta-mcdmfleemortals.js",
+    "rewrite": true,
+    "bundle": ""
+  },
+  {
+    "line": "class _TierHtmlProviderMcdmFleeMortals extends TierHtmlProviderBase {",
+    "mode": "5et",
+    "file": "5et/encounterbuilder/rules/encounterbuilder-rules-mcdmfleemortals.js",
+    "rewrite": true,
+    "bundle": "import {EncounterBuilderRulesMcdmFleeMortals} from './5et/encounterbuilder/rules/encounterbuilder-rules-mcdmfleemortals.js'"
+  },
+  {
+    "line": "class EncounterBuilderShapesLookup {",
+    "mode": "5et",
+    "file": "5et/encounterbuilder/encounterbuilder-shapeslookup.js",
+    "rewrite": true,
+    "bundle": "import {EncounterBuilderShapesLookup} from './5et/encounterbuilder/encounterbuilder-shapeslookup.js'"
+  },
+  {
+    "line": "class WrappedRenderer {",
+    "mode": "5et",
+    "file": "5et/render-wrapped.js",
+    "rewrite": true,
+    "bundle": "import {WrappedRenderer} from './5et/render-wrapped.js'"
   },
   {
     "line": "class UtilImporter {",
@@ -735,6 +945,83 @@
     "bundle": ""
   },
   {
+    "line": "class UtilRendererWrapped {",
+    "mode": "fvtt",
+    "file": "fvtt/core/util-renderer-wrapped.js",
+    "rewrite": true,
+    "bundle": ""
+  },
+  {
+    "line": "class EncounterBuilderPartyBase extends BaseComponent {",
+    "mode": "5et",
+    "file": "5et/encounterbuilder/party/encounterbuilder-party-base.js",
+    "rewrite": true,
+    "bundle": "import {EncounterBuilderPartyBase} from './5et/encounterbuilder/party/encounterbuilder-party-base.js';"
+  },
+  {
+    "line": "class EncounterBuilderRenderableCollectionPlayersSimple extends RenderableCollectionGenericRows {",
+    "mode": "5et",
+    "file": "5et/encounterbuilder/encounterbuilder-playerssimple.js",
+    "rewrite": true,
+    "bundle": ""
+  },
+  {
+    "line": "class EncounterBuilderPartyCustom extends EncounterBuilderPartyBase {",
+    "mode": "5et",
+    "file": "5et/encounterbuilder/party/encounterbuilder-party-custom.js",
+    "rewrite": true,
+    "bundle": "import {EncounterBuilderPartyCustom} from './5et/encounterbuilder/party/encounterbuilder-party-custom.js'"
+  },
+  {
+    "line": "class EncounterBuilderPartyFvtt extends EncounterBuilderPartyBase {",
+    "mode": "fvtt",
+    "file": "fvtt/encounterbuilder/encounterbuilder-party-fvtt.js",
+    "rewrite": true,
+    "bundle": ""
+  },
+  {
+    "line": "class RenderableCollectionViewerCreatures extends RenderableCollectionGenericRows {",
+    "mode": "5et",
+    "file": "5et/encounterbuilder/encounterbuilder-ui-creatures.js",
+    "rewrite": true,
+    "bundle": ""
+  },
+  {
+    "line": "class _RenderableCollectionCustomShapeGroups extends RenderableCollectionGenericRows {",
+    "mode": "5et",
+    "file": "5et/encounterbuilder/encounterbuilder-ui.js",
+    "rewrite": true,
+    "bundle": "import {EncounterBuilderUi} from './5et/encounterbuilder/encounterbuilder-ui.js'"
+  },
+  {
+    "line": "class EncounterGeneratorUtils {",
+    "mode": "fvtt",
+    "file": "fvtt/encounterbuilder/encounter-generator-utils.js",
+    "rewrite": true,
+    "bundle": ""
+  },
+  {
+    "line": "class _EncounterBuilderUiFvttUtils {",
+    "mode": "fvtt",
+    "file": "fvtt/encounterbuilder/encounterbuilder-ui-fvtt.js",
+    "rewrite": true,
+    "bundle": ""
+  },
+  {
+    "line": "const TOOLTIP_NOTHING = `Failed to generate a result! This is normally due to all potential matches being filtered out. You may want to adjust your filters to be more permissive.`;",
+    "mode": "5et",
+    "file": "5et/lootgen/lootgen-output.js",
+    "rewrite": true,
+    "bundle": "import {\n\tLootGenOutput,\n\tLootGenOutputGemsArtObjects,\n\tLootGenOutputDragonMundaneItems,\n\tLootGenOutputMagicItems,\n} from './5et/lootgen/lootgen-output.js';"
+  },
+  {
+    "line": "class LootGenUi extends BaseComponent {",
+    "mode": "5et",
+    "file": "5et/lootgen/lootgen-ui.js",
+    "rewrite": true,
+    "bundle": "import {LootGenUi} from './5et/lootgen/lootgen-ui.js';"
+  },
+  {
     "line": "class LootGenUiFvtt extends LootGenUi {",
     "mode": "fvtt",
     "file": "fvtt/lootgen/lootgen-ui-fvtt.js",
@@ -742,7 +1029,7 @@
     "bundle": ""
   },
   {
-    "line": "class WorldDataSourceSelector extends HandlebarsApplicationMixin$7(ApplicationV2$7) {",
+    "line": "class WorldDataSourceSelector extends HandlebarsApplicationMixin$8(ApplicationV2$8) {",
     "mode": "fvtt",
     "file": "fvtt/world/world-data-source-selector.js",
     "rewrite": true,
@@ -763,7 +1050,7 @@
     "bundle": ""
   },
   {
-    "line": "class ImportSpecialImagePreloader extends HandlebarsApplicationMixin$4(ApplicationV2$4) {",
+    "line": "class ImportSpecialImagePreloader extends HandlebarsApplicationMixin$5(ApplicationV2$5) {",
     "mode": "fvtt",
     "file": "fvtt/world/import-special-image-preloader.js",
     "rewrite": true,
@@ -913,6 +1200,13 @@
     "line": "class ImportExplodableActorEntryObjectFeature extends ImportExplodableActorEntry {",
     "mode": "fvtt",
     "file": "fvtt/importer/importer-feature-vehicle-object.js",
+    "rewrite": true,
+    "bundle": ""
+  },
+  {
+    "line": "class FolderPathBuilderRowBase extends BaseComponent {",
+    "mode": "fvtt",
+    "file": "fvtt/folder-path-builder.js",
     "rewrite": true,
     "bundle": ""
   }

@@ -1,0 +1,3089 @@
+--- a/fvtt/core/config-consts.js
++++ b/fvtt/core/config-consts.js
+@@ -81,8 +81,8 @@
+ 	static _template_getImporterToggles () {
+ 		return {
+ 			hiddenImporterIds: {
+-				name: "Hidden Importers",
+-				help: `Importers which should not be shown in the Import Wizard UI.`,
++				name: "隐藏的导入器",
++				help: `导入向导UI面板中隐藏的导入器。`,
+ 				default: {
+ 					"background-features": true,
+ 					"race-and-subrace-features": true,
+@@ -139,14 +139,14 @@
+ 	static _template_getTokenSettings ({actorType}) {
+ 		return {
+ 			tokenNameDisplay: {
+-				name: "Token Name Display Mode",
+-				help: `The default Display Name mode for imported tokens.`,
++				name: "Token名字显示模式",
++				help: `导入的Token名字的显示模式。The default Display Name mode for imported tokens.`,
+ 				default: 20,
+ 				type: "enum",
+ 				values: [
+ 					{
+ 						value: ConfigConsts.C_USE_GAME_DEFAULT,
+-						name: "Use game setting",
++						name: "使用游戏设置",
+ 					},
+ 					...Object.entries({...CONST.TOKEN_DISPLAY_MODES})
+ 						.sort(([, vA], [, vB]) => SortUtil.ascSort(vA, vB))
+@@ -205,7 +205,7 @@
+ 				values: [
+ 					{
+ 						value: ConfigConsts.C_USE_GAME_DEFAULT,
+-						name: "Use game setting",
++						name: "使用游戏设置",
+ 					},
+ 					...Object.entries(CONST.TOKEN_DISPOSITIONS)
+ 						.sort(([, vA], [, vB]) => SortUtil.ascSort(vA, vB))
+@@ -217,86 +217,86 @@
+ 				],
+ 			},
+ 			tokenLockRotation: {
+-				name: "Token Lock Rotation",
+-				help: `The default Lock Rotation mode for imported tokens.`,
++				name: "锁定Token旋转",
++				help: `导入的Token是否默认锁定旋转。The default Lock Rotation mode for imported tokens.`,
+ 				default: ConfigConsts.C_USE_PLUT_VALUE,
+ 				type: "enum",
+ 				values: [
+ 					{
+ 						value: ConfigConsts.C_USE_GAME_DEFAULT,
+-						name: "Use game setting",
++						name: "使用游戏设置",
+ 					},
+ 					{
+ 						value: ConfigConsts.C_USE_PLUT_VALUE,
+-						name: "Allow importer to set",
++						name: "在导入器中设置",
+ 					},
+ 				],
+ 			},
+ 			tokenIsAddVision: {
+-				name: "Enable Token Vision",
+-				help: `Enable vision for tokens.`,
++				name: "启用Token视野",
++				help: `是否启用Token视野。Enable vision for tokens.`,
+ 				default: ConfigConsts.C_BOOL_ENABLED,
+ 				type: "enum",
+ 				values: [
+ 					{
+ 						value: ConfigConsts.C_USE_GAME_DEFAULT,
+-						name: "Use game setting",
++						name: "使用游戏设置",
+ 					},
+ 					{
+ 						value: ConfigConsts.C_BOOL_DISABLED,
+-						name: "Disabled",
++						name: "禁用",
+ 					},
+ 					{
+ 						value: ConfigConsts.C_BOOL_ENABLED,
+-						name: "Enabled",
++						name: "启用",
+ 					},
+ 				],
+ 			},
+ 			tokenSightRange: {
+-				name: "Token Vision Range",
+-				help: `How token Vision Range should be set.`,
++				name: "Token视觉范围",
++				help: `如何设置Token的视觉范围。How token Vision Range should be set.`,
+ 				default: ConfigConsts.C_USE_PLUT_VALUE,
+ 				type: "enum",
+ 				values: [
+ 					{
+ 						value: ConfigConsts.C_USE_GAME_DEFAULT,
+-						name: "Use game setting",
++						name: "使用游戏设置",
+ 					},
+ 					{
+ 						value: ConfigConsts.C_USE_PLUT_VALUE,
+-						name: "Allow importer to set",
++						name: "在导入器中设置",
+ 					},
+ 				],
+ 			},
+ 			tokenSightVisionMode: {
+-				name: "Token Vision Mode",
+-				help: `How token Vision Mode should be set.`,
++				name: "Token视觉模式",
++				help: `如何设置Token的视觉模式。How token Vision Mode should be set.`,
+ 				default: ConfigConsts.C_USE_PLUT_VALUE,
+ 				type: "enum",
+ 				values: [
+ 					{
+ 						value: ConfigConsts.C_USE_GAME_DEFAULT,
+-						name: "Use game setting",
++						name: "使用游戏设置",
+ 					},
+ 					{
+ 						value: ConfigConsts.C_USE_PLUT_VALUE,
+-						name: "Allow importer to set",
++						name: "在导入器中设置",
+ 					},
+ 				],
+ 			},
+ 			tokenSightAngle: {
+-				name: "Token Sight Angle",
+-				help: `How token Sight Angle (Degrees) should be set.`,
++				name: "Token视野角度",
++				help: `如何设置Token的视野角度。How token Sight Angle (Degrees) should be set.`,
+ 				default: ConfigConsts.C_USE_PLUT_VALUE,
+ 				type: "enum",
+ 				values: [
+ 					{
+ 						value: ConfigConsts.C_USE_GAME_DEFAULT,
+-						name: "Use game setting",
++						name: "使用游戏设置",
+ 					},
+ 					{
+ 						value: ConfigConsts.C_USE_PLUT_VALUE,
+-						name: "Allow importer to set",
++						name: "在导入器中设置",
+ 					},
+ 				],
+ 			},
+@@ -308,11 +308,11 @@
+ 				values: [
+ 					{
+ 						value: ConfigConsts.C_USE_GAME_DEFAULT,
+-						name: "Use game setting",
++						name: "使用游戏设置",
+ 					},
+ 					{
+ 						value: ConfigConsts.C_USE_PLUT_VALUE,
+-						name: "Allow importer to set",
++						name: "在导入器中设置",
+ 					},
+ 				],
+ 			},
+@@ -324,155 +324,155 @@
+ 				values: [
+ 					{
+ 						value: ConfigConsts.C_USE_GAME_DEFAULT,
+-						name: "Use game setting",
++						name: "使用游戏设置",
+ 					},
+ 					{
+ 						value: ConfigConsts.C_USE_PLUT_VALUE,
+-						name: "Allow importer to set",
++						name: "在导入器中设置",
+ 					},
+ 				],
+ 			},
+ 			tokenDimLight: {
+-				name: "Token Dim Light Radius",
+-				help: `How token Dim Light Radius (Distance) should be set.`,
++				name: "Token微弱光照半径",
++				help: `如何设置Token的微弱光照半径（距离）。How token Dim Light Radius (Distance) should be set.`,
+ 				default: ConfigConsts.C_USE_PLUT_VALUE,
+ 				type: "enum",
+ 				values: [
+ 					{
+ 						value: ConfigConsts.C_USE_GAME_DEFAULT,
+-						name: "Use game setting",
++						name: "使用游戏设置",
+ 					},
+ 					{
+ 						value: ConfigConsts.C_USE_PLUT_VALUE,
+-						name: "Allow importer to set",
++						name: "在导入器中设置",
+ 					},
+ 				],
+ 			},
+ 			tokenBrightLight: {
+-				name: "Token Bright Light Radius",
+-				help: `How token Bright Light Radius (Distance) should be set.`,
++				name: "Token明亮光照半径",
++				help: `如何设置Token的明亮光照半径（距离）。How token Bright Light Radius (Distance) should be set.`,
+ 				default: ConfigConsts.C_USE_PLUT_VALUE,
+ 				type: "enum",
+ 				values: [
+ 					{
+ 						value: ConfigConsts.C_USE_GAME_DEFAULT,
+-						name: "Use game setting",
++						name: "使用游戏设置",
+ 					},
+ 					{
+ 						value: ConfigConsts.C_USE_PLUT_VALUE,
+-						name: "Allow importer to set",
++						name: "在导入器中设置",
+ 					},
+ 				],
+ 			},
+ 			tokenLightAngle: {
+-				name: "Token Light Emission Angle",
+-				help: `How token Light Emission (Angle) should be set.`,
++				name: "Token发光角度",
++				help: `如何设置Token发光角度。How token Light Emission (Angle) should be set.`,
+ 				default: ConfigConsts.C_USE_PLUT_VALUE,
+ 				type: "enum",
+ 				values: [
+ 					{
+ 						value: ConfigConsts.C_USE_GAME_DEFAULT,
+-						name: "Use game setting",
++						name: "使用游戏设置",
+ 					},
+ 					{
+ 						value: ConfigConsts.C_USE_PLUT_VALUE,
+-						name: "Allow importer to set",
++						name: "在导入器中设置",
+ 					},
+ 				],
+ 			},
+ 			tokenLightColor: {
+-				name: "Token Light Color",
+-				help: `How token Light Color should be set.`,
++				name: "Token光照颜色",
++				help: `如何设置Token光照颜色How token Light Color should be set.`,
+ 				default: ConfigConsts.C_USE_PLUT_VALUE,
+ 				type: "enum",
+ 				values: [
+ 					{
+ 						value: ConfigConsts.C_USE_GAME_DEFAULT,
+-						name: "Use game setting",
++						name: "使用游戏设置",
+ 					},
+ 					{
+ 						value: ConfigConsts.C_USE_PLUT_VALUE,
+-						name: "Allow importer to set",
++						name: "在导入器中设置",
+ 					},
+ 				],
+ 			},
+ 			tokenLightAlpha: {
+-				name: "Token Light Intensity",
+-				help: `How token Color Intensity should be set.`,
++				name: "Token光照强度",
++				help: `如何设置Token的光照强度。How token Color Intensity should be set.`,
+ 				default: ConfigConsts.C_USE_PLUT_VALUE,
+ 				type: "enum",
+ 				values: [
+ 					{
+ 						value: ConfigConsts.C_USE_GAME_DEFAULT,
+-						name: "Use game setting",
++						name: "使用游戏设置",
+ 					},
+ 					{
+ 						value: ConfigConsts.C_USE_PLUT_VALUE,
+-						name: "Allow importer to set",
++						name: "在导入器中设置",
+ 					},
+ 				],
+ 			},
+ 			tokenLightAnimationType: {
+-				name: "Token Light Animation Type",
+-				help: `How token Light Animation Type should be set.`,
++				name: "Token光照动画类型",
++				help: `如何设置Token的光照动画类型。How token Light Animation Type should be set.`,
+ 				default: ConfigConsts.C_USE_PLUT_VALUE,
+ 				type: "enum",
+ 				values: [
+ 					{
+ 						value: ConfigConsts.C_USE_GAME_DEFAULT,
+-						name: "Use game setting",
++						name: "使用游戏设置",
+ 					},
+ 					{
+ 						value: ConfigConsts.C_USE_PLUT_VALUE,
+-						name: "Allow importer to set",
++						name: "在导入器中设置",
+ 					},
+ 				],
+ 			},
+ 			tokenLightAnimationSpeed: {
+-				name: "Token Light Animation Speed",
+-				help: `How token Light Animation Speed should be set.`,
++				name: "Token光照动画速度",
++				help: `如何设置Token的光照动画速度。How token Light Animation Speed should be set.`,
+ 				default: ConfigConsts.C_USE_PLUT_VALUE,
+ 				type: "enum",
+ 				values: [
+ 					{
+ 						value: ConfigConsts.C_USE_GAME_DEFAULT,
+-						name: "Use game setting",
++						name: "使用游戏设置",
+ 					},
+ 					{
+ 						value: ConfigConsts.C_USE_PLUT_VALUE,
+-						name: "Allow importer to set",
++						name: "在导入器中设置",
+ 					},
+ 				],
+ 			},
+ 			tokenLightAnimationIntensity: {
+-				name: "Token Light Animation Intensity",
+-				help: `How token Light Animation Intensity should be set.`,
++				name: "Token光照动画强度",
++				help: `如何设置Token的光照动画强度。How token Light Animation Intensity should be set.`,
+ 				default: ConfigConsts.C_USE_PLUT_VALUE,
+ 				type: "enum",
+ 				values: [
+ 					{
+ 						value: ConfigConsts.C_USE_GAME_DEFAULT,
+-						name: "Use game setting",
++						name: "使用游戏设置",
+ 					},
+ 					{
+ 						value: ConfigConsts.C_USE_PLUT_VALUE,
+-						name: "Allow importer to set",
++						name: "在导入器中设置",
+ 					},
+ 				],
+ 			},
+ 			tokenBarDisplay: {
+-				name: "Token Bar Display Mode",
+-				help: `The default Display Bars mode for imported tokens.`,
++				name: "Token栏显示模式",
++				help: `导入的Token的默认Token栏显示模式。The default Display Bars mode for imported tokens.`,
+ 				default: 40,
+ 				type: "enum",
+ 				values: [
+ 					{
+ 						value: ConfigConsts.C_USE_GAME_DEFAULT,
+-						name: "Use game setting",
++						name: "使用游戏设置",
+ 					},
+ 					{
+ 						value: 0,
+-						name: "None",
++						name: "不显示",
+ 					},
+ 					{
+ 						value: 10,
+@@ -492,45 +492,45 @@
+ 					},
+ 					{
+ 						value: 50,
+-						name: "Always",
++						name: "一直显示",
+ 					},
+ 				],
+ 			},
+ 			tokenBar1Attribute: {
+-				name: "Token Bar 1 Attribute",
+-				help: `The default token bar 1 attribute for imported tokens.`,
++				name: "Token栏选项1",
++				help: `导入Token的Token栏的默认选项1。The default token bar 1 attribute for imported tokens.`,
+ 				default: "attributes.hp",
+ 				type: "enum",
+ 				values: () => [
+-					{value: ConfigConsts.C_USE_GAME_DEFAULT, name: "Use game setting"},
++					{value: ConfigConsts.C_USE_GAME_DEFAULT, name: "使用游戏设置"},
+ 					...ConfigConsts._getModelBarAttributes(actorType),
+ 				],
+ 				isNullable: true,
+ 			},
+ 			tokenBar2Attribute: {
+-				name: "Token Bar 2 Attribute",
+-				help: `The default token bar 2 attribute for imported tokens.`,
++				name: "Token栏选项2",
++				help: `导入Token的Token栏的默认选项2。The default token bar 2 attribute for imported tokens.`,
+ 				default: null,
+ 				type: "enum",
+ 				values: () => [
+-					{value: ConfigConsts.C_USE_GAME_DEFAULT, name: "Use game setting"},
++					{value: ConfigConsts.C_USE_GAME_DEFAULT, name: "使用游戏设置"},
+ 					...ConfigConsts._getModelBarAttributes(actorType),
+ 				],
+ 				isNullable: true,
+ 			},
+ 			tokenScale: {
+-				name: "Token Scale",
+-				help: `The default token scale for imported tokens.`,
++				name: "Token缩放",
++				help: `导入Token的缩放比例。The default token scale for imported tokens.`,
+ 				default: null,
+ 				type: "number",
+-				placeholder: "(Use default)",
++				placeholder: "(使用默认值)",
+ 				min: 0.2,
+ 				max: 3,
+ 				isNullable: true,
+ 			},
+ 			isTokenMetric: {
+-				name: "Convert Token Vision Ranges to Metric",
+-				help: "Whether or not token vision range units should be converted to an approximate metric equivalent (5 feet \u2248 1.5 metres).",
++				name: "换算Token视觉范围为公制单位",
++				help: "是否将Token的视觉范围换算为近似的公制单位。（5 尺 \u2248 1.5 米）Whether or not token vision range units should be converted to an approximate metric equivalent (5 feet \u2248 1.5 metres).",
+ 				default: false,
+ 				type: "boolean",
+ 			},
+@@ -693,13 +693,13 @@
+ 				compatibilityModeValuesModule: {
+ 					[UtilCompat.MODULE_MIDI_QOL]: {
+ 						value: ConfigConsts.C_USE_PLUT_VALUE,
+-						name: "Allow importer to set",
++						name: "在导入器中设置",
+ 					},
+ 				},
+ 				values: [
+ 					{
+ 						value: ConfigConsts.C_USE_PLUT_VALUE,
+-						name: "Allow importer to set",
++						name: "在导入器中设置",
+ 					},
+ 					{
+ 						value: ConfigConsts.C_BOOL_DISABLED,
+@@ -719,13 +719,13 @@
+ 				compatibilityModeValuesModule: {
+ 					[UtilCompat.MODULE_MIDI_QOL]: {
+ 						value: ConfigConsts.C_USE_PLUT_VALUE,
+-						name: "Allow importer to set",
++						name: "在导入器中设置",
+ 					},
+ 				},
+ 				values: [
+ 					{
+ 						value: ConfigConsts.C_USE_PLUT_VALUE,
+-						name: "Allow importer to set",
++						name: "在导入器中设置",
+ 					},
+ 					{
+ 						value: ConfigConsts.C_BOOL_DISABLED,
+@@ -754,8 +754,8 @@
+ 	static _template_getModuleFauxCompendiumIndexSettings ({moduleName}) {
+ 		return {
+ 			isEnabled: {
+-				name: "Enabled",
+-				help: `If enabled, and the ${moduleName} module is active, Plutonium content will be indexed by ${moduleName}.`,
++				name: "启用",
++				help: `启用时，若激活${moduleName}模组，Plutonium内容将会按照${moduleName}进行索引。If enabled, and the ${moduleName} module is active, Plutonium content will be indexed by ${moduleName}.`,
+ 				default: true,
+ 				type: "boolean",
+ 				isReloadRequired: true,
+@@ -765,50 +765,50 @@
+ 				},
+ 			},
+ 			isFilterSourcesUa: {
+-				name: "Exclude UA/etc. Content",
+-				help: `If Unearthed Arcana and other unofficial source content should be excluded from the index.`,
++				name: "排除UA等内容",
++				help: `是否排除破解奥秘（UA）等非官方内容。If Unearthed Arcana and other unofficial source content should be excluded from the index.`,
+ 				default: true,
+ 				type: "boolean",
+ 				isReloadRequired: true,
+ 			},
+ 			filterModeLegacy: {
+-				name: "Legacy Content (&apos;14)",
+-				help: `If content from Legacy (2014) sources should be excluded from the index.`,
++				name: "过期内容 (&apos;14)",
++				help: `是否排除过期（2014版）内容。If content from Legacy (2014) sources should be excluded from the index.`,
+ 				default: ConfigConsts.C_USE_GAME_DEFAULT,
+ 				type: "enum",
+ 				values: [
+ 					{
+ 						value: ConfigConsts.C_USE_GAME_DEFAULT,
+-						name: "Use rules version",
++						name: "使用当前规则版本",
+ 					},
+ 					{
+ 						value: ConfigConsts.C_BOOL_DISABLED,
+-						name: "Exclude",
++						name: "排除",
+ 					},
+ 					{
+ 						value: ConfigConsts.C_BOOL_ENABLED,
+-						name: "Include",
++						name: "包含",
+ 					},
+ 				],
+ 				isReloadRequired: true,
+ 			},
+ 			filterModeModern: {
+-				name: "Modern Content (&apos;24)",
+-				help: `If content from Modern (2024) sources should be excluded from the index.`,
++				name: "现代内容 (&apos;24)",
++				help: `是否排除现代（2024版）内容。If content from Modern (2024) sources should be excluded from the index.`,
+ 				default: ConfigConsts.C_USE_GAME_DEFAULT,
+ 				type: "enum",
+ 				values: [
+ 					{
+ 						value: ConfigConsts.C_USE_GAME_DEFAULT,
+-						name: "Use rules version",
++						name: "使用当前规则版本",
+ 					},
+ 					{
+ 						value: ConfigConsts.C_BOOL_DISABLED,
+-						name: "Exclude",
++						name: "排除",
+ 					},
+ 					{
+ 						value: ConfigConsts.C_BOOL_ENABLED,
+-						name: "Include",
++						name: "包含",
+ 					},
+ 				],
+ 				isReloadRequired: true,
+@@ -842,8 +842,8 @@
+ 	static _template_getActorImportOverwriteSettings () {
+ 		return {
+ 			isDisableActorOverwriteWarning: {
+-				name: "Disable Actor Overwrite Warning",
+-				help: `Disable the warning confirmation dialogue shown when importing to an existing actor.`,
++				name: "禁用角色覆盖警告",
++				help: `是否禁用导入已有角色时的警告。Disable the warning confirmation dialogue shown when importing to an existing actor.`,
+ 				default: false,
+ 				type: "boolean",
+ 				isPlayerEditable: true,
+@@ -878,39 +878,39 @@
+ 		values: [
+ 			{
+ 				value: this.C_TOKEN_NPC_HP_ROLL_MODE_NONE,
+-				name: `None`,
+-				help: `Do not roll NPC token health.`,
++				name: `不掷骰 None`,
++				help: `不给NPC Token的生命值掷骰。Do not roll NPC token health.`,
+ 			},
+ 			{
+ 				value: this.C_TOKEN_NPC_HP_ROLL_MODE_STANDARD,
+-				name: `Standard Roll`,
++				name: `标准掷骰 Standard Roll`,
+ 			},
+ 			{
+ 				value: this.C_TOKEN_NPC_HP_ROLL_MODE_GM,
+-				name: `GM Roll`,
++				name: `GM掷骰 GM Roll`,
+ 			},
+ 			{
+ 				value: this.C_TOKEN_NPC_HP_ROLL_MODE_BLIND,
+-				name: `Blind Roll`,
++				name: `盲骰 Blind Roll`,
+ 			},
+ 			{
+ 				value: this.C_TOKEN_NPC_HP_ROLL_MODE_SELF,
+-				name: `Self Roll`,
++				name: `自己掷骰 Self Roll`,
+ 			},
+ 			{
+ 				value: this.C_TOKEN_NPC_HP_ROLL_MODE_HIDDEN,
+-				name: `Hidden Roll`,
+-				help: `Roll NPC token health, but do not post the result to chat.`,
++				name: `暗骰 Hidden Roll`,
++				help: `给NPC Token的生命值掷骰，但结果不发送到聊天框。Roll NPC token health, but do not post the result to chat.`,
+ 			},
+ 			{
+ 				value: this.C_TOKEN_NPC_HP_ROLL_MODE_MIN,
+-				name: `Minimum Value`,
+-				help: `Use the minimum possible roll value.`,
++				name: `最小值 Minimum Value`,
++				help: `使用掷骰的最小可能结果。Use the minimum possible roll value.`,
+ 			},
+ 			{
+ 				value: this.C_TOKEN_NPC_HP_ROLL_MODE_MAX,
+-				name: `Maximum Value`,
+-				help: `Use the maximum possible roll value.`,
++				name: `最大值 Maximum Value`,
++				help: `使用掷骰的最大可能结果。Use the maximum possible roll value.`,
+ 			},
+ 		],
+ 	};
+@@ -988,8 +988,8 @@
+ 				name: "UI",
+ 				settings: {
+ 					isStreamerMode: {
+-						name: "Streamer Mode",
+-						help: `Remove identifiable 5etools/Plutonium references from the UI, and replaces them with "SRD Enhanced."`,
++						name: "直播模式",
++						help: `去除Plutonium的标识，替换为“SRD 扩展”。Remove identifiable 5etools/Plutonium references from the UI, and replaces them with "SRD Enhanced."`,
+ 						default: false,
+ 						type: "boolean",
+ 						isReloadRequired: true,
+@@ -1003,129 +1003,129 @@
+ 						isPlayerEditable: true,
+ 					},
+ 					isCompactWindowBar: {
+-						name: "Compact Header Buttons",
++						name: "更紧凑的标题按钮",
+ 						help: `Re-style header buttons to better support the compact, no-text buttons used by Plutonium.`,
+ 						default: true,
+ 						type: "boolean",
+ 						isPlayerEditable: true,
+ 					},
+ 					isCompactDirectoryButtons: {
+-						name: "Compact Directory Buttons",
++						name: "更紧凑的目录按钮",
+ 						help: `Reduce the height of "Create X"/"Create Folder" buttons in the directory, to offset the additional space requirements of Plutonium's UI.`,
+ 						default: true,
+ 						type: "boolean",
+ 						isPlayerEditable: true,
+ 					},
+ 					isCompactChat: {
+-						name: "Compact Chat",
++						name: "更紧凑的聊天框",
+ 						help: "Make various tweaks to the appearance of chat, in order to fit more on-screen. Hold down SHIFT while hovering over a message to expand it, revealing its header and delete button.",
+ 						default: true,
+ 						type: "boolean",
+ 						isPlayerEditable: true,
+ 					},
+ 					isCompactScenes: {
+-						name: "Compact Scenes Directory",
++						name: "更紧凑的场景目录",
+ 						help: "Reduce the height of scene thumbnails in the Scenes Directory, to fit more on-screen.",
+ 						default: true,
+ 						type: "boolean",
+ 						isPlayerEditable: true,
+ 					},
+ 					isCompactActors: {
+-						name: "Compact Actors Directory",
++						name: "更紧凑的角色目录",
+ 						help: "Reduce the height of Actors Directory directory items, to fit more on-screen.",
+ 						default: true,
+ 						type: "boolean",
+ 						isPlayerEditable: true,
+ 					},
+ 					isCompactItems: {
+-						name: "Compact Items Directory",
++						name: "更紧凑的物品目录",
+ 						help: "Reduce the height of Items Directory directory items, to fit more on-screen.",
+ 						default: true,
+ 						type: "boolean",
+ 						isPlayerEditable: true,
+ 					},
+ 					isCompactJournal: {
+-						name: "Compact Journal Entries",
++						name: "更紧凑的日志条目",
+ 						help: "Reduce the height of Journal Entries directory items, to fit more on-screen.",
+ 						default: true,
+ 						type: "boolean",
+ 						isPlayerEditable: true,
+ 					},
+ 					isCompactTables: {
+-						name: "Compact Rollable Tables",
++						name: "更紧凑的随机表",
+ 						help: "Reduce the height of Rollable Tables directory items, to fit more on-screen.",
+ 						default: true,
+ 						type: "boolean",
+ 						isPlayerEditable: true,
+ 					},
+ 					isCompactCards: {
+-						name: "Compact Card Stacks",
++						name: "更紧凑的牌组目录",
+ 						help: "Reduce the height of Card Stacks directory items, to fit more on-screen.",
+ 						default: true,
+ 						type: "boolean",
+ 						isPlayerEditable: true,
+ 					},
+ 					isCompactCompendiums: {
+-						name: "Compact Compendium Packs",
++						name: "更紧凑的合集包",
+ 						help: "Reduce the height of Compendium Packs directory items, to fit more on-screen.",
+ 						default: true,
+ 						type: "boolean",
+ 						isPlayerEditable: true,
+ 					},
+ 					isCompactMacros: {
+-						name: "Compact Macros",
++						name: "更紧凑的宏",
+ 						help: "Reduce the height of Macro directory items, to fit more on-screen.",
+ 						default: true,
+ 						type: "boolean",
+ 						isPlayerEditable: true,
+ 					},
+ 					isLeftAlignSceneNames: {
+-						name: "Left-Align Scene Names",
++						name: "左对齐场景名",
+ 						help: "Left-align scene names in the Scenes Directory.",
+ 						default: false,
+ 						type: "boolean",
+ 						isPlayerEditable: true,
+ 					},
+ 					isHidePlutoniumDirectoryButtons: {
+-						name: "Hide Directory Buttons",
++						name: "隐藏目录按钮",
+ 						help: `Hide the Plutonium directory buttons.`,
+ 						default: false,
+ 						type: "boolean",
+ 					},
+ 					isHidePlutoniumSheetMenuButton: {
+-						name: "Hide Sheet Menu Button",
++						name: "隐藏菜单按钮",
+ 						help: `Hide the Plutonium sheet menu button.`,
+ 						default: false,
+ 						type: "boolean",
+ 					},
+ 					isHideUpdateNotifications: {
+-						name: "Hide Update Notifications",
++						name: "隐藏升级提示",
+ 						help: `Hide Foundry "update is now available" notifications.`,
+ 						default: false,
+ 						type: "boolean",
+ 					},
+ 					isNameTabFromScene: {
+-						name: "Prepend Active Scene Name to Browser Tab Name",
++						name: "将浏览器标签页名设置为当前激活的场景名",
+ 						help: "Sets the browser tab name to be that of the currently-active scene.",
+ 						default: true,
+ 						type: "boolean",
+ 					},
+ 					tabNameSuffix: {
+-						name: "Tab Name Suffix",
++						name: "标签页名前缀",
+ 						help: `Requires the "Name Browser Tab After Active Scene" option to be enabled. A custom name suffix to append to the scene name displayed in the tab (separated by a Foundry-style bullet character).`,
+ 						default: null,
+ 						isNullable: true,
+ 						type: "string",
+ 					},
+ 					isDisplayBackendStatus: {
+-						name: "Display Detected Backend",
++						name: "显示后端状态提示",
+ 						help: `Adds a cool green hacker tint to the Foundry "anvil" logo in the top-left corner of the screen if Plutonium's backend is detected.`,
+ 						default: true,
+ 						type: "boolean",
+ 						isPlayerEditable: true,
+ 					},
+ 					isExpandActiveEffectConfig: {
+-						name: "Enhance Active Effect Config UI",
++						name: "增强激活效应设置UI",
+ 						help: `Adds a list of potential active effect attribute keys to the Configure Active Effect window's "Effects" tab, and a field for configuring priority.`,
+ 						default: true,
+ 						type: "boolean",
+@@ -1151,13 +1151,13 @@
+ 				},
+ 				settingsAdvanced: {
+ 					isHideGmOnlyConfig: {
+-						name: "Hide GM-Only Config",
++						name: "隐藏 GM专属 设置",
+ 						help: `If enabled, a player viewing the config will see only the limited subset of settings they are allowed to modify. If disabled, a player viewing the config will see all settings, regardless of whether or not they can modify those settings.`,
+ 						default: true,
+ 						type: "boolean",
+ 					},
+ 					isDisableLargeImportWarning: {
+-						name: "Disable Large Import Warning",
++						name: "禁用大量导入警告",
+ 						help: `Disable the warning confirmation dialogue shown when importing a large number of entities.`,
+ 						default: false,
+ 						type: "boolean",
+@@ -1166,7 +1166,7 @@
+ 				},
+ 				settingsHacks: {
+ 					isFastAnimations: {
+-						name: "Fast Animations",
++						name: "更快的动画",
+ 						help: "Increase the speed of various UI animations.",
+ 						// N.B.: avoid making this default, as it causes sheet "close()" calls to mysteriously fail to set the
+ 						//   sheet "_state" flag to CLOSED (instead leaving them on CLOSING) for some users. Was unable to
+@@ -1178,34 +1178,34 @@
+ 						isPlayerEditable: true,
+ 					},
+ 					isFastTooltips: {
+-						name: "Fast Tooltips",
++						name: "更快的工具提示",
+ 						help: "Increase the speed of tooltip animations, and reduce the delay before tooltips appear.",
+ 						default: false,
+ 						type: "boolean",
+ 						isPlayerEditable: true,
+ 					},
+ 					isEnableCustomTooltips: {
+-						name: "Enable Custom Tooltips",
++						name: "启用自定义工具提示",
+ 						help: `If disabled, tooltips are not rendered for Plutonium-specific UUIDs. If enabled, a custom tooltip will be presented instead.`,
+ 						default: true,
+ 						type: "boolean",
+ 					},
+ 					isFixEscapeKey: {
+-						name: "Fix ESC Key",
++						name: "修复 ESC 键",
+ 						help: `Bind the "Escape" key to (in this order): de-select active input fields; de-select selected canvas elements; close context menus; close individual windows in most-recently-active-first order; toggle the main menu.`,
+ 						default: true,
+ 						type: "boolean",
+ 						isPlayerEditable: true,
+ 					},
+ 					isFixDrawingFreehandMinDistance: {
+-						name: "Fix Freehand Drawing Minimum Distance",
++						name: "修复手绘的最小距离",
+ 						help: `Reduce the minimum mouse movement distance required to start a freehand drawing.`,
+ 						default: true,
+ 						type: "boolean",
+ 						isPlayerEditable: true,
+ 					},
+ 					isEnableIncreasedFolderDepth: {
+-						name: "Render >4 Levels of Folder Nesting",
++						name: "支持大于4层的文件夹",
+ 						help: `If enabled, Foundry's default folder nesting limit (of 4) will be bypassed, for the purpose of rendering directories. Note that this does not necessarily allow you to create additionally-nested folders without using the game API.`,
+ 						default: true,
+ 						type: "boolean",
+@@ -1214,7 +1214,7 @@
+ 						},
+ 					},
+ 					isEnableFolderNameWrap: {
+-						name: "Wrap Long Folder Names",
++						name: "长文件夹名换行",
+ 						help: `Wrap long folder names over multiple lines, instead of clipping the name.`,
+ 						default: false,
+ 						type: "boolean",
+@@ -1228,7 +1228,7 @@
+ 						isPlayerEditable: true,
+ 					},
+ 					isSuppressMissingRollDataNotifications: {
+-						name: `Suppress &quot;Missing Roll Data&quot; Notifications`,
++						name: `忽略 &quot;缺失掷骰数据&quot; 提示信息`,
+ 						help: `If enabled, notification warning  messages of the form "The attribute <X> was not present in the provided roll data." will be suppressed, and logged as console warnings instead.`,
+ 						default: true,
+ 						type: "boolean",
+@@ -1261,7 +1261,7 @@
+ 				name: "Tokens",
+ 				settings: {
+ 					damageDealtTokenDisposition: {
+-						name: "Display Missing Health",
++						name: "显示生命缺失值",
+ 						help: `Enable effects when importing a token with a dynamic ring.`,
+ 						default: Object.fromEntries(
+ 							Object.keys(CONST.TOKEN_DISPOSITIONS)
+@@ -1276,13 +1276,13 @@
+ 						],
+ 					},
+ 					isHideDamageDealtOnDefeated: {
+-						name: "Hide Missing Health on Defeated Tokens",
++						name: "隐藏被击败Token的生命缺失值",
+ 						help: `When using the "Display Missing Health" option, if the display should be hidden for defeated tokens.`,
+ 						default: true,
+ 						type: "boolean",
+ 					},
+ 					damageDealtBloodiedThreshold: {
+-						name: `Display Missing Health Bloodied Threshold`,
++						name: `显示浴血阈值`,
+ 						help: `The health-loss threshold at which the token is considered Bloodied.`,
+ 						default: 0.5,
+ 						type: "percentage",
+@@ -1290,31 +1290,31 @@
+ 						max: 1.0,
+ 					},
+ 					damageDealtBloodiedColor: {
+-						name: `Bloodied Text Color`,
++						name: `浴血文本颜色`,
+ 						help: `The color of the Missing Health display when a token is Bloodied.`,
+ 						default: "#ff0000",
+ 						type: "color",
+ 					},
+ 					isDamageDealtBloodiedOnly: {
+-						name: `Only Display Missing Health as Bloodied`,
++						name: `仅在浴血时显示生命缺失值`,
+ 						help: `If, instead of an exact number for missing health, text is shown for Bloodied.`,
+ 						default: false,
+ 						type: "boolean",
+ 					},
+ 					damageDealtBloodiedOnlyText: {
+-						name: `Bloodied Text`,
++						name: `浴血文本`,
+ 						help: `When "Only Display Missing Health as Bloodied" is enabled, the text used to mark a token as Bloodied.`,
+ 						default: "W",
+ 						type: "string",
+ 					},
+ 					isDamageDealtBelowToken: {
+-						name: `Missing Health Below Token`,
++						name: `生命缺失值显示在Token下`,
+ 						help: `If the Missing Health text should be displayed beneath a token, rather than as an overlay.`,
+ 						default: false,
+ 						type: "boolean",
+ 					},
+ 					nameplateFontSizeMultiplier: {
+-						name: "Font Size Multiplier",
++						name: "字号缩放倍率",
+ 						help: `A multiplier which is applied to token nameplate/tooltip font size, e.g. a value of "0.5" will decrease token nameplate/tooltip font size by half.`,
+ 						default: null,
+ 						type: "number",
+@@ -1324,7 +1324,7 @@
+ 						isNullable: true,
+ 					},
+ 					isAllowNameplateFontWrap: {
+-						name: "Allow Text Wrap",
++						name: "允许文本换行",
+ 						help: `If enabled, token nameplate/tooltip text will wrap.`,
+ 						default: ConfigConsts.C_USE_GAME_DEFAULT,
+ 						type: "enum",
+@@ -1344,7 +1344,7 @@
+ 						],
+ 					},
+ 					nameplateFontWrapWidthMultiplier: {
+-						name: "Text Wrap Max Width Multiplier",
++						name: "文本单行最大宽度倍率",
+ 						help: `A multiplier which is applied to token nameplate/tooltip text wrapping maximum size, e.g. a value of "0.5" will force token nameplates/tooltips to wrap at half their usual length. The base value to which this multiplier is applied is: "2.5 × token width".`,
+ 						default: null,
+ 						type: "number",
+@@ -1354,21 +1354,21 @@
+ 						isNullable: true,
+ 					},
+ 					isNameplateOnToken: {
+-						name: `Move Token Name Onto Token`,
++						name: `将Token名放在Token上`,
+ 						help: `If a token's name should be displayed on the token, rather than below it.`,
+ 						default: false,
+ 						type: "boolean",
+ 					},
+ 					npcHpRollMode: ConfigConsts._template_token_getNpcHpRollMode({
+-						name: "NPC HP Roll Mode",
++						name: "NPC HP 掷点模式",
+ 						help: `Determines whether or not token HP, for NPC tokens which are not linked to their actor's data, should be rolled upon token creation. If a mode other than "None" is selected, and the token has a valid HP dice formula, the token will roll for HP. For example, a Goblin (7 HP; formula is 2d6) could be created with anywhere between 2 and 12 HP (inclusive).`,
+ 					}),
+ 					npcHpRollModeSummon: ConfigConsts._template_token_getNpcHpRollMode({
+-						name: "NPC HP Roll Mode (Summons)",
++						name: "NPC HP 掷点模式 (Summons)",
+ 						help: `Determines whether or not token HP, for NPC tokens which are not linked to their actor's data and are created via "summon" activities, should be rolled upon token creation. If a mode other than "None" is selected, and the token has a valid HP dice formula, the token will roll for HP. For example, a Goblin (7 HP; formula is 2d6) could be created with anywhere between 2 and 12 HP (inclusive).`,
+ 					}),
+ 					animationSpeedMultiplier: {
+-						name: "Animation Speed",
++						name: "动画速度",
+ 						help: "Multiplies token animation movement speed by the factor provided.",
+ 						default: null,
+ 						type: "number",
+@@ -1379,7 +1379,7 @@
+ 				},
+ 				settingsAdvanced: {
+ 					missingHealthAttribute: {
+-						name: "Health Attribute",
++						name: "生命值属性",
+ 						help: `The sheet attribute used to fetch current/max health when the "Display Missing Health" option is enabled.`,
+ 						default: "attributes.hp",
+ 						type: "string",
+@@ -1388,37 +1388,37 @@
+ 				},
+ 			},
+ 			import: {
+-				name: "Import",
++				name: "导入",
+ 				settings: {
+ 					isAddSourceToName: {
+-						name: "Add Source to Names",
++						name: "在名字后增加来源",
+ 						help: `If the source of each imported entry (e.g. "MM" for Monster Manual) should be appended to the name of the entry.`,
+ 						default: false,
+ 						type: "boolean",
+ 						isPlayerEditable: true,
+ 					},
+ 					isRenderLinksAsTags: {
+-						name: `Render Links as &quot;@tag&quot;s`,
++						name: `转换&quot;@tag&quot;标签连接`,
+ 						help: `If links found in description text should be rendered as Plutonium-specific @tag syntax, e.g. a link to "goblin" would be rendered as "@creature[goblin|mm]". (By default, a link to the 5etools page will be rendered instead.)`,
+ 						default: true,
+ 						type: "boolean",
+ 					},
+ 					isRendererLinksDisabled: {
+-						name: "Disable 5etools Links",
++						name: "禁用5etools链接",
+ 						help: `Prevents links to other 5etools content from being added to the text of imported 5etools content.`,
+ 						default: false,
+ 						type: "boolean",
+ 						isPlayerEditable: true,
+ 					},
+ 					isRendererDiceDisabled: {
+-						name: "Render Dice as Plain Text",
++						name: "转换掷骰为纯文本",
+ 						help: `Forces dice expressions, usually rendered as "[[/r XdY + Z ...]]", to be rendered as plain text when importing 5etools content.`,
+ 						default: false,
+ 						type: "boolean",
+ 						isPlayerEditable: true,
+ 					},
+ 					enrichersAutoConvert: {
+-						name: "Use Enrichers",
++						name: "使用富集器 Use Enrichers",
+ 						help: `If enabled, importers will make use of dnd5e-specific custom enrichers when rendering content. For example, damage rolls may be rendered as "[[/damage ...]]" instead of "[[/r ...]]", changing the on-click behaviour.`,
+ 						default: {
+ 							// [ConfigConsts.C_IMPORT_ENRICHERS_AUTO_CONVERT__ABILITY]: false,
+@@ -1432,50 +1432,50 @@
+ 						type: "multipleChoice",
+ 						choices: [
+ 							// {value: ConfigConsts.C_IMPORT_ENRICHERS_AUTO_CONVERT__ABILITY, name: "Ability (Reference)"},
+-							{value: ConfigConsts.C_IMPORT_ENRICHERS_AUTO_CONVERT__CONDITION, name: "Condition (Reference)"},
+-							{value: ConfigConsts.C_IMPORT_ENRICHERS_AUTO_CONVERT__DICE, name: "Dice (Damage)"},
+-							{value: ConfigConsts.C_IMPORT_ENRICHERS_AUTO_CONVERT__RULE, name: "Rule (Reference)"},
+-							{value: ConfigConsts.C_IMPORT_ENRICHERS_AUTO_CONVERT__SENSE, name: "Sense (Reference)"},
+-							{value: ConfigConsts.C_IMPORT_ENRICHERS_AUTO_CONVERT__SKILL, name: "Skill (Reference)"},
+-							{value: ConfigConsts.C_IMPORT_ENRICHERS_AUTO_CONVERT__DC, name: "Save DC (Save)"},
++							{value: ConfigConsts.C_IMPORT_ENRICHERS_AUTO_CONVERT__CONDITION, name: "状态 (Reference)"},
++							{value: ConfigConsts.C_IMPORT_ENRICHERS_AUTO_CONVERT__DICE, name: "掷骰 (Damage)"},
++							{value: ConfigConsts.C_IMPORT_ENRICHERS_AUTO_CONVERT__RULE, name: "规则 (Reference)"},
++							{value: ConfigConsts.C_IMPORT_ENRICHERS_AUTO_CONVERT__SENSE, name: "感官 (Reference)"},
++							{value: ConfigConsts.C_IMPORT_ENRICHERS_AUTO_CONVERT__SKILL, name: "技能 (Reference)"},
++							{value: ConfigConsts.C_IMPORT_ENRICHERS_AUTO_CONVERT__DC, name: "豁免 DC (Save)"},
+ 						],
+ 					},
+ 					deduplicationMode: {
+-						name: "Duplicate Handling Mode",
++						name: "重复项处理模式",
+ 						help: `Determines what action is taken when importing duplicate content to a directory or compendium. An entity is considered a duplicate if and only if its name and source match an existing entity. Note that this does not function when importing to actor sheets.`,
+ 						default: ConfigConsts.C_IMPORT_DEDUPE_MODE_NONE,
+ 						type: "enum",
+ 						values: [
+ 							{
+ 								value: ConfigConsts.C_IMPORT_DEDUPE_MODE_NONE,
+-								name: `None`,
++								name: `保留两者`,
+ 								help: `No deduplication is done.`,
+ 							},
+ 							{
+ 								value: ConfigConsts.C_IMPORT_DEDUPE_MODE_SKIP,
+-								name: `Skip duplicates`,
++								name: `跳过`,
+ 								help: `If a duplicate is found for a would-be imported entity, that entity is not imported.`,
+ 							},
+ 							{
+ 								value: ConfigConsts.C_IMPORT_DEDUPE_MODE_OVERWRITE,
+-								name: `Update existing`,
++								name: `覆盖`,
+ 								help: `If a duplicate is found for a would-be import entity, the existing entity is updated.`,
+ 							},
+ 						],
+ 					},
+ 					isDuplicateHandlingMaintainImage: {
+-						name: "Maintain Images when Overwriting Duplicates",
++						name: "覆盖重复项时保留图像",
+ 						help: `If enabled, sheet and token images will be maintained when overwriting an existing document in "Update Existing" Duplicate Handling Mode.`,
+ 						default: false,
+ 						type: "boolean",
+ 					},
+ 					minimumRole: ConfigConsts._template_getMinimumRole({
+-						name: "Minimum Permission Level for Import",
++						name: "导入的最小权限等级",
+ 						help: `"Import" buttons will be hidden for any user with a role less than the chosen role.`,
+ 						isReloadRequired: true,
+ 					}),
+ 					dragDropMode: {
+-						name: "Use Importer when Drag-Dropping Items to Actors",
++						name: "拖动到角色时使用导入器",
+ 						help: `Some Foundry items (backgrounds, species, spells, items, etc.), when imported via Plutonium and later drag-dropped to an actor sheet, have special handling allowing for greater functionality (such as populating skills and features). This allows you to control whether or not that special handling is used, rather than the baseline Foundry drag-drop. Note that if you modify an item, the changes will not be reflected in the version imported to the sheet by Plutonium.`,
+ 						default: ConfigConsts.C_IMPORT_TRI_PROMPTABLE__PROMPT,
+ 						type: "enum",
+@@ -1496,111 +1496,111 @@
+ 						isPlayerEditable: true,
+ 					},
+ 					isGlobalMetricDistance: {
+-						name: "Prefer Metric Distance/Speed (Where Available)",
++						name: "优先公制距离/速度（若可用）",
+ 						help: `If enabled, metric distance/speed units will be preferred, where the importer supports them. Enabling this option effectively overrides all other metric distance/speed options, causing the importer to treat each as though it was enabled.`,
+ 						default: ConfigConsts.C_USE_GAME_DEFAULT,
+ 						type: "enum",
+ 						values: [
+ 							{
+ 								value: ConfigConsts.C_USE_GAME_DEFAULT,
+-								name: "Use game setting",
++								name: "使用游戏设置",
+ 							},
+ 							{
+ 								value: ConfigConsts.C_BOOL_DISABLED,
+-								name: "Use importer-specific setting",
++								name: "使用导入器中的设置",
+ 							},
+ 							{
+ 								value: ConfigConsts.C_BOOL_ENABLED,
+-								name: "Enabled",
++								name: "启用",
+ 							},
+ 						],
+ 					},
+ 					isGlobalMetricWeight: {
+-						name: "Prefer Metric Weight (Where Available)",
++						name: "优先公制重量（仅可用处）",
+ 						help: `If enabled, metric weight units will be preferred, where the importer supports them. Enabling this option effectively overrides all other metric weight options, causing the importer to treat each as though it was enabled.`,
+ 						default: ConfigConsts.C_USE_GAME_DEFAULT,
+ 						type: "enum",
+ 						values: [
+ 							{
+ 								value: ConfigConsts.C_USE_GAME_DEFAULT,
+-								name: "Use game setting",
++								name: "使用游戏设置",
+ 							},
+ 							{
+ 								value: ConfigConsts.C_BOOL_DISABLED,
+-								name: "Use importer-specific setting",
++								name: "使用导入器中的设置",
+ 							},
+ 							{
+ 								value: ConfigConsts.C_BOOL_ENABLED,
+-								name: "Enabled",
++								name: "启用",
+ 							},
+ 						],
+ 					},
+ 					isGlobalMetricVolume: {
+-						name: "Prefer Metric Volume (Where Available)",
++						name: "优先公制价格（仅可用处）",
+ 						help: `If enabled, metric volume units will be preferred, where the importer supports them. Enabling this option effectively overrides all other metric volume options, causing the importer to treat each as though it was enabled.`,
+ 						default: ConfigConsts.C_USE_GAME_DEFAULT,
+ 						type: "enum",
+ 						values: [
+ 							{
+ 								value: ConfigConsts.C_USE_GAME_DEFAULT,
+-								name: "Use game setting",
++								name: "使用游戏设置",
+ 							},
+ 							{
+ 								value: ConfigConsts.C_BOOL_DISABLED,
+-								name: "Use importer-specific setting",
++								name: "使用导入器中的设置",
+ 							},
+ 							{
+ 								value: ConfigConsts.C_BOOL_ENABLED,
+-								name: "Enabled",
++								name: "启用",
+ 							},
+ 						],
+ 					},
+ 					isShowVariantsInLists: {
+-						name: "Show Variants/Versions",
+-						help: `If variants/versions of base entries should be shown in list views (with grayed-out names).`,
++						name: "显示变体或版本信息",
++						help: `变体或版本信息（灰色名称）是否显示在列表视图中。If variants/versions of base entries should be shown in list views (with grayed-out names).`,
+ 						default: true,
+ 						type: "boolean",
+ 					},
+ 					isSaveImagesToServer: {
+-						name: "Save Imported Images to Server",
+-						help: `If images referenced in imported content should be saved to your server files, rather than referenced from an external server.`,
++						name: "将导入的图片保存到服务器",
++						help: `导入内容中引用的图片是否保存到本地中，而不是从外部引用。If images referenced in imported content should be saved to your server files, rather than referenced from an external server.`,
+ 						default: false,
+ 						type: "boolean",
+ 					},
+ 					isSaveTokensToServer: {
+-						name: "Save Imported Tokens to Server",
+-						help: `If tokens for imported actors should be saved to your server files, rather than referenced from an external server.`,
++						name: "将导入的Token保存到服务器",
++						help: `导入角色中引用的Token是否保存到本地中，而不是从外部引用。If tokens for imported actors should be saved to your server files, rather than referenced from an external server.`,
+ 						default: true,
+ 						type: "boolean",
+ 					},
+ 					isSaveImagesToServerGithub: {
+-						name: "Save Imported Images to Server (GitHub)",
+-						help: `If images hosted on GitHub and referenced in imported content should be saved to your server files, rather than referenced from an external server.`,
++						name: "将导入的图片保存到服务器 (GitHub)",
++						help: `导入内容中引用的Github上的图片是否保存到本地中，而不是从外部引用。If images hosted on GitHub and referenced in imported content should be saved to your server files, rather than referenced from an external server.`,
+ 						default: true,
+ 						type: "boolean",
+ 					},
+ 					isSaveTokensToServerGithub: {
+-						name: "Save Imported Tokens to Server (GitHub)",
+-						help: `If tokens hosted on GitHub for imported actors should be saved to your server files, rather than referenced from an external server.`,
++						name: "将导入的Token保存到服务器 (GitHub)",
++						help: `导入角色中引用的Token是否保存到本地中，而不是从外部引用。If tokens hosted on GitHub for imported actors should be saved to your server files, rather than referenced from an external server.`,
+ 						default: true,
+ 						type: "boolean",
+ 					},
+ 					localImageDirectoryPath: {
+-						name: "Image/Token Directory",
+-						help: `The sub-directory of the "User Data" directory where imported images/tokens will be saved to when using the "Save Imported Images to Server" option or the "Save Imported Tokens to Server" option. If the "Use Local Images" option is enabled, images will be loaded from this directory by default.`,
++						name: "图片/Token 文件夹",
++						help: `当你启用“将导入的图片保存到服务器”或“将导入的Token保存到服务器”选项时，用户数据”文件夹下用于保存图片和Token的子文件夹。如果启用“使用本地图片”选项，将会默认从此文件夹加载图片。The sub-directory of the "User Data" directory where imported images/tokens will be saved to when using the "Save Imported Images to Server" option or the "Save Imported Tokens to Server" option. If the "Use Local Images" option is enabled, images will be loaded from this directory by default.`,
+ 						default: `assets/${SharedConsts.MODULE_ID_FAKE}`,
+ 						type: "string",
+ 						additionalStyleClasses: ["code"],
+ 					},
+ 					isPreferFoundryImages: {
+-						name: "Prefer Foundry/System Images",
+-						help: `If enabled, portraits for actors and images for items will be sourced from built-in compendiums first, then Plutonium second. If disabled, portraits/images will be sourced from Plutonium first, then built-in compendiums second.`,
++						name: "优先使用Foundry/System图片",
++						help: `如果启用，角色和物品的图片将优先使用合集包的，然后是Plutonium。如果禁用，肖像/图片将优先使用Plutonium的，然后是合集包的。If enabled, portraits for actors and images for items will be sourced from built-in compendiums first, then Plutonium second. If disabled, portraits/images will be sourced from Plutonium first, then built-in compendiums second.`,
+ 						default: false,
+ 						type: "boolean",
+ 					},
+ 					isPreferFoundryTokens: {
+-						name: "Prefer Foundry/System Tokens",
+-						help: `If enabled, tokens will be sourced from built-in compendiums first, then Plutonium second. If disabled, tokens will be sourced from Plutonium first, then built-in compendiums second.`,
++						name: "优先使用Foundry/System Tokens",
++						help: `如果启用，Token将优先使用合集包的，然后是Plutonium。如果禁用，肖像/图片将优先使用Plutonium的，然后是合集包的。If enabled, tokens will be sourced from built-in compendiums first, then Plutonium second. If disabled, tokens will be sourced from Plutonium first, then built-in compendiums second.`,
+ 						default: false,
+ 						type: "boolean",
+ 					},
+@@ -1608,84 +1608,84 @@
+ 				settingsAdvanced: {
+ 					...ConfigConsts._template_getImporterToggles(),
+ 					minimumRoleDirectory: ConfigConsts._template_getMinimumRole({
+-						name: "Minimum Permission Level for Directory Buttons",
++						name: "目录按钮的最小权限等级",
+ 						help: `"Import" buttons in the sidebar will be hidden for any user with a role less than the chosen role.`,
+ 						dfault: CONST.USER_ROLES.ASSISTANT,
+ 						isReloadRequired: true,
+ 					}),
+ 					isTreatJournalEntriesAsFolders: {
+-						name: "Treat Journal Entries as Folders",
++						name: "将日记条目视为文件夹",
+ 						help: `If enabled, Journal Entries are treated as an additional folder level for the purpose of organising imports, etc.`,
+ 						default: true,
+ 						type: "boolean",
+ 						isReloadRequired: true,
+ 					},
+ 					isUseLocalImages: {
+-						name: "Use Local Images",
++						name: "使用本地图片",
+ 						help: `If enabled, images will be sourced from the "Image/Token Directory" directory, defined above.`,
+ 						default: false,
+ 						type: "boolean",
+ 					},
+ 					isStrictMatching: {
+-						name: "Use Strict Entity Matching",
++						name: "使用严格匹配项",
+ 						help: `If enabled, any Plutonium feature which searches for existing data (for example, the class importer attempting to find existing class levels in a given class) will match by name and source. If disabled, only name is used.`,
+ 						default: false,
+ 						type: "boolean",
+ 						isPlayerEditable: true,
+ 					},
+ 					summonsFolderName: {
+-						name: "Summons Folder Name",
++						name: "召唤物文件夹名",
+ 						help: `When summoning a creature from a "Summon"-type spell, the importer will attempt to create and store the imported creature in this folder.`,
+ 						type: "string",
+-						default: "Summons",
++						default: "召唤物",
+ 					},
+ 					tempFolderName: {
+-						name: "Temp Folder Name",
++						name: "临时文件夹名",
+ 						help: `The name of a temporary folder created/deleted by some operations. Note that the importer will delete this folder regardless of its contents, as anything contained within it is assumed to be a temporary entity created by the importer.`,
+ 						type: "string",
+-						default: "Temp",
++						default: "临时",
+ 					},
+ 					isUseAdvancementBackingCompendium: {
+-						name: "Use Advancement-Backing Compendium",
++						name: "使用支持增强的合集包",
+ 						help: `If enabled, imported features with advancement links will be copied to, and referenced from, a compendium.`,
+ 						default: true,
+ 						type: "boolean",
+ 					},
+ 					isAutoAddAdditionalFonts: {
+-						name: "Automatically Add Extra Fonts",
++						name: "自动增加额外字体",
+ 						help: `If enabled, and you import content which requires additional fonts, these fonts will be added to your game's "Additional Fonts" setting.`,
+ 						default: true,
+ 						type: "boolean",
+ 					},
+ 					weaponTargetDefault: {
+-						name: "Default Weapon Target",
++						name: "默认武器目标",
+ 						help: `Controls the target information used when importing a weapon (as either an item via the Item Importer, or as a creature feature via the Creature or Creature Feature Importers) if no specific target information is available.`,
+ 						default: ConfigConsts.C_IMPORT_WEAPON_TARGET_DEFAULT__NONE,
+ 						type: "enum",
+ 						values: [
+ 							{
+ 								value: ConfigConsts.C_IMPORT_WEAPON_TARGET_DEFAULT__NONE,
+-								name: `None`,
++								name: `无`,
+ 							},
+ 							{
+ 								value: ConfigConsts.C_IMPORT_WEAPON_TARGET_DEFAULT__CREATURE_OR_OBJECT,
+-								name: `Creature or Object`,
++								name: `生物或物件`,
+ 							},
+ 							{
+ 								value: ConfigConsts.C_IMPORT_WEAPON_TARGET_DEFAULT__CREATURE,
+-								name: `Creature`,
++								name: `生物`,
+ 							},
+ 						],
+ 					},
+ 					isActivateSidebarTabOnImport: {
+-						name: "Auto-Switch Sidebar Tabs",
++						name: "自动切换侧边栏标签页",
+ 						help: `When importing to a sidebar tab, automatically switch to that tab.`,
+ 						default: true,
+ 						type: "boolean",
+ 						isPlayerEditable: true,
+ 					},
+ 					isDebugActivityUnusedDamageBlocks: {
+-						name: "Debug Unused Activity Damage Blocks",
++						name: "Debug 未使用的活动伤害块",
+ 						help: `Log a warning when an entry has likely damage rolls, but no damage activities.`,
+ 						type: "boolean",
+ 						default: false,
+@@ -1701,7 +1701,7 @@
+ 				},
+ 				settingsHacks: {
+ 					isSkipCompendiumImageFetch: {
+-						name: "Skip Compendium Image Fetch",
++						name: "跳过从合集包提取图片",
+ 						help: `If enabled, icons will not be fetched from compendiums during import.`,
+ 						default: false,
+ 						type: "boolean",
+@@ -1710,7 +1710,7 @@
+ 				},
+ 			},
+ 			importCreature: {
+-				name: "Import (Creatures)",
++				name: "导入（生物）",
+ 				settings: {
+ 					ownership: ConfigConsts._template_getEntityOwnership(`The default (i.e. used for all players unless a player-specific ownership level is set) ownership for an imported creature.`),
+ 					isImportBio: {
+@@ -1732,7 +1732,7 @@
+ 						type: "boolean",
+ 					},
+ 					isImportVariantsAsFeatures: {
+-						name: "Import Variants as Features",
++						name: "将变体导入为特性",
+ 						help: `If enabled, any inset variant boxes associated with a creature will be imported into that creature's features.`,
+ 						default: false,
+ 						type: "boolean",
+@@ -1740,53 +1740,53 @@
+ 					...ConfigConsts._template_getTokenSettings({actorType: "npc"}),
+ 					...ConfigConsts._template_getTokenSettingsDynamicRing(),
+ 					itemWeightAndValueSizeScaling: {
+-						name: "Item Weight & Value Scaling",
++						name: "物品重量和价值计算方法",
+ 						help: `The method by which to scale the weights and values of non-standard-sizes items carried by creatures.`,
+ 						default: ConfigConsts.C_CREATURE_ITEM_SCALING__NONE,
+ 						type: "enum",
+ 						values: [
+ 							{
+ 								value: ConfigConsts.C_CREATURE_ITEM_SCALING__NONE,
+-								name: "No scaling",
++								name: "不计算",
+ 							},
+ 							{
+ 								value: ConfigConsts.C_CREATURE_ITEM_SCALING__MULTIPLICATIVE,
+-								name: `"Barding" scaling (multiplicative)`,
++								name: `"Barding" scaling (乘法)`,
+ 								help: `Based on the rules for calculating the weight and cost of barding, as presented in the Player's Handbook (p. 155).`,
+ 							},
+ 							{
+ 								value: ConfigConsts.C_CREATURE_ITEM_SCALING__EXPONENTIAL,
+-								name: `"Gurt's Greataxe" scaling (exponential)`,
++								name: `"Gurt's Greataxe" scaling (指数)`,
+ 								help: `Based on the giant-size greateaxe of the same name found in Storm King's Thunder (p. 234).`,
+ 							},
+ 						],
+ 					},
+ 					isMetricDistance: {
+-						name: "Convert Speeds to Metric",
++						name: "速度换算为公制单位",
+ 						help: `Whether or not creature speed units should be converted to an approximate metric equivalent (${ConfigConsts._DISP_METRIC_FEET}).`,
+ 						default: false,
+ 						type: "boolean",
+ 					},
+ 					spellcastingPrimaryTraitMode: {
+-						name: "Spellcasting Primary Trait Selection Method",
++						name: "主要施法特质选择方法",
+ 						help: `The method by which a primary spellcasting trait (i.e., the spellcasting trait used to set spellcasting ability, spell DC, and spell attack bonus) is selected if a creature has multiple spellcasting traits with associated ability scores.`,
+ 						default: ConfigConsts.C_CREATURE_SPELLCASTING_PRIMARY_SELECTOR__HIGHEST_SPELL_COUNT,
+ 						type: "enum",
+ 						values: [
+ 							{
+ 								value: ConfigConsts.C_CREATURE_SPELLCASTING_PRIMARY_SELECTOR__HIGHEST_SPELL_COUNT,
+-								name: "Highest spell count",
++								name: "最多的法术数量",
+ 								help: `Use whichever spellcasting trait has the most spells listed.`,
+ 							},
+ 							{
+ 								value: ConfigConsts.C_CREATURE_SPELLCASTING_PRIMARY_SELECTOR__HIGHEST_ABILITY_SCORE,
+-								name: `Highest ability score`,
++								name: `最高的属性值`,
+ 								help: `Use whichever spellcasting trait has the highest associated ability score. Note that this may prefer innate spellcasting traits over spellcasting class levels.`,
+ 							},
+ 						],
+ 					},
+ 					nameTags: {
+-						name: "Add Tag Suffixes to Names",
++						name: "名字前增加标签前缀",
+ 						help: `Add tags to an imported creature's name, to allow easier searching (especially within compendiums).`,
+ 						default: {
+ 							[ConfigConsts.C_CREATURE_NAMETAGS_CR]: false,
+@@ -1795,9 +1795,9 @@
+ 						},
+ 						type: "multipleChoice",
+ 						choices: [
+-							{value: ConfigConsts.C_CREATURE_NAMETAGS_CR, name: "Add [CR] tag"},
+-							{value: ConfigConsts.C_CREATURE_NAMETAGS_TYPE, name: "Add [type] tag"},
+-							{value: ConfigConsts.C_CREATURE_NAMETAGS_TYPE_WITH_TAGS, name: "Add [type (with tags)] tag"},
++							{value: ConfigConsts.C_CREATURE_NAMETAGS_CR, name: "增加 [CR] 标签"},
++							{value: ConfigConsts.C_CREATURE_NAMETAGS_TYPE, name: "增加 [类型] 标签"},
++							{value: ConfigConsts.C_CREATURE_NAMETAGS_TYPE_WITH_TAGS, name: "增加 [类型 (子类型)] 标签"},
+ 						],
+ 					},
+ 					isAddSoundEffect: {
+@@ -1809,7 +1809,7 @@
+ 				},
+ 				settingsAdvanced: {
+ 					additionalDataCompendium: {
+-						name: "Additional Data Compendiums",
++						name: "额外数据合集包",
+ 						help: `A list of compendiums that the Creature Importer will attempt to pull additional data (including art) from rather than use the default Plutonium icons.`,
+ 						default: [
+ 							...ConfigConsts._PACK_IDS__SRD_CREATURES,
+@@ -1821,7 +1821,7 @@
+ 						documentType: "Actor",
+ 					},
+ 					additionalDataCompendiumFeatures: {
+-						name: "Additional Data Compendiums (Features)",
++						name: "额外数据合集包 (特性)",
+ 						help: `A list of compendiums that the Creature Importer will attempt to pull additional data (including art) from rather than use the default Plutonium icons.`,
+ 						default: [
+ 							...ConfigConsts._PACK_IDS__SRD_CREATURE_FEATURES,
+@@ -1831,26 +1831,26 @@
+ 						documentType: "Item",
+ 					},
+ 					isUseTokenImageAsPortrait: {
+-						name: "Use Token Image as Portrait",
++						name: "使用Token图作为肖像",
+ 						help: `If enabled, a creature's token image will be preferred over its portrait image when populating its sheet portrait during import.`,
+ 						default: false,
+ 						type: "boolean",
+ 					},
+ 					...ConfigConsts._template_getActorImportOverwriteSettings(),
+ 					isAddFakeClassToCharacter: {
+-						name: "Add Class to Creatures Imported as Player Characters",
++						name: "导入作为玩家角色的生物时增加职业",
+ 						help: `If enabled, when importing a creature as a Player Character ("character"-type actor) a class item will be added to the actor's sheet, in order to set proficiency bonus and spellcasting levels.`,
+ 						default: true,
+ 						type: "boolean",
+ 					},
+ 					isUseStaticAc: {
+-						name: "Use Static AC Values",
++						name: "使用静态AC值",
+ 						help: `If enabled, creature AC will be imported as a static number (rather than relying on the sheet's formula calculation), and creature armor will be imported as unequipped.`,
+ 						default: false,
+ 						type: "boolean",
+ 					},
+ 					isUseCustomNaturalAc: {
+-						name: "Use Custom Natural Armor Formula",
++						name: "使用自定义天生护甲公式",
+ 						help: `If enabled, creatures with natural armor will have their armor formula broken down as "@attributes.ac.armor + @attributes.ac.dex + <naturalBonus>", allowing any later Dexterity score changes to be reflected in the creatures AC.`,
+ 						default: false,
+ 						type: "boolean",
+@@ -1858,7 +1858,7 @@
+ 				},
+ 				settingsHacks: {
+ 					isUsePathfinderTokenPackBestiariesImages: {
+-						name: "Use &quot;Pathfinder Token Pack: Bestiaries&quot; Tokens/Portraits",
++						name: "使用 &quot;Pathfinder Token Pack: Bestiaries&quot; 的Tokens/肖像",
+ 						help: `If enabled, and the "Pathfinder Token Pack: Bestiaries" module is installed and enabled, the importer will attempt to use token and portrait art from the "Pathfinder Token Pack: Bestiaries" module.`,
+ 						default: false,
+ 						type: "boolean",
+@@ -1866,12 +1866,12 @@
+ 				},
+ 			},
+ 			importCreatureFeature: {
+-				name: "Import (Creature Features)",
++				name: "导入（生物特性）",
+ 				settings: {
+ 					ownership: ConfigConsts._template_getEntityOwnership(`The default (i.e. used for all players unless a player-specific ownership level is set) ownership for an imported creature feature.`),
+ 					...ConfigConsts._template_getTargetTemplatePrompt({namePlural: "creature features"}),
+ 					isSecretWrapAttacks: {
+-						name: `&quot;Secret&quot; Action Descriptions`,
++						name: `&quot;Secret&quot; 动作说明`,
+ 						help: `If enabled, creature action descriptions will be wrapped in "Secret" blocks, which are not shown when rolling.`,
+ 						default: false,
+ 						type: "boolean",
+@@ -1883,7 +1883,7 @@
+ 						type: "boolean",
+ 					},
+ 					isMetricDistance: {
+-						name: "Convert Ranges to Metric",
++						name: "换算范围为公制单位",
+ 						help: `Whether or not creature feature range units should be converted to an approximate metric equivalent (${ConfigConsts._DISP_METRIC_FEET}).`,
+ 						default: false,
+ 						type: "boolean",
+@@ -1895,7 +1895,7 @@
+ 					//   still lacking built-in support for the moment. See:
+ 					//   - https://github.com/foundryvtt/dnd5e/issues/4205
+ 					isSplitMeleeRangedAttack: {
+-						name: `Split &quot;Melee or Ranged Attack&quot; Actions`,
++						name: `将 &quot;近战或远程攻击&quot; 拆分为两个动作`,
+ 						help: `If enabled, the importer will create two sheet items per "Melee or Ranged Attack" action, each with the appropriate range set.`,
+ 						default: false,
+ 						type: "boolean",
+@@ -1904,7 +1904,7 @@
+ 						},
+ 					},
+ 					isPreferFlatSavingThrows: {
+-						name: "Prefer Flat Saving Throws",
++						name: "优先写死的豁免值",
+ 						help: `If enabled, a saving throw for a sheet item will always have "Custom Formula" scaling, with the "DC Formula" set to match the number in the creature's stat block. If disabled, a sheet item's saving throw scaling may be set as an ability score, provided that doing so produces the same value for the DC as is listed in the creature's stat block.`,
+ 						default: false,
+ 						type: "boolean",
+@@ -1912,13 +1912,13 @@
+ 				},
+ 			},
+ 			importVehicle: {
+-				name: "Import (Vehicles)",
++				name: "导入（载具）",
+ 				settings: {
+ 					ownership: ConfigConsts._template_getEntityOwnership(`The default (i.e. used for all players unless a player-specific ownership level is set) ownership for an imported vehicle.`),
+ 					...ConfigConsts._template_getTokenSettings({actorType: "vehicle"}),
+ 					...ConfigConsts._template_getTokenSettingsDynamicRing(),
+ 					isMetricDistance: {
+-						name: "Convert Speeds to Metric",
++						name: "换算速度为公制单位",
+ 						help: `Whether or not vehicle speed units should be converted to an approximate metric equivalent (${ConfigConsts._DISP_METRIC_FEET}; ${ConfigConsts._DISP_METRIC_MILES}).`,
+ 						default: false,
+ 						type: "boolean",
+@@ -1938,7 +1938,7 @@
+ 				},
+ 				settingsAdvanced: {
+ 					additionalDataCompendium: {
+-						name: "Additional Data Compendiums",
++						name: "额外数据合集包",
+ 						help: `A list of compendiums that the vehicle importer will attempt to pull additional data (including art) from rather than use the default Plutonium icons.`,
+ 						default: [
+ 							...ConfigConsts._PACK_IDS__SRD_2024_VEHICLES,
+@@ -1947,7 +1947,7 @@
+ 						documentType: "Actor",
+ 					},
+ 					isUseTokenImageAsPortrait: {
+-						name: "Use Token Image as Portrait",
++						name: "使用Token图作为肖像",
+ 						help: `If enabled, a vehicle's token image will be preferred over its portrait image when populating its sheet portrait during import.`,
+ 						default: false,
+ 						type: "boolean",
+@@ -1957,12 +1957,12 @@
+ 				},
+ 			},
+ 			importVehicleUpgrade: {
+-				name: "Import (Vehicle Upgrades)",
++				name: "导入（载具升级）",
+ 				settings: {
+ 					ownership: ConfigConsts._template_getEntityOwnership(`The default (i.e. used for all players unless a player-specific ownership level is set) ownership for an imported vehicle upgrades.`),
+ 					...ConfigConsts._template_getTargetTemplatePrompt({namePlural: "vehicle upgrades"}),
+ 					isMetricDistance: {
+-						name: "Convert Speeds to Metric",
++						name: "转换速度为公制单位",
+ 						help: `Whether or not vehicle upgrade speed units should be converted to an approximate metric equivalent (${ConfigConsts._DISP_METRIC_FEET}).`,
+ 						default: false,
+ 						type: "boolean",
+@@ -1979,13 +1979,13 @@
+ 				},
+ 			},
+ 			importObject: {
+-				name: "Import (Objects)",
++				name: "导入（物件）",
+ 				settings: {
+ 					ownership: ConfigConsts._template_getEntityOwnership(`The default (i.e. used for all players unless a player-specific ownership level is set) ownership for an imported object.`),
+ 					...ConfigConsts._template_getTokenSettings({actorType: "vehicle"}),
+ 					...ConfigConsts._template_getTokenSettingsDynamicRing(),
+ 					isMetricDistance: {
+-						name: "Convert Speeds to Metric",
++						name: "换算速度为公制单位",
+ 						help: `Whether or not object speed units should be converted to an approximate metric equivalent (${ConfigConsts._DISP_METRIC_FEET}).`,
+ 						default: false,
+ 						type: "boolean",
+@@ -2005,7 +2005,7 @@
+ 				},
+ 				settingsAdvanced: {
+ 					isUseTokenImageAsPortrait: {
+-						name: "Use Token Image as Portrait",
++						name: "使用Token图作为肖像",
+ 						help: `If enabled, an object's token image will be preferred over its portrait image when populating its sheet portrait during import.`,
+ 						default: false,
+ 						type: "boolean",
+@@ -2014,12 +2014,12 @@
+ 				},
+ 			},
+ 			importObjectFeature: {
+-				name: "Import (Object Features)",
++				name: "导入（物件特性）",
+ 				settings: {
+ 					ownership: ConfigConsts._template_getEntityOwnership(`The default (i.e. used for all players unless a player-specific ownership level is set) ownership for an imported object feature.`),
+ 					...ConfigConsts._template_getTargetTemplatePrompt({namePlural: "object features"}),
+ 					isMetricDistance: {
+-						name: "Convert Ranges to Metric",
++						name: "换算范围为公制单位",
+ 						help: `Whether or not object feature range units should be converted to an approximate metric equivalent (${ConfigConsts._DISP_METRIC_FEET}).`,
+ 						default: false,
+ 						type: "boolean",
+@@ -2030,12 +2030,12 @@
+ 				},
+ 			},
+ 			importFeat: {
+-				name: "Import (Feats)",
++				name: "导入（专长）",
+ 				settings: {
+ 					ownership: ConfigConsts._template_getEntityOwnership(`The default (i.e. used for all players unless a player-specific ownership level is set) ownership for an imported feat.`),
+ 					...ConfigConsts._template_getTargetTemplatePrompt({namePlural: "feats"}),
+ 					isMetricDistance: {
+-						name: "Convert Speeds to Metric",
++						name: "换算速度为公制单位",
+ 						help: `Whether or not feat speed units should be converted to an approximate metric equivalent (${ConfigConsts._DISP_METRIC_FEET}).`,
+ 						default: false,
+ 						type: "boolean",
+@@ -2043,7 +2043,7 @@
+ 				},
+ 				settingsAdvanced: {
+ 					additionalDataCompendium: {
+-						name: "Additional Data Compendiums",
++						name: "额外数据合集包",
+ 						help: `A list of compendiums that the feat importer will attempt to pull additional data (including art) from rather than use the default Plutonium icons.`,
+ 						default: [
+ 							...ConfigConsts._PACK_IDS__SRD_2024_FEATS,
+@@ -2062,7 +2062,7 @@
+ 				},
+ 			},
+ 			importBackground: {
+-				name: "Import (Backgrounds)",
++				name: "导入（背景）",
+ 				settings: {
+ 					ownership: ConfigConsts._template_getEntityOwnership(`The default (i.e. used for all players unless a player-specific ownership level is set) ownership for an imported background.`),
+ 					skillCustomizationMode: {
+@@ -2110,7 +2110,7 @@
+ 				},
+ 				settingsAdvanced: {
+ 					additionalDataCompendium: {
+-						name: "Additional Data Compendiums (Backgrounds)",
++						name: "额外数据合集包（背景）",
+ 						help: `A list of compendiums that the background importer will attempt to pull additional data (including art) from rather than use the default Plutonium icons.`,
+ 						default: [
+ 							...ConfigConsts._PACK_IDS__SRD_BACKGROUNDS_AND_BACKGROUND_FEATURES,
+@@ -2121,7 +2121,7 @@
+ 						documentType: "Item",
+ 					},
+ 					additionalDataCompendiumFeatures: {
+-						name: "Additional Data Compendiums (Features)",
++						name: "额外数据合集包（特性）",
+ 						help: `A list of compendiums that the background importer will attempt to pull additional data (including art) from rather than use the default Plutonium icons.`,
+ 						default: [
+ 							...ConfigConsts._PACK_IDS__SRD_BACKGROUNDS_AND_BACKGROUND_FEATURES,
+@@ -2141,18 +2141,18 @@
+ 				},
+ 			},
+ 			importBackgroundFeature: {
+-				name: "Import (Background Features)",
++				name: "导入（背景特性）",
+ 				settings: {
+ 					ownership: ConfigConsts._template_getEntityOwnership(`The default (i.e. used for all players unless a player-specific ownership level is set) ownership for an imported background feature.`),
+-					...ConfigConsts._template_getTargetTemplatePrompt({namePlural: "background features"}),
++					...ConfigConsts._template_getTargetTemplatePrompt({namePlural: "背景特性"}),
+ 				},
+ 			},
+ 			importClass: {
+-				name: "Import (Classes & Subclasses)",
++				name: "导入（职业 & 子职）",
+ 				settings: {
+ 					ownership: ConfigConsts._template_getEntityOwnership(`The default (i.e. used for all players unless a player-specific ownership level is set) ownership for an imported class or subclass.`),
+ 					isAddUnarmedStrike: {
+-						name: "Add Unarmed Strike",
++						name: "添加徒手打击",
+ 						help: `If enabled, importing a class to an actor will create an "Unarmed Strike" weapon, unless one already exists.`,
+ 						default: true,
+ 						type: "boolean",
+@@ -2201,25 +2201,25 @@
+ 						isPlayerEditable: true,
+ 					},
+ 					hpIncreaseMode: ConfigConsts._template_class_getHpIncreaseMode({
+-						name: "Hit Points Increase Mode",
++						name: "生命值增加模式",
+ 						help: `Determines how Hit Points are calculated when using the Class Importer to level up. If left unspecified, a user will be prompted to choose the mode each time their Hit Points are increased by the Class Importer.`,
+ 						dfault: null,
+ 					}),
+ 					hpIncreaseModeCustomRollFormula: ConfigConsts._template_class_getHpIncreaseModeCustomRollFormula({
+-						name: "Hit Points Increase Custom Roll Formula",
++						name: "生命值增加自定义掷骰公式",
+ 						nameHpIncreaseMode: "Hit Points Increase Mode",
+ 					}),
+ 					hpIncreaseModeSidekick: ConfigConsts._template_class_getHpIncreaseMode({
+-						name: "Hit Points Increase Mode (Sidekicks)",
++						name: "生命值增加模式 (协力者)",
+ 						help: `Determines how Hit Points are calculated when using the Class Importer to level up a sidekick. If left unspecified, a user will be prompted to choose the mode each time their Hit Points are increased by the Class Importer.`,
+ 						dfault: null,
+ 					}),
+ 					hpIncreaseModeCustomRollFormulaSidekick: ConfigConsts._template_class_getHpIncreaseModeCustomRollFormula({
+-						name: "Hit Points Increase Custom Roll Formula (Sidekicks)",
++						name: "生命值增加自定义掷骰公式 (协力者)",
+ 						nameHpIncreaseMode: "Hit Points Increase Mode (Sidekicks)",
+ 					}),
+ 					isUseBaldursGateIcons: {
+-						name: "Use <i>Baldur's Gate 3</i> Icons",
++						name: "使用博德之门3的图标",
+ 						help: `If enabled, class and subclass icons from the 2023 game "Baldur's Gate 3" will be used, where available.`,
+ 						default: true,
+ 						type: "boolean",
+@@ -2228,20 +2228,20 @@
+ 				},
+ 				settingsAdvanced: {
+ 					isDisplayOnLevelZeroCharacters: {
+-						name: `Display &quot;Level Up&quot; Button on New Characters`,
++						name: `在新角色中显示 &quot;升级&quot; 按钮`,
+ 						help: `If enabled, the "Level Up" button will be displayed on character actors with no levels.`,
+ 						default: true,
+ 						type: "boolean",
+ 						isPlayerEditable: true,
+ 					},
+ 					isLevelUpButtonDisabledUntilEnoughExperience: {
+-						name: `Disable the &quot;Level Up&quot; Button Until Character Has Enough XP`,
++						name: `在角色XP不足时禁用&quot;升级&quot; 按钮`,
+ 						help: `If enabled, the "Level Up" button will be disabled (though still visible) on characters who do not have sufficient XP to level up.`,
+ 						default: true,
+ 						type: "boolean",
+ 					},
+ 					additionalDataCompendiumClasses: {
+-						name: "Additional Data Compendiums (Classes)",
++						name: "额外数据合集包（职业）",
+ 						help: `A list of compendiums that the class importer will attempt to pull additional data (including art) from rather than use the default Plutonium icons.`,
+ 						default: [
+ 							...ConfigConsts._PACK_IDS__SRD_CLASSES,
+@@ -2252,7 +2252,7 @@
+ 						documentType: "Item",
+ 					},
+ 					additionalDataCompendiumSubclasses: {
+-						name: "Additional Data Compendiums (Subclasses)",
++						name: "额外数据合集包（子职业）",
+ 						help: `A list of compendiums that the class importer will attempt to pull additional data (including art) from rather than use the default Plutonium icons.`,
+ 						default: [
+ 							...ConfigConsts._PACK_IDS__SRD_SUBCLASSES,
+@@ -2263,7 +2263,7 @@
+ 						documentType: "Item",
+ 					},
+ 					additionalDataCompendiumFeatures: {
+-						name: "Additional Data Compendiums (Features)",
++						name: "额外数据合集包（特性）",
+ 						help: `A list of compendiums that the class importer will attempt to pull additional data (including art) from rather than use the default Plutonium icons.`,
+ 						default: [
+ 							...ConfigConsts._PACK_IDS__SRD_CLASS_FEATURES,
+@@ -2281,14 +2281,14 @@
+ 						type: "boolean",
+ 					},
+ 					isUseDefaultSubclassImage: {
+-						name: "Subclass Default Image Fallback",
+-						help: `If enabled, when importing a subclass which has no well-defined image, use a default image based on class. If disabled, a generic black and white image will be used as a fallback instead.`,
++						name: "默认回滚子职图片",
++						help: `若启用，当导入的子职没有图片时，使用主职业的图片；若禁用，则使用空白图片。If enabled, when importing a subclass which has no well-defined image, use a default image based on class. If disabled, a generic black and white image will be used as a fallback instead.`,
+ 						default: true,
+ 						type: "boolean",
+ 						isPlayerEditable: true,
+ 					},
+ 					isHideSubclassRows: {
+-						name: "Hide Subclasses in Class Importer",
++						name: "在职业导入器中隐藏子职业",
+ 						help: `If enabled, the class/subclass list in the Class Importer will only show classes.`,
+ 						default: false,
+ 						type: "boolean",
+@@ -2297,13 +2297,13 @@
+ 				},
+ 			},
+ 			importClassSubclassFeature: {
+-				name: "Import (Class & Sub. Features)",
++				name: "导入（职业 & 子职特性）",
+ 				help: "Import (Class & Subclass Features)",
+ 				settings: {
+ 					ownership: ConfigConsts._template_getEntityOwnership(`The default (i.e. used for all players unless a player-specific ownership level is set) ownership for an imported class/subclass feature.`),
+ 					...ConfigConsts._template_getTargetTemplatePrompt({namePlural: "class/subclass features"}),
+ 					isMetricDistance: {
+-						name: "Convert Speeds to Metric",
++						name: "换算速度为公制单位",
+ 						help: `Whether or not class/subclass feature speed units should be converted to an approximate metric equivalent (${ConfigConsts._DISP_METRIC_FEET}).`,
+ 						default: false,
+ 						type: "boolean",
+@@ -2318,28 +2318,28 @@
+ 						type: "boolean",
+ 					},
+ 					deduplicateRefSelectionMode: {
+-						name: "Deduplicate Nested Feature Selection",
++						name: "嵌套特性选择去重",
+ 						help: `When importing a selected list of class/subclass features, this determines whether the importer should automatically deselect a feature which is nested inside another, already-selected, feature.`,
+ 						default: ConfigConsts.C_IMPORT_CLASS_FEATURE_MODE_DEDUPLICATE,
+ 						type: "enum",
+ 						values: [
+ 							{
+ 								value: ConfigConsts.C_IMPORT_CLASS_FEATURE_MODE_DEDUPLICATE,
+-								name: `Deduplicate`,
++								name: `去重`,
+ 							},
+ 							{
+ 								value: ConfigConsts.C_IMPORT_CLASS_FEATURE_MODE_PROMPT,
+-								name: `Prompt On Duplicate`,
++								name: `重复时询问`,
+ 							},
+ 							{
+ 								value: ConfigConsts.C_IMPORT_CLASS_FEATURE_MODE_ALLOW,
+-								name: `Allow Duplicates`,
++								name: `保留重复项`,
+ 							},
+ 						],
+ 						isPlayerEditable: true,
+ 					},
+ 					isUseDefaultFeatureImage: {
+-						name: "Class/Subclass Default Image Fallback",
++						name: "默认回滚职业/子职图片",
+ 						help: `If enabled, when importing a feature which has no well-defined image, use a default image based on class. If disabled, a generic black and white image will be used as a fallback instead.`,
+ 						default: true,
+ 						type: "boolean",
+@@ -2348,7 +2348,7 @@
+ 				},
+ 				settingsHacks: {
+ 					isLevelPrefixNames: {
+-						name: "Add &quot;Level&quot; Debug Prefix to Feature Names",
++						name: "在特性名前增加 &quot;等级&quot; Debug 前缀",
+ 						help: `If enabled, a class/subclass feature will have a Foundry-alphabetical-sort-friendly "Level" prefix added to its name.`,
+ 						default: false,
+ 						type: "boolean",
+@@ -2357,85 +2357,85 @@
+ 				},
+ 			},
+ 			importItem: {
+-				name: "Import (Items)",
++				name: "导入（物品）",
+ 				settings: {
+-					ownership: ConfigConsts._template_getEntityOwnership(`The default (i.e. used for all players unless a player-specific ownership level is set) ownership for an imported item.`),
++					ownership: ConfigConsts._template_getEntityOwnership(`导入物品的默认权限（对所有玩家生效，除非对玩家额外设置了权限等级）`),
+ 					isAddActiveEffects: {
+-						name: "Populate Active Effects",
++						name: "填充激活效应",
+ 						help: `If items should have active effects created during import.`,
+ 						default: true,
+ 						type: "boolean",
+ 						// No player editable, since calculations are different with/without this option
+ 					},
+ 					isMetricDistance: {
+-						name: "Convert Ranges to Metric",
+-						help: `Whether or not item range units should be converted to an approximate metric equivalent (${ConfigConsts._DISP_METRIC_FEET}).`,
++						name: "换算范围为公制单位",
++						help: `是否将物品的范围单位换算为近似的公制单位（${ConfigConsts._DISP_METRIC_FEET}）。Whether or not item range units should be converted to an approximate metric equivalent`,
+ 						default: false,
+ 						type: "boolean",
+ 					},
+ 					isMetricWeight: {
+-						name: "Convert Item Weights to Metric",
+-						help: `Whether or not item weight units should be converted to an approximate metric equivalent (${ConfigConsts._DISP_METRIC_POUNDS}).`,
++						name: "换算重量为公制单位",
++						help: `是否将物品的重量单位换算为近似的公制单位（${ConfigConsts._DISP_METRIC_POUNDS}）。Whether or not item weight units should be converted to an approximate metric equivalent`,
+ 						default: false,
+ 						type: "boolean",
+ 					},
+ 					isMetricVolume: {
+-						name: "Convert Item Volumes to Metric",
+-						help: `Whether or not item volume units should be converted to an approximate metric equivalent (${ConfigConsts._DISP_METRIC_CUBIC_FEET}).`,
++						name: "换算体积为公制单位",
++						help: `是否将物品的体积单位换算为近似的公制单位（${ConfigConsts._DISP_METRIC_CUBIC_FEET}）。Whether or not item volume units should be converted to an approximate metric equivalent (${ConfigConsts._DISP_METRIC_CUBIC_FEET}).`,
+ 						default: false,
+ 						type: "boolean",
+ 					},
+ 					isSetValueFromRarity: {
+-						name: "Set Value From Rarity",
+-						help: `Whether or not a magic item should have its value set based on its rarity. (The "Magic Item Values by Rarity" rule can be found in the ${Parser.sourceJsonToAbv(Parser.SRC_XDMG)}, page 217.)`,
++						name: "依据稀有度定价",
++						help: `魔法物品是否依据稀有度定价 （"魔法物品根据稀有度的定价" 的规则可以查阅《${Parser.sourceJsonToAbv(Parser.SRC_XDMG)}》第217页。）Whether or not a magic item should have its value set based on its rarity. (The "Magic Item Values by Rarity" rule can be found in the ${Parser.sourceJsonToAbv(Parser.SRC_XDMG)}, page 217.)`,
+ 						default: true,
+ 						isReloadRequired: true,
+ 						type: "boolean",
+ 					},
+ 					inventoryStackingMode: {
+-						name: "Inventory Stacking Mode",
+-						help: `If imported items should "stack" with existing items when imported to an actor's inventory. If stacking is allowed, the importer will check for an existing item when importing an item to an actor's sheet. If the item already exists, the importer will increase the quantity of that item in the actor's inventory, rather than create a new copy of the item in the actor's inventory.`,
++						name: "堆叠模式",
++						help: `导入的物品是否与角色仓库中的其他相同物品堆叠。如果允许堆叠，则导入器将会检查角色清单中的其他物品，如果该物品已经存在，则会直接将数量增加，而不是创建一个该物品的副本。If imported items should "stack" with existing items when imported to an actor's inventory. If stacking is allowed, the importer will check for an existing item when importing an item to an actor's sheet. If the item already exists, the importer will increase the quantity of that item in the actor's inventory, rather than create a new copy of the item in the actor's inventory.`,
+ 						default: ConfigConsts.C_ITEM_ATTUNEMENT_SMART,
+ 						type: "enum",
+ 						values: [
+ 							{
+ 								value: ConfigConsts.C_ITEM_ATTUNEMENT_NEVER,
+-								name: `Never Stack`,
++								name: `永不堆叠`,
+ 							},
+ 							{
+ 								value: ConfigConsts.C_ITEM_ATTUNEMENT_SMART,
+-								name: `Sometimes Stack (e.g. consumables, throwables)`,
++								name: `部分堆叠 (例：消耗品、投掷物)`,
+ 							},
+ 							{
+ 								value: ConfigConsts.C_ITEM_ATTUNEMENT_ALWAYS,
+-								name: `Always Stack`,
++								name: `堆叠所有`,
+ 							},
+ 						],
+ 					},
+ 					isSplitPacksActor: {
+-						name: "Import Packs to Actors as Constituent Items",
+-						help: `If "pack" items (explorer's pack, dungeoneer's pack) should be broken down and imported as their constituent items when importing to an actor's items.`,
++						name: "导入时拆分套组",
++						help: `在导入套组类物品（探索套组、地城套组等）时是否将其拆分为独立的物品。If "pack" items (explorer's pack, dungeoneer's pack) should be broken down and imported as their constituent items when importing to an actor's items.`,
+ 						default: true,
+ 						type: "boolean",
+ 						isPlayerEditable: true,
+ 					},
+ 					isSplitAtomicPacksActor: {
+-						name: "Import Item Stacks to Actors as Constituent Items",
+-						help: `If an item which is formed of multiple constituent items of the same type, such as "Bag of Ball Bearings (1,000)", should be split up into its constituent items (a "Ball Bearing" item with its sheet quantity set to 1,000, in this example).`,
++						name: "导入时拆分堆叠物品",
++						help: `在导入堆叠物品（滚珠袋(1000)等）时是否将其拆分为单个物品并设置其数量。在前例中，将导入“滚珠袋”并将其数量设置为1000。If an item which is formed of multiple constituent items of the same type, such as "Bag of Ball Bearings (1,000)", should be split up into its constituent items (a "Ball Bearing" item with its sheet quantity set to 1,000, in this example).`,
+ 						default: false,
+ 						type: "boolean",
+ 						isPlayerEditable: true,
+ 					},
+ 					throwables: {
+-						name: "Throwing Items",
+-						help: `Items which will be stacked when "Inventory Stacking Mode" is set to "Sometimes Stack".`,
++						name: "投掷物",
++						help: `当堆叠模式设置为“部分堆叠”时，可堆叠的物品。Items which will be stacked when "Inventory Stacking Mode" is set to "Sometimes Stack".`,
+ 						default: ["Handaxe", "Javelin", "Light Hammer", "Dart", "Net"],
+ 						type: "arrayStringShort",
+ 						isPlayerEditable: true,
+ 					},
+ 					altAbilityScoreByClass: {
+-						name: "Alt Ability Scores by Class",
+-						help: `A list of <class>-<item>-<score> mappings, an entry in which, when importing an item, will change the default ability score used by an item for a member of that class.`,
++						name: "依据职业调整属性值",
++						help: `当导入一个<职业>-<物品>-<属性>映射列表中的物品时，将按照此表中的数值调整属性值。A list of <class>-<item>-<score> mappings, an entry in which, when importing an item, will change the default ability score used by an item for a member of that class.`,
+ 						default: [
+ 							"monk:club:dex",
+ 							"monk:dagger:dex",
+@@ -2465,29 +2465,29 @@
+ 						},
+ 						type: "multipleChoice",
+ 						choices: [
+-							{name: "Directory/Compendium (Mundane)", value: "mundane"},
+-							{name: "Directory/Compendium (Magic)", value: "magic"},
+-							{name: "Actors (Mundane)", value: "mundaneActor"},
+-							{name: "Actors (Magic)", value: "magicActor"},
++							{name: "目录/合集包 (寻常)", value: "mundane"},
++							{name: "目录/合集包 (魔法)", value: "magic"},
++							{name: "角色 (寻常)", value: "mundaneActor"},
++							{name: "角色 (魔法)", value: "magicActor"},
+ 						],
+ 					},
+ 					isImportDescriptionHeader: {
+-						name: "Include Damage, Properties, Rarity, and Attunement in Description",
+-						help: `If enabled, an imported item's description will include text generated from its rarity, attunement requirements, damage, and other properties.`,
++						name: "在描述中增加伤害、词条、稀有度和同调等内容",
++						help: `若启用，则导入的物品描述中会增加此物品的稀有度、同调需求伤害和其他词条等内容。If enabled, an imported item's description will include text generated from its rarity, attunement requirements, damage, and other properties.`,
+ 						default: false,
+ 						type: "boolean",
+ 						isPlayerEditable: true,
+ 					},
+ 					isImportDescriptionProperties: {
+-						name: "Include Property Text in Description",
+-						help: `If enabled, an imported item's description will include text generated from its properties.`,
++						name: "在描述中增加词条内容",
++						help: `若启用，则导入的物品描述中会包含此物品的词条内容。If enabled, an imported item's description will include text generated from its properties.`,
+ 						default: false,
+ 						type: "boolean",
+ 						isPlayerEditable: true,
+ 					},
+ 					isImportDescriptionMastery: {
+-						name: "Include Mastery Text in Description",
+-						help: `If enabled, an imported item's description will include text generated from its mastery.`,
++						name: "在描述中增加精通的内容",
++						help: `若启用，则导入的物品描述中会包含此物品的精通信息。If enabled, an imported item's description will include text generated from its mastery.`,
+ 						default: true,
+ 						type: "boolean",
+ 						isPlayerEditable: true,
+@@ -2495,8 +2495,8 @@
+ 				},
+ 				settingsAdvanced: {
+ 					additionalDataCompendium: {
+-						name: "Additional Data Compendiums",
+-						help: `A list of compendiums that the Item Importer will attempt to pull additional data (including art) from rather than use the default Plutonium icons.`,
++						name: "额外的数据合集包",
++						help: `物品导入器可以拉取的额外合集包数据（包括美术资源）。A list of compendiums that the Item Importer will attempt to pull additional data (including art) from rather than use the default Plutonium icons.`,
+ 						default: [
+ 							...ConfigConsts._PACK_IDS__SRD_ITEMS,
+ 							...ConfigConsts._PACK_IDS__SRD_2024_ITEMS,
+@@ -2507,27 +2507,27 @@
+ 						documentType: "Item",
+ 					},
+ 					replacementDataCompendium: {
+-						name: "Replacement Data Compendiums",
+-						help: `A list of compendiums that the Item Importer will attempt to pull items from, rather than using the data Plutonium would otherwise generate. This is useful when the Item Importer is used by other importers, e.g. when the Creature Importer is adding items to newly-created actors.`,
++						name: "替代的数据合集包",
++						help: `物品导入器可以拉取的合集包列表，用于替代Plutonium原本生成的数据。A list of compendiums that the Item Importer will attempt to pull items from, rather than using the data Plutonium would otherwise generate. This is useful when the Item Importer is used by other importers, e.g. when the Creature Importer is adding items to newly-created actors.`,
+ 						default: [],
+ 						type: "pickerMultiCompendium",
+ 						documentType: "Item",
+ 					},
+ 					...ConfigConsts._template_getActiveEffectsDisabledTransferSettings({name: "items"}),
+ 					isImportDescription: {
+-						name: "Import Text as Description",
+-						help: `If enabled, an item's text will be imported as item description.`,
++						name: "在描述中导入文本",
++						help: `若启用，则物品的文本将会导入为物品的描述。If enabled, an item's text will be imported as item description.`,
+ 						default: true,
+ 						type: "boolean",
+ 					},
+ 				},
+ 			},
+ 			importPsionic: {
+-				name: "Import (Psionics)",
++				name: "导入（灵能）",
+ 				settings: {
+ 					ownership: ConfigConsts._template_getEntityOwnership(`The default (i.e. used for all players unless a player-specific ownership level is set) ownership for an imported psionic.`),
+ 					psiPointsResource: {
+-						name: "Psi Points Resource",
++						name: "灵能点资源",
+ 						help: `The resource consumed by psionics.`,
+ 						default: ConfigConsts.C_SPELL_POINTS_RESOURCE__SHEET_ITEM,
+ 						type: "enum",
+@@ -2544,7 +2544,7 @@
+ 						isPlayerEditable: true,
+ 					},
+ 					psiPointsResourceCustom: {
+-						name: "Psi Points Custom/Legacy Resource",
++						name: "灵能点自定义或过期资源",
+ 						help: `The name of the custom/legacy resource to use if "Custom/Legacy" is selected for "Psi Points Resource", above. This supports legacy resources ("resources.primary", ...), as well as modules that expand the number of available sheet resources, such as "5e-Sheet Resources Plus" (which adds e.g. "resources.fourth", "resources.fifth", ...).`,
+ 						type: "string",
+ 						additionalStyleClasses: ["code"],
+@@ -2553,7 +2553,7 @@
+ 						isPlayerEditable: true,
+ 					},
+ 					isImportAsSpell: {
+-						name: "Import as Spells",
++						name: "导入为法术",
+ 						help: `If enabled, psionics will be imported as spells, rather than features.`,
+ 						default: false,
+ 						type: "boolean",
+@@ -2571,12 +2571,12 @@
+ 				},
+ 			},
+ 			importRace: {
+-				name: "Import (Species)",
++				name: "导入（种族）",
+ 				settings: {
+ 					ownership: ConfigConsts._template_getEntityOwnership(`The default (i.e. used for all players unless a player-specific ownership level is set) ownership for an imported species.`),
+ 					...ConfigConsts._template_getTokenSettings({actorType: "character"}),
+ 					isMetricDistance: {
+-						name: "Convert Speeds to Metric",
++						name: "换算速度为公制单位",
+ 						help: `Whether or not species speed units should be converted to an approximate metric equivalent (${ConfigConsts._DISP_METRIC_FEET}).`,
+ 						default: false,
+ 						type: "boolean",
+@@ -2584,7 +2584,7 @@
+ 				},
+ 				settingsAdvanced: {
+ 					additionalDataCompendium: {
+-						name: "Additional Data Compendiums",
++						name: "额外数据合集包",
+ 						help: `A list of compendiums that the species importer will attempt to pull additional data (including art) from rather than use the default Plutonium icons.`,
+ 						default: [
+ 							...ConfigConsts._PACK_IDS__SRD_RACES_AND_RACE_FEATURES,
+@@ -2603,14 +2603,14 @@
+ 				},
+ 			},
+ 			importRaceFeature: {
+-				name: "Import (Species Features)",
++				name: "导入（种族特性）",
+ 				settings: {
+ 					ownership: ConfigConsts._template_getEntityOwnership(`The default (i.e. used for all players unless a player-specific ownership level is set) ownership for an imported species feature.`),
+ 					...ConfigConsts._template_getTargetTemplatePrompt({namePlural: "Species features"}),
+ 				},
+ 				settingsAdvanced: {
+ 					additionalDataCompendiumFeatures: {
+-						name: "Additional Data Compendiums",
++						name: "额外数据合集包",
+ 						help: `A list of compendiums that the species feature importer will attempt to pull additional data (including art) from rather than use the default Plutonium icons.`,
+ 						default: [
+ 							...ConfigConsts._PACK_IDS__SRD_RACES_AND_RACE_FEATURES,
+@@ -2623,13 +2623,13 @@
+ 				},
+ 			},
+ 			importTable: {
+-				name: "Import (Table)",
++				name: "导入（表格）",
+ 				settings: {
+ 					ownership: ConfigConsts._template_getEntityOwnership(`The default (i.e. used for all players unless a player-specific ownership level is set) ownership for an imported table.`),
+ 				},
+ 				settingsAdvanced: {
+ 					additionalDataCompendium: {
+-						name: "Additional Data Compendiums",
++						name: "额外数据合集包",
+ 						help: `A list of compendiums that the Table Importer will attempt to pull additional data (including art) from rather than use the default Plutonium icons.`,
+ 						default: [
+ 							...ConfigConsts._PACK_IDS__SRD_TABLES,
+@@ -2641,7 +2641,7 @@
+ 				},
+ 			},
+ 			importSpell: {
+-				name: "Import (Spells)",
++				name: "导入（法术）",
+ 				settings: {
+ 					ownership: ConfigConsts._template_getEntityOwnership(`The default (i.e. used for all players unless a player-specific ownership level is set) ownership for an imported spell.`),
+ 					prepareActorSpells: ConfigConsts._template_spell_getPrepareSpellsMode({
+@@ -2850,7 +2850,7 @@
+ 				},
+ 				settingsAdvanced: {
+ 					additionalDataCompendium: {
+-						name: "Additional Data Compendiums",
++						name: "额外数据合集包",
+ 						help: `A list of compendiums that the Spell Importer will attempt to pull additional data (including art) from rather than use the default Plutonium icons.`,
+ 						default: [
+ 							...ConfigConsts._PACK_IDS__SRD_SPELLS,
+@@ -2912,24 +2912,24 @@
+ 				},
+ 			},
+ 			importRule: {
+-				name: "Import (Rules)",
++				name: "导入（规则）",
+ 				settings: {
+ 					ownership: ConfigConsts._template_getEntityOwnership(`The default (i.e. used for all players unless a player-specific ownership level is set) ownership for an imported rule.`),
+ 				},
+ 			},
+ 			importLanguage: {
+-				name: "Import (Languages)",
++				name: "导入（语言）",
+ 				settings: {
+ 					ownership: ConfigConsts._template_getEntityOwnership(`The default (i.e. used for all players unless a player-specific ownership level is set) ownership for an imported language.`),
+ 				},
+ 			},
+ 			importOptionalFeature: {
+-				name: "Import (Options & Features)",
++				name: "导入（可选特性）",
+ 				settings: {
+ 					ownership: ConfigConsts._template_getEntityOwnership(`The default (i.e. used for all players unless a player-specific ownership level is set) ownership for an imported option/feature.`),
+ 					...ConfigConsts._template_getTargetTemplatePrompt({namePlural: "optional features"}),
+ 					isMetricDistance: {
+-						name: "Convert Speeds to Metric",
++						name: "换算速度为公制单位",
+ 						help: `Whether or not optional feature speed units should be converted to an approximate metric equivalent (${ConfigConsts._DISP_METRIC_FEET}).`,
+ 						default: false,
+ 						type: "boolean",
+@@ -2944,7 +2944,7 @@
+ 				},
+ 				settingsAdvanced: {
+ 					additionalDataCompendium: {
+-						name: "Additional Data Compendiums",
++						name: "额外数据合集包",
+ 						help: `A list of compendiums that the optional feature importer will attempt to pull additional data (including art) from rather than use the default Plutonium icons.`,
+ 						default: [
+ 							...ConfigConsts._PACK_IDS__SRD_OPTIONALFEATURES,
+@@ -2964,7 +2964,7 @@
+ 				},
+ 			},
+ 			importConditionDisease: {
+-				name: "Import (Conditions & Diseases)",
++				name: "导入（状态与疾病）",
+ 				settings: {
+ 					ownership: ConfigConsts._template_getEntityOwnership(`The default (i.e. used for all players unless a player-specific ownership level is set) ownership for an imported condition/diseases.`),
+ 				},
+@@ -2979,7 +2979,7 @@
+ 				},
+ 			},
+ 			importCultBoon: {
+-				name: "Import (Cults & Supernatural Boons)",
++				name: "导入（邪教 & 超自然赠礼）",
+ 				settings: {
+ 					ownership: ConfigConsts._template_getEntityOwnership(`The default (i.e. used for all players unless a player-specific ownership level is set) ownership for an imported cult/boon.`),
+ 				},
+@@ -2994,7 +2994,7 @@
+ 				},
+ 			},
+ 			importAction: {
+-				name: "Import (Actions)",
++				name: "导入（动作）",
+ 				settings: {
+ 					ownership: ConfigConsts._template_getEntityOwnership(`The default (i.e. used for all players unless a player-specific ownership level is set) ownership for an imported action.`),
+ 				},
+@@ -3014,7 +3014,7 @@
+ 					ownership: ConfigConsts._template_getEntityOwnership(`The default (i.e. used for all players unless a player-specific ownership level is set) ownership for an imported supernatural gift/reward.`),
+ 					...ConfigConsts._template_getTargetTemplatePrompt({namePlural: "supernatural gift/rewards"}),
+ 					isMetricDistance: {
+-						name: "Convert Speeds to Metric",
++						name: "换算速度为公制单位",
+ 						help: `Whether or not gift/reward speed units should be converted to an approximate metric equivalent (${ConfigConsts._DISP_METRIC_FEET}).`,
+ 						default: false,
+ 						type: "boolean",
+@@ -3031,13 +3031,13 @@
+ 				},
+ 			},
+ 			importCharCreationOption: {
+-				name: "Import (Char. Creation Options)",
++				name: "导入（角色创建选项）",
+ 				help: "Import (Character Creation Options)",
+ 				settings: {
+ 					ownership: ConfigConsts._template_getEntityOwnership(`The default (i.e. used for all players unless a player-specific ownership level is set) ownership for an imported character creation option.`),
+ 					...ConfigConsts._template_getTargetTemplatePrompt({namePlural: "character creation options"}),
+ 					isMetricDistance: {
+-						name: "Convert Speeds to Metric",
++						name: "换算速度为公制单位",
+ 						help: `Whether or not character creation option speed units should be converted to an approximate metric equivalent (${ConfigConsts._DISP_METRIC_FEET}).`,
+ 						default: false,
+ 						type: "boolean",
+@@ -3054,19 +3054,19 @@
+ 				},
+ 			},
+ 			importDeity: {
+-				name: "Import (Deities)",
++				name: "导入（神祇）",
+ 				settings: {
+ 					ownership: ConfigConsts._template_getEntityOwnership(`The default (i.e. used for all players unless a player-specific ownership level is set) ownership for an imported deity.`),
+ 				},
+ 			},
+ 			importRecipe: {
+-				name: "Import (Recipes)",
++				name: "导入（食谱）",
+ 				settings: {
+ 					ownership: ConfigConsts._template_getEntityOwnership(`The default (i.e. used for all players unless a player-specific ownership level is set) ownership for an imported recipe.`),
+ 				},
+ 			},
+ 			importTrap: {
+-				name: "Import (Traps)",
++				name: "导入（陷阱）",
+ 				settings: {
+ 					ownership: ConfigConsts._template_getEntityOwnership(`The default (i.e. used for all players unless a player-specific ownership level is set) ownership for an imported trap.`),
+ 					...ConfigConsts._template_getTokenSettings({actorType: "npc"}),
+@@ -3088,12 +3088,12 @@
+ 				},
+ 			},
+ 			importTrapFeature: {
+-				name: "Import (Trap Features)",
++				name: "导入（陷阱特性）",
+ 				settings: {
+ 					ownership: ConfigConsts._template_getEntityOwnership(`The default (i.e. used for all players unless a player-specific ownership level is set) ownership for an imported trap feature.`),
+-					...ConfigConsts._template_getTargetTemplatePrompt({namePlural: "trap features"}),
++					...ConfigConsts._template_getTargetTemplatePrompt({namePlural: "陷阱特性"}),
+ 					isMetricDistance: {
+-						name: "Convert Ranges to Metric",
++						name: "换算范围为公制单位",
+ 						help: `Whether or not trap feature range units should be converted to an approximate metric equivalent (${ConfigConsts._DISP_METRIC_FEET}).`,
+ 						default: false,
+ 						type: "boolean",
+@@ -3104,30 +3104,30 @@
+ 				},
+ 			},
+ 			importHazard: {
+-				name: "Import (Hazards)",
++				name: "导入（危害）",
+ 				settings: {
+ 					ownership: ConfigConsts._template_getEntityOwnership(`The default (i.e. used for all players unless a player-specific ownership level is set) ownership for an imported hazard.`),
+ 				},
+ 			},
+ 			importAdventure: {
+-				name: "Import (Adventures)",
++				name: "导入（冒险）",
+ 				settings: {
+ 					ownership: ConfigConsts._template_getEntityOwnership(`The default (i.e. used for all players unless a player-specific ownership level is set) ownership for an imported adventure.`),
+ 					isUseModdedInstaller: {
+-						name: "Use Modded Package Installer",
++						name: "使用世界报安装器",
+ 						help: `If the modded Plutonium backend is installed, adventure packages (modules/worlds) will be installed, automatically, using the mod, rather than providing you with a list of links to copy-paste into Foundry's "Setup".`,
+ 						type: "boolean",
+ 						default: false,
+ 					},
+ 					isUseLegacyImporter: {
+-						name: "Enable Legacy Package Importer",
++						name: "启用过期包导入器",
+ 						help: `If Plutonium should allow adventure packages (modules/worlds) to be imported directly, rather than providing references for the user to investigate themselves.`,
+ 						type: "boolean",
+ 						default: false,
+ 						unlockCode: "debug",
+ 					},
+ 					indexUrl: {
+-						name: "Package Index URL",
++						name: "世界包索引URL",
+ 						help: `The URL of the index file from which world/module package metadata is loaded.`,
+ 						type: "url",
+ 						default: "https://raw.githubusercontent.com/DMsGuild201/Foundry_Resources/master/worlds/index.json",
+@@ -3137,46 +3137,46 @@
+ 				},
+ 			},
+ 			importBook: {
+-				name: "Import (Books)",
++				name: "导入（书籍）",
+ 				settings: {
+ 					ownership: ConfigConsts._template_getEntityOwnership(`The default (i.e. used for all players unless a player-specific ownership level is set) ownership for an imported book.`),
+ 				},
+ 			},
+ 			importMap: {
+-				name: "Import (Maps)",
++				name: "导入（地图）",
+ 				settings: {
+ 					...ConfigConsts._template_getSceneImportSettings(),
+ 				},
+ 				settingsAdvanced: {
+ 					baseSideDataUrl: {
+-						name: "Base Scene Repository URL",
++						name: "基础场景仓库URL",
+ 						help: `The root GitHub repository URL from which to load additional scene data when importing content. URLs should be of the form "https://raw.githubusercontent.com/[username]/[repository name]/[branch name]".`,
+ 						type: "url",
+ 						additionalStyleClasses: ["code"],
+ 						default: "https://raw.githubusercontent.com/TheGiddyLimit/plutonium-scenes/main",
+ 					},
+ 					isFetchSideData: {
+-						name: "Fetch Supplementary Data from Scene Repository",
+-						help: `If supplementary scene data (walls, etc.) should be fetched from the Scene Repository during import.`,
++						name: "从场景仓库中获取补充数据",
++						help: `是否从场景仓库获取补充场景数据（墙体等）If supplementary scene data (walls, etc.) should be fetched from the Scene Repository during import.`,
+ 						type: "boolean",
+ 						default: true,
+ 					},
+ 					isDrawDebugRegionsPreTransform: {
+-						name: "Draw Pre-Transform Debug Regions",
++						name: "绘制预渲染 Debug 区域",
+ 						help: `During import, draw "mapRegion" areas prior to transformation.`,
+ 						type: "boolean",
+ 						default: false,
+ 						unlockCode: "debug",
+ 					},
+ 					isDrawDebugRegionsPostTransform: {
+-						name: "Draw Post-Transform Debug Regions",
++						name: "绘制后渲染 Debug 区域",
+ 						help: `During import, draw "mapRegion" areas after transformation.`,
+ 						type: "boolean",
+ 						default: false,
+ 						unlockCode: "debug",
+ 					},
+ 					debugAllowedMapUrlPathList: {
+-						name: "Map URL/Path List",
++						name: "地图 URL/路径 列表",
+ 						help: `A comma-seperated list of maps, specified by image URL/path, which should be exclusively imported when importing an adventure/book.`,
+ 						type: "string",
+ 						default: null,
+@@ -3187,13 +3187,13 @@
+ 				},
+ 			},
+ 			importDeck: {
+-				name: "Import (Decks)",
++				name: "导入（牌组）",
+ 				settings: {
+ 					ownership: ConfigConsts._template_getEntityOwnership(`The default (i.e. used for all players unless a player-specific ownership level is set) ownership for an imported deck.`),
+ 				},
+ 			},
+ 			importFacility: {
+-				name: "Import (Facilities)",
++				name: "导入（据点）",
+ 				settings: {
+ 					ownership: ConfigConsts._template_getEntityOwnership(`The default (i.e. used for all players unless a player-specific ownership level is set) ownership for an imported facility.`),
+ 				},
+@@ -3202,7 +3202,7 @@
+ 				},
+ 			},
+ 			actor: {
+-				name: "Actors",
++				name: "角色",
+ 				settings: {
+ 					addButtonMode: {
+ 						name: "Use Importer when Using &quot;ADD ...&quot; Button on Actor",
+@@ -3228,7 +3228,7 @@
+ 					},
+ 					isRefreshOtherOwnedSheets: {
+ 						name: `Refresh Sheets using &quot;@${SharedConsts.MODULE_ID_FAKE}.userchar&quot; when Updating Player Character`,
+-						help: `Player only. If enabled, when you update your character, the sheets of other actors you control which use "@${SharedConsts.MODULE_ID_FAKE}.userchar. ..." attributes will be automatically refreshed to reflect any changes made to your character. If disabled, you may notice a "lag" between updating your character and seeing the changes reflected in other sheets (a refresh can be forced manually by editing any field on the other sheet, or refreshing your browser tab).`,
++						help: `玩家专属。Player only. If enabled, when you update your character, the sheets of other actors you control which use "@${SharedConsts.MODULE_ID_FAKE}.userchar. ..." attributes will be automatically refreshed to reflect any changes made to your character. If disabled, you may notice a "lag" between updating your character and seeing the changes reflected in other sheets (a refresh can be forced manually by editing any field on the other sheet, or refreshing your browser tab).`,
+ 						default: true,
+ 						type: "boolean",
+ 						isPlayerEditable: true,
+@@ -3304,7 +3304,7 @@
+ 				},
+ 			},
+ 			item: {
+-				name: "Items",
++				name: "物品",
+ 				settingsHacks: {
+ 					isSuppressAdvancementsOnImportedDrop: {
+ 						name: "Suppress Advancements During Drop Flow",
+@@ -3318,7 +3318,7 @@
+ 				name: "Rivet",
+ 				settings: {
+ 					targetDocumentId: {
+-						name: "Target Document",
++						name: "目标文档",
+ 						help: `The ID of an actor or compendium to which Rivet content should be imported.`,
+ 						default: null,
+ 						type: "string",
+@@ -3327,21 +3327,21 @@
+ 						isNullable: true,
+ 					},
+ 					isDisplayStatus: {
+-						name: "Display Extension Detected",
++						name: "显示扩展检测图标",
+ 						help: `Adds a "paper plane" icon to the Foundry "anvil" logo in the top-left corner of the screen if Rivet is detected.`,
+ 						default: true,
+ 						type: "boolean",
+ 						isPlayerEditable: true,
+ 					},
+ 					minimumRole: ConfigConsts._template_getMinimumRole({
+-						name: "Minimum Permission Level",
++						name: "最小权限等级",
+ 						help: `Rivet will cease to function for any user with a role less than the chosen role. Directory "Set as Rivet Target" context menu option will also be hidden for any user with a role less than the chosen role.`,
+ 						isReloadRequired: true,
+ 					}),
+ 				},
+ 				settingsAdvanced: {
+ 					isAllowActorOverwriteImports: {
+-						name: "Allow Actor Overwrite Imports",
++						name: "允许覆写目标",
+ 						help: `If enabled, and when an actor is set as the "Target Document", a Rivet import of an actor (for example, a creature from the Bestiary) may be allowed to overwrite the target actor. If disabled, the importer will instead create a new actor in the world.`,
+ 						default: false,
+ 						type: "boolean",
+@@ -3350,11 +3350,11 @@
+ 				},
+ 			},
+ 			artBrowser: {
+-				name: "Art Browser",
++				name: "美术资源浏览器",
+ 				settings: {
+ 					importImagesAs: {
+-						name: "Drag-Drop Images As",
+-						help: `The type of canvas object that should be created when drag-dropping images from the art browser to the canvas.`,
++						name: "拖出图片为",
++						help: `当从美术资源浏览器拖出图片到画布时，创建的画布类型。The type of canvas object that should be created when drag-dropping images from the art browser to the canvas.`,
+ 						default: ConfigConsts.C_ART_IMAGE_MODE_TOKEN,
+ 						type: "enum",
+ 						values: [
+@@ -3368,11 +3368,11 @@
+ 							},
+ 							{
+ 								value: ConfigConsts.C_ART_IMAGE_MODE_NOTE,
+-								name: "Journal notes",
++								name: "日记条目",
+ 							},
+ 							{
+ 								value: ConfigConsts.C_ART_IMAGE_MODE_SCENE,
+-								name: "Scenes",
++								name: "场景",
+ 							},
+ 						],
+ 					},
+@@ -3499,7 +3499,7 @@
+ 				},
+ 			},
+ 			journalEntries: {
+-				name: "Journal Entries",
++				name: "日志条目",
+ 				settings: {
+ 					isAutoExpandJournalEmbeds: {
+ 						name: "Auto-Expand Page Embeds",
+@@ -3516,7 +3516,7 @@
+ 				},
+ 			},
+ 			tools: {
+-				name: "Tools",
++				name: "工具",
+ 				settings: {
+ 					isDeduplicateIgnoreType: {
+ 						name: "Ignore Types When Deduplicating",
+@@ -3525,7 +3525,7 @@
+ 						type: "boolean",
+ 					},
+ 					minimumRolePolymorph: ConfigConsts._template_getMinimumRole({
+-						name: "Minimum Permission Level for Polymorph Tool",
++						name: "变形器工具的最小权限等级",
+ 						help: `Actor "Polymorph" buttons will be hidden for any user with a role less than the chosen role.`,
+ 						isReloadRequired: true,
+ 					}),
+@@ -3535,78 +3535,78 @@
+ 						isReloadRequired: true,
+ 					}),
+ 					minimumRoleTableTools: ConfigConsts._template_getMinimumRole({
+-						name: "Minimum Permission Level for Other Table Tools",
++						name: "其他表格工具的最小权限等级",
+ 						help: `Table "Row Cleaner" button will be hidden for any user with a role less than the chosen role.`,
+ 						isReloadRequired: true,
+ 					}),
+ 					minimumRoleShowPlayers: ConfigConsts._template_getMinimumRole({
+-						name: "Minimum Permission Level for &quot;Show Players&quot;",
+-						help: `App "Show Players" buttons will be hidden for any user with a role less than the chosen role.`,
++						name: "&quot;对玩家显示&quot; 按钮的最小权限等级",
++						help: `App "对玩家显示" buttons will be hidden for any user with a role less than the chosen role.`,
+ 						isReloadRequired: true,
+ 					}),
+ 					minimumRoleDirectoryCleaner: ConfigConsts._template_getMinimumRole({
+-						name: "Minimum Permission Level for Directory Cleaner",
+-						help: `"Directory Cleaner" buttons will be hidden for any user with a role less than the chosen role.`,
++						name: "目录清理器的最小权限等级",
++						help: `"目录清理器" buttons will be hidden for any user with a role less than the chosen role.`,
+ 						isReloadRequired: true,
+ 						isGmOnly: true,
+ 					}),
+ 					minimumRoleDirectoryDeduplicator: ConfigConsts._template_getMinimumRole({
+-						name: "Minimum Permission Level for Directory Deduplicator",
+-						help: `"Directory Deduplicator" buttons will be hidden for any user with a role less than the chosen role.`,
++						name: "目录去重器的最小权限等级",
++						help: `"目录去重器" buttons will be hidden for any user with a role less than the chosen role.`,
+ 						isReloadRequired: true,
+ 						isGmOnly: true,
+ 					}),
+ 					minimumRoleDirectoryMover: ConfigConsts._template_getMinimumRole({
+-						name: "Minimum Permission Level for Bulk Directory Mover",
+-						help: `"Bulk Directory Mover" buttons will be hidden for any user with a role less than the chosen role.`,
++						name: "目录批量移动器",
++						help: `"目录批量移动器" buttons will be hidden for any user with a role less than the chosen role.`,
+ 						isReloadRequired: true,
+ 						isGmOnly: true,
+ 					}),
+ 					minimumRoleBulkOwnershipEditor: ConfigConsts._template_getMinimumRole({
+-						name: "Minimum Permission Level for Bulk Ownership Editor",
+-						help: `"Bulk Ownership Editor" buttons will be hidden for any user with a role less than the chosen role.`,
++						name: "权限批量转移器的最小权限等级",
++						help: `"权限批量转移器" buttons will be hidden for any user with a role less than the chosen role.`,
+ 						isReloadRequired: true,
+ 						isGmOnly: true,
+ 					}),
+ 					minimumRoleBulkPrototypeTokenEditor: ConfigConsts._template_getMinimumRole({
+-						name: "Minimum Permission Level for Bulk Prototype Token Editor",
++						name: "Token批量编辑器的最小权限等级",
+ 						help: `"Bulk Prototype Token Editor" buttons will be hidden for any user with a role less than the chosen role.`,
+ 						isReloadRequired: true,
+ 						isGmOnly: true,
+ 					}),
+ 					minimumRoleOwnershipUpdater: ConfigConsts._template_getMinimumRole({
+-						name: "Minimum Permission Level for Compendium Ownership Updater",
+-						help: `"Compendium Ownership Updater" buttons will be hidden for any user with a role less than the chosen role.`,
++						name: "合集包权限更新器的最小权限等级",
++						help: `"Compendium 权限更新器" buttons will be hidden for any user with a role less than the chosen role.`,
+ 						isReloadRequired: true,
+ 						isGmOnly: true,
+ 					}),
+ 					minimumRoleLootGenerator: ConfigConsts._template_getMinimumRole({
+-						name: "Minimum Permission Level for Loot Generator",
+-						help: `"Loot Generator" buttons will be hidden for any user with a role less than the chosen role.`,
++						name: "战利品生成器的最小权限等级",
++						help: `"战利品生成器" buttons will be hidden for any user with a role less than the chosen role.`,
+ 						isReloadRequired: true,
+ 						isGmOnly: true,
+ 					}),
+ 					minimumRoleContentUpdater: ConfigConsts._template_getMinimumRole({
+-						name: "Minimum Permission Level for Content Updater",
+-						help: `"Content Updater" buttons will be hidden for any user with a role less than the chosen role.`,
++						name: "内容更新器的最小权限等级",
++						help: `"内容更新器" buttons will be hidden for any user with a role less than the chosen role.`,
+ 						isReloadRequired: true,
+ 						isGmOnly: true,
+ 					}),
+ 					minimumRolePackageImporter: ConfigConsts._template_getMinimumRole({
+-						name: "Minimum Permission Level for Package Importer",
+-						help: `"Package Importer" buttons will be hidden for any user with a role less than the chosen role.`,
++						name: "软件包导入器导入器的最小权限等级",
++						help: `"软件包导入器" buttons will be hidden for any user with a role less than the chosen role.`,
+ 						isReloadRequired: true,
+ 						isGmOnly: true,
+ 					}),
+ 					minimumRoleImagePreloader: ConfigConsts._template_getMinimumRole({
+-						name: "Minimum Permission Level for Importer Image Preloader",
++						name: "导入器图片预载器的最小权限等级",
+ 						help: `"Importer Image Preloader" buttons will be hidden for any user with a role less than the chosen role.`,
+ 						isReloadRequired: true,
+ 						isGmOnly: true,
+ 					}),
+ 					isAddClearFlagsContextMenu: {
+ 						name: `Add &quot;Clear Flags&quot; Context Option`,
+-						help: `If enabled a "Clear Flags" option will be added to world and unlocked compendium document context menus. This option will clear all "plutonium" flags from a document, and the document's embedded documents. Note that this will negatively impact Plutonium functionality for the document.`,
++						help: `If enabled a "Clear Flags" option will be added to directory document context menus. This option will clear all "plutonium" flags from a document, and the document's embedded documents. Note that this will negatively impact Plutonium functionality for the document.`,
+ 						default: false,
+ 						type: "boolean",
+ 						isReloadRequired: true,
+@@ -3622,7 +3622,7 @@
+ 				},
+ 				settingsHacks: {
+ 					imagePreloaderLimit: {
+-						name: "Image Preloader Limit",
++						name: "图片预载限制",
+ 						help: `Limit how many image links will be fetched when preloading images.`,
+ 						default: null,
+ 						type: "integer",
+@@ -3632,31 +3632,31 @@
+ 				},
+ 			},
+ 			text: {
+-				name: "Text and Tags",
++				name: "文本与标签",
+ 				settings: {
+ 					isEnableHoverForLinkTags: {
+-						name: `Enable Hover Popups for &quot;@tag&quot; Links`,
+-						help: `If links rendered from @tag syntax should display popups when hovered.`,
++						name: `启用&quot;@tag&quot;链接悬停弹出框`,
++						help: `是否在@tag语法渲染的链接悬停时显示弹出窗口。If links rendered from @tag syntax should display popups when hovered.`,
+ 						default: false,
+ 						type: "boolean",
+ 						isReloadRequired: true,
+ 					},
+ 					isAutoRollActorItemTags: {
+-						name: "Roll Items Linked by @UUID[Actor.Item.] on Click",
++						name: "在点击@UUID[Actor.Item.]的链接时随机物品",
+ 						help: `If enabled, clicking a rendered @UUID[Actor. ... Item. ...] tag will roll the linked embedded item. If disabled, or on SHIFT-click, the default action (opening the item's sheet) is taken.`,
+ 						default: false,
+ 						type: "boolean",
+ 						isPlayerEditable: true,
+ 					},
+ 					isJumpToFolderTags: {
+-						name: "Show Folder Linked by @UUID[Folder.] on Click",
++						name: "在点击@UUID[Folder.]的链接时显示文件夹",
+ 						help: `If enabled, clicking a rendered @UUID[Folder. ...] tag will switch to that folder's tab and scroll the folder into view. If disabled, or on SHIFT-click, the default action (opening the folder's sheet) is taken.`,
+ 						default: true,
+ 						type: "boolean",
+ 						isPlayerEditable: true,
+ 					},
+ 					isShowLinkParent: {
+-						name: "Show Parent Icon/Name For Child @UUIDs",
++						name: "显示子@UUID的父图片或名字",
+ 						help: `If enabled, a rendered @UUID[<parentDocumentName>.<parentId>.<documentName>.<documentId>] tag will display the icon of the parent document type and the name of the parent document, in addition to the usual icon of the document type and the name of the document.`,
+ 						default: false,
+ 						type: "boolean",
+@@ -3665,7 +3665,7 @@
+ 				},
+ 				settingsAdvanced: {
+ 					isAllowRedirectImports: {
+-						name: `Allow Import Redirects for &quot;@tag&quot; Links`,
++						name: `允许在导入时重定向&quot;@tag&quot;链接`,
+ 						help: `If enabled, when clicking on a @tag with a rules-version-ambiguous source (for example "@spell[fireball]"), a selected-rules-version-appropriate entity will be imported. If disabled, the original entity (usually from the 2014 PHB/DMG/MM) will be imported instead.`,
+ 						default: true,
+ 						type: "boolean",
+@@ -3679,43 +3679,43 @@
+ 				},
+ 			},
+ 			misc: {
+-				name: "Miscellaneous",
++				name: "杂项",
+ 				settings: {
+ 					rulesVersion: {
+-						name: "Rules Version",
+-						help: `Change handling of various rules between the 2014 and 2024 rule sets.`,
++						name: "规则版本",
++						help: `在2014版和2024版规则中切换。`,
+ 						default: ConfigConsts.C_USE_GAME_DEFAULT,
+ 						type: "enum",
+ 						values: [
+ 							{
+ 								value: ConfigConsts.C_USE_GAME_DEFAULT,
+-								name: "Use game setting",
++								name: "继承游戏规则",
+ 							},
+ 							{
+ 								value: SITE_STYLE__CLASSIC,
+-								name: `Legacy (2014)`,
++								name: `2014版`,
+ 							},
+ 							{
+ 								value: SITE_STYLE__ONE,
+-								name: `Modern (2024)`,
++								name: `2024版`,
+ 							},
+ 						],
+ 					},
+ 					isAutomaticallyManageRulesVersionBlocklist: {
+-						name: "Automatically Update Blocklist from Rules Version",
+-						help: `If the current "Rules Version" should automatically add/remove entries to/from the Blocklist on world load. When the "Rules Version" is set to "Legacy (2014)", blocklist entries will be automatically be added for "Modern (2024)" sources. When the "Rules Version" is set to "Modern (2024)", these blocklist entries will be automatically removed.`,
++						name: "根据规则版本自动更新黑名单",
++						help: `是否允许当前规则版本在世界加载时从黑名单中添加或删除内容。当规则版本设置为2014版时，黑名单的内容将自动添加2024版资源。当规则版本设置为2024版时，这些被禁止访问的内容将被自动移除。`,
+ 						default: true,
+ 						type: "boolean",
+ 						isReloadRequired: true,
+ 					},
+ 					isSkipAddonAutomationCheck: {
+-						name: "Skip Addon: Automation Check",
++						name: "跳过 Addon: Automation 检查",
+ 						help: `Avoid posting to chat if the Addon: Automation companion model is not installed.`,
+ 						default: false,
+ 						type: "boolean",
+ 					},
+ 					isSkipBackendCheck: {
+-						name: "Skip Backend Check",
++						name: "跳过后端检查",
+ 						help: `Avoid sending a network request during module initialization to check if the modded Plutonium backend is installed.`,
+ 						default: false,
+ 						type: "boolean",
+@@ -3727,7 +3727,7 @@
+ 						name: "Custom Backend Endpoint",
+ 						help: `The API endpoint used to make calls to the modded Plutonium backend, if available. Note that this API is considered "internal," and is therefore undocumented, and may change on a per-version basis.`,
+ 						default: null,
+-						placeholder: "(Use default)",
++						placeholder: "(使用默认)",
+ 						type: "url",
+ 						additionalStyleClasses: ["code"],
+ 						isNullable: true,
+@@ -3761,7 +3761,7 @@
+ 						unlockCode: "debug",
+ 					},
+ 					isDebugImageFetching: {
+-						name: "Debug Image Fetching",
++						name: "Debug获取图片",
+ 						help: `When fetching images, log additional debug info.`,
+ 						type: "boolean",
+ 						default: false,
+@@ -3791,39 +3791,39 @@
+ 				},
+ 			},
+ 			equipmentShop: {
+-				name: "Equipment Shop",
++				name: "装备商店",
+ 				settings: {
+ 					isUseRarityPricing: {
+-						name: "Use Rarity Pricing",
+-						help: `If enabled, items with a purchase price based on their rarity will be included in the shop. (The "Magic Item Values by Rarity" rule can be found in the ${Parser.sourceJsonToAbv(Parser.SRC_XDMG)}, page 217.)`,
++						name: "根据稀有度定价",
++						help: `若启用，物品的购买价格将根据物品的稀有度定价（“魔法物品根据稀有度的定价”规则可以在${Parser.sourceJsonToAbv(Parser.SRC_XDMG)}第217页查询。If enabled, items with a purchase price based on their rarity will be included in the shop. (The "Magic Item Values by Rarity" rule can be found in the ${Parser.sourceJsonToAbv(Parser.SRC_XDMG)}, page 217.)`,
+ 						type: "boolean",
+ 						default: false,
+ 						isReloadRequired: true,
+ 					},
+ 					priceMultiplier: {
+-						name: "Price Multiplier",
+-						help: `A factor by which the prices in the equipment shop are multiplied.`,
++						name: "价格系数",
++						help: `装备商店中物品价格乘以的系数。A factor by which the prices in the equipment shop are multiplied.`,
+ 						default: 1.0,
+ 						type: "percentage",
+ 						min: 0.0001,
+ 					},
+ 					startingGold: {
+-						name: "Class Starting Gold",
+-						help: `A starting gold amount to use instead of a class's starting gold, when using the equipment shop during class creation.`,
++						name: "职业起始金币",
++						help: `在创建角色期间使用物品商店时的起始金币（替代原有的职业起始金币）A starting gold amount to use instead of a class's starting gold, when using the equipment shop during class creation.`,
+ 						default: null,
+ 						type: "number",
+ 						isNullable: true,
+ 					},
+ 					minimumRole: ConfigConsts._template_getMinimumRole({
+-						name: "Minimum Permission Level",
+-						help: `The "Equipment Shop" button will be hidden for any user with a role less than the chosen role.`,
++						name: "最低权限等级",
++						help: `“装备商店”按钮将对比此选项权限更低的用户隐藏。The "Equipment Shop" button will be hidden for any user with a role less than the chosen role.`,
+ 						isReloadRequired: true,
+ 					}),
+ 				},
+ 				settingsAdvanced: {
+ 					minimumRoleAllowOverSpending: ConfigConsts._template_getMinimumRole({
+-						name: "Minimum Permission Level For Over-Spending",
+-						help: `If enabled, the shop will allow a buyer to spend more gold than they possess.`,
++						name: "允许赊账的最低权限等级",
++						help: `若启用，商店将允许比此等级高的用户赊账。If enabled, the shop will allow a buyer to spend more gold than they possess.`,
+ 						dfault: CONST.USER_ROLES.GAMEMASTER,
+ 					}),
+ 				},
+@@ -3846,21 +3846,21 @@
+ 				},
+ 			},
+ 			currency: {
+-				name: "Currency",
++				name: "货币",
+ 				settingsAdvanced: {
+ 					isNpcUseCurrencySheetItems: {
+-						name: "Import Currency as Sheet Item for NPCs",
+-						help: `If enabled, the currency component of loot drag-dropped to an NPC sheet will be added as a sheet item. If disabled, it will be added as "currency" data instead, which the default ${SharedConsts.SYSTEM_ID_DND5E} sheet does not display.`,
++						name: "导入货币到NPCs物物品清单",
++						help: `若启用，将战利品中的货币拖拽到NPC的清单是将自动被添加为清单中的物品。若禁用，则会导入到NPC的“货币”条目中。If enabled, the currency component of loot drag-dropped to an NPC sheet will be added as a sheet item. If disabled, it will be added as "currency" data instead, which the default ${SharedConsts.SYSTEM_ID_DND5E} sheet does not display.`,
+ 						default: true,
+ 						type: "boolean",
+ 					},
+ 				},
+ 			},
+ 			dataSources: {
+-				name: "Data Sources",
++				name: "数据来源",
+ 				btnsAdditional: [
+ 					{
+-						name:	"World Data Source Selector",
++						name: "世界数据源选择器",
+ 						icon: "fas fa-fw fa-earth-africa",
+ 						onClick: async () => {
+ 							const {WorldDataSourceSelector} = await Promise.resolve().then(function () { return WorldDataSourceSelector$1; });
+@@ -3868,7 +3868,7 @@
+ 						},
+ 					},
+ 					{
+-						name: "World Content Blocklist",
++						name: "世界内容黑名单",
+ 						icon: "fas fa-fw fa-ban",
+ 						onClick: async () => {
+ 							const {WorldContentBlocklistSourceSelector} = await Promise.resolve().then(function () { return WorldContentBlocklist$1; });
+@@ -3878,122 +3878,122 @@
+ 				],
+ 				settings: {
+ 					isPlayerEnableSourceSelection: {
+-						name: "Enable Data Source Filtering for Players",
+-						help: `Whether or not ${ConfigConsts._STR_DATA_SOURCES} are filtered down to only those chosen in the "World Data Source Selector" application. Applies to players only.`,
++						name: "对玩家启用数据源筛选",
++						help: `是否只允许玩家选择"世界数据源选择器"中设置的${ConfigConsts._STR_DATA_SOURCES}`,
+ 						default: false,
+ 						type: "boolean",
+ 						isReloadRequired: true,
+ 					},
+ 					isGmEnableSourceSelection: {
+-						name: "Enable Data Source Filtering for GMs",
+-						help: `Whether or not ${ConfigConsts._STR_DATA_SOURCES} are filtered down to only those chosen in the "World Data Source Selector" application. Applies to GMs only.`,
++						name: "对GM启用数据源筛选",
++						help: `是否只允许GM选择"世界数据源选择器"中设置的${ConfigConsts._STR_DATA_SOURCES}`,
+ 						default: false,
+ 						type: "boolean",
+ 						isReloadRequired: true,
+ 					},
+ 					isPlayerForceSelectAllowedSources: {
+-						name: "Force Select All Data Sources for Players",
+-						help: `Whether or not all available ${ConfigConsts._STR_DATA_SOURCES} are forcibly selected for players. Note that this can seriously degrade performance for players if data source filtering is not also enabled.`,
++						name: "强制玩家选择全部数据源",
++						help: `是否强制玩家选择全部${ConfigConsts._STR_DATA_SOURCES}。请注意，如果没有启用"对玩家启用数据源筛选"，启用此设置将大幅降低性能。`,
+ 						default: false,
+ 						type: "boolean",
+ 						isReloadRequired: true,
+ 					},
+ 					isGmForceSelectAllowedSources: {
+-						name: "Force Select All Data Sources for GMs",
+-						help: `Whether or not all available ${ConfigConsts._STR_DATA_SOURCES} are forcibly selected for GMs. Note that this can seriously degrade performance for GMs if data source filtering is not also enabled.`,
++						name: "强制GM选择全部数据源",
++						help: `是否强制GM选择全部${ConfigConsts._STR_DATA_SOURCES}。请注意，如果没有启用"对GM启用数据源筛选"，启用此设置将大幅降低性能。`,
+ 						default: false,
+ 						type: "boolean",
+ 						isReloadRequired: true,
+ 					},
+ 					isPlayerUseBlocklist: {
+-						name: "Apply World Content Blocklist for Players",
+-						help: `Whether or not the World Content Blocklist is applied for players.`,
++						name: "为玩家启用世界内容黑名单",
++						help: `Whether or not the 世界内容黑名单 is applied for players.`,
+ 						default: true,
+ 						type: "boolean",
+ 						isReloadRequired: true,
+ 					},
+ 					isGmUseBlocklist: {
+-						name: "Apply World Content Blocklist for GMs",
+-						help: `Whether or not the World Content Blocklist is applied for GMs.`,
++						name: "为GM启用世界内容黑名单",
++						help: `Whether or not the 世界内容黑名单 is applied for GMs.`,
+ 						default: true,
+ 						type: "boolean",
+ 						isReloadRequired: true,
+ 					},
+ 					isLoadLocalPrereleaseIndex: {
+-						name: "Load Local Prerelease Content",
+-						help: `If enabled, the directory specified by the "Local Prerelease Content Directory" option will be read, and its contents added to the list of available sources.`,
++						name: "加载本地预发布资源",
++						help: `如果启用此项，将读取"本地预发布资源目录"并将其内容添加到可用数据来源列表中。`,
+ 						default: false,
+ 						type: "boolean",
+ 					},
+ 					localPrereleaseDirectoryPath: {
+-						name: "Local Prerelease Content Directory",
+-						help: `The sub-directory of the "User Data" directory from which prerelease content should be automatically loaded if the "Load Local Prerelease" option is enabled.`,
++						name: "本地预发布资源目录",
++						help: `"用户数据"目录的子目录，如果启用"加载本地预发布资源"，此目录中的内容将被自动加载。`,
+ 						default: `assets/prerelease`,
+ 						type: "string",
+ 						additionalStyleClasses: ["code"],
+ 					},
+ 					isUseLocalPrereleaseIndexJson: {
+-						name: `Use <code>index.json</code> for Local Prerelease Content`,
+-						help: `If, rather than read the local prerelease content directory directly, an "index.json" file should be read when loading local prerelease content. This file should be of the form: {"toImport": [ ... list of filenames ... ]}. Note that this is required if players do not have "Use File Browser" permissions.`,
++						name: `使用本地预发布内容的<code>index.json</code>`,
++						help: `如果启用，则将读取"index.json"文件，而不是直接读取本地预发布资源目录。这个文件的格式要求为：{"toImport": [ ... 文件名列表 ... ]}。注意：如果玩家没有“使用文件浏览器”的权限，则需要启用这个选项。`,
+ 						default: false,
+ 						type: "boolean",
+ 					},
+ 					localPrerelease: {
+-						name: "Additional Prerelease Content Files",
+-						help: `Prerelease files which should be automatically loaded and added to the list of available sources.`,
++						name: "附加预发布资源",
++						help: `需自动读取并添加到可用数据来源列表的预发布资源`,
+ 						default: [],
+ 						type: "arrayStringShort",
+ 						isCaseSensitive: true,
+ 					},
+ 					isLoadLocalHomebrewIndex: {
+-						name: "Load Local Homebrew",
++						name: "加载本地Homebrew资源",
+ 						help: `If enabled, the directory specified by the "Local Homebrew Directory" option will be read, and its contents added to the list of available sources.`,
+ 						default: false,
+ 						type: "boolean",
+ 					},
+ 					localHomebrewDirectoryPath: {
+-						name: "Local Homebrew Directory",
++						name: "本地Homebrew目录",
+ 						help: `The sub-directory of the "User Data" directory from which homebrew should be automatically loaded if the "Load Local Homebrew" option is enabled.`,
+ 						default: `assets/homebrew`,
+ 						type: "string",
+ 						additionalStyleClasses: ["code"],
+ 					},
+ 					isUseLocalHomebrewIndexJson: {
+-						name: `Use <code>index.json</code> for Local Homebrew`,
++						name: `使用本地Homebrew资源的<code>index.json</code>`,
+ 						help: `If, rather than read the local homebrew directory directly, an "index.json" file should be read when loading local homebrew. This file should be of the form: {"toImport": [ ... list of filenames ... ]}. Note that this is required if players do not have "Use File Browser" permissions.`,
+ 						default: false,
+ 						type: "boolean",
+ 					},
+ 					localHomebrew: {
+-						name: "Additional Homebrew Files",
++						name: "额外Homebrew文件",
+ 						help: `Homebrew files which should be automatically loaded and added to the list of available sources. This is functions similarly to "Local Homebrew", but may be used to load homebrew from any URL.`,
+ 						default: [],
+ 						type: "arrayStringShort",
+ 						isCaseSensitive: true,
+ 					},
+ 					minimumRoleWorldDatasourceSelector: ConfigConsts._template_getMinimumRole({
+-						name: "Minimum Permission Level for World Data Source Selector",
+-						help: `"World Data Source Selector" buttons will be hidden for any user with a role less than the chosen role.`,
++						name: "世界数据源选择器的最小权限等级",
++						help: `"世界数据源选择器" 按钮对权限不足的用户不可见。`,
+ 						isReloadRequired: true,
+ 						isGmOnly: true,
+ 					}),
+ 					minimumRoleBlocklist: ConfigConsts._template_getMinimumRole({
+-						name: "Minimum Permission Level for World Content Blocklist",
+-						help: `"World Content Blocklist" buttons will be hidden for any user with a role less than the chosen role.`,
++						name: "世界内容黑名单的最小权限等级",
++						help: `"世界内容黑名单" 按钮对权限不足的用户不可见。`,
+ 						isReloadRequired: true,
+ 						isGmOnly: true,
+ 					}),
+ 				},
+ 				settingsAdvanced: {
+ 					tooManySourcesWarningThreshold: {
+-						name: "Auto-Selected Source Count Warning Threshold",
++						name: "自动选择来源数量警告阈值",
+ 						help: `If set, a warning will be shown when auto-selecting a number of sources greater than this value, which usually occurs if a "Force Select All..." option is set, without also "Enabl[ing] Data Source Filtering."`,
+ 						default: 50,
+ 						type: "integer",
+ 						isNullable: true,
+ 					},
+ 					baseSiteUrl: {
+-						name: "Base Site URL",
++						name: "基础网站URL",
+ 						help: `The root server URL from which to load data and source images, and to link in rendered text. Note that, where possible, the module will use its own built-in data files, rather than call out to a remote server.`,
+ 						type: "url",
+ 						additionalStyleClasses: ["code"],
+@@ -4001,7 +4001,7 @@
+ 						isReloadRequired: true,
+ 					},
+ 					baseMediaUrlImg: {
+-						name: "Base Media URL (<code>img</code>)",
++						name: "基础多媒体URL (<code>图片</code>)",
+ 						help: `The base URL to use when evaluating internal image paths. For example, a base URL of "https://example.com" and an internal image path of "bestiary/Goblin.webp" would produce an evaluated URL of "https://example.com/bestiary/Goblin.webp".`,
+ 						type: "url",
+ 						additionalStyleClasses: ["code"],
+@@ -4009,7 +4009,7 @@
+ 						isReloadRequired: true,
+ 					},
+ 					baseMediaUrlAudio: {
+-						name: "Base Media URL (<code>audio</code>)",
++						name: "基础多媒体URL (<code>音频</code>)",
+ 						help: `The base URL to use when evaluating internal audio paths. For example, a base URL of "https://example.com" and an internal image path of "bestiary/goblin.mp3" would produce an evaluated URL of "https://example.com/bestiary/goblin.mp3".`,
+ 						type: "url",
+ 						additionalStyleClasses: ["code"],
+@@ -4017,7 +4017,7 @@
+ 						isReloadRequired: true,
+ 					},
+ 					baseMediaUrlFonts: {
+-						name: "Base Media URL (<code>fonts</code>)",
++						name: "基础多媒体URL (<code>字体</code>)",
+ 						help: `The base URL to use when evaluating internal font paths. For example, a base URL of "https://example.com" and an internal image path of "fonts/elvish.woff2" would produce an evaluated URL of "https://example.com/fonts/elvish.woff2".`,
+ 						type: "url",
+ 						additionalStyleClasses: ["code"],
+@@ -4025,19 +4025,19 @@
+ 						isReloadRequired: true,
+ 					},
+ 					isNoLocalData: {
+-						name: "Avoid Loading Local Data",
++						name: "禁用从本地加载资源",
+ 						help: `If enabled, any data which would normally be loaded from the module's local copies is instead loaded from the sites URL (which may be customised by editing the "Base Site Url" config option).`,
+ 						default: false,
+ 						type: "boolean",
+ 					},
+ 					isNoPrereleaseBrewIndexes: {
+-						name: "Avoid Loading Prerelease/Homebrew Indexes on Startup",
++						name: "禁用在启动时加载预发布/Hombrew索引",
+ 						help: `If enabled, prerelease/homebrew repository indexes won't be loaded during initial module load. This will effectively prevent any prerelease/homebrew sources from appearing in source listings. Note that these indexes are loaded in the background/asynchronously during normal operation, so should not negatively impact game load times, unless you have a particularly terrible internet connection.`,
+ 						default: false,
+ 						type: "boolean",
+ 					},
+ 					basePrereleaseUrl: {
+-						name: "Base Prerelease Repository URL",
++						name: "基础预发布资源仓库URL",
+ 						help: `The root GitHub repository URL from which to load data and source images, and to link in rendered text, when importing prerelease content. URLs should be of the form "https://raw.githubusercontent.com/[username]/[repository name]/[branch name]".`,
+ 						type: "url",
+ 						additionalStyleClasses: ["code"],
+@@ -4046,7 +4046,7 @@
+ 						isReloadRequired: true,
+ 					},
+ 					baseBrewUrl: {
+-						name: "Base Homebrew Repository URL",
++						name: "基础Homebrew资源仓库URL",
+ 						help: `The root GitHub repository URL from which to load data and source images, and to link in rendered text, when importing homebrew content. URLs should be of the form "https://raw.githubusercontent.com/[username]/[repository name]/[branch name]".`,
+ 						type: "url",
+ 						additionalStyleClasses: ["code"],
+@@ -4057,12 +4057,12 @@
+ 				},
+ 			},
+ 			integrationQuickInsert: {
+-				name: "Integrations (Quick Insert)",
++				name: "适配 (Quick Insert)",
+ 				settings: {
+ 					...ConfigConsts._template_getModuleFauxCompendiumIndexSettings({moduleName: "Quick Insert"}),
+ 					...ConfigConsts._template_getModuleFauxCompendiumIndexHiddenPageSettings(),
+ 					isDisplaySource: {
+-						name: "Display Sources",
++						name: "显示来源",
+ 						help: `If enabled, a source abbreviation will be displayed on each result. If disabled, the module name will be shown instead.`,
+ 						default: true,
+ 						type: "boolean",
+@@ -4070,23 +4070,23 @@
+ 				},
+ 			},
+ 			integrationSpotlightOmnisearch: {
+-				name: "Integrations (Spotlight Omnisearch)",
++				name: "适配 (Spotlight Omnisearch)",
+ 				settings: {
+ 					...ConfigConsts._template_getModuleFauxCompendiumIndexSettings({moduleName: "Spotlight Omnisearch"}),
+ 					...ConfigConsts._template_getModuleFauxCompendiumIndexHiddenPageSettings(),
+ 				},
+ 			},
+ 			integrationFoundrySummons: {
+-				name: "Integrations (Foundry Summons)",
++				name: "适配 (Foundry Summons)",
+ 				settings: {
+ 					...ConfigConsts._template_getModuleFauxCompendiumIndexSettings({moduleName: "Foundry Summons"}),
+ 				},
+ 			},
+ 			integrationBabele: {
+-				name: "Integrations (Babele)",
++				name: "适配 (巴别塔Babele)",
+ 				settings: {
+ 					isEnabled: {
+-						name: "Enabled",
++						name: "启用",
+ 						help: `If enabled, and the Babele module is active, Plutonium will attempt to translate parts of imported content.`,
+ 						default: true,
+ 						type: "boolean",
+@@ -4100,10 +4100,10 @@
+ 				},
+ 			},
+ 			integrationThreeDiCanvas: {
+-				name: "Integrations (3D Canvas)",
++				name: "适配 (3D Canvas)",
+ 				settings: {
+ 					isSetThreeDiModels: {
+-						name: "Allow Importer to Set 3D Models",
++						name: "允许导入器设置3D模型",
+ 						help: `If enabled, and the 3D Canvas, 3D Canvas Mapmaking Pack, and 3D Canvas Token Collection modules are active, Plutonium will attempt to set the "3D Model" field on imported tokens.`,
+ 						default: true,
+ 						type: "boolean",
+@@ -4182,12 +4182,12 @@
+ 	}
+ }
+ 
+-ConfigConsts._STR_DATA_SOURCES = `"data sources" (e.g. those displayed in the Import Wizard)`;
++ConfigConsts._STR_DATA_SOURCES = `"数据来源" (例如：导入向导中的那些)`;
+ 
+ ConfigConsts._KEYS_SETTINGS_METAS = ["settings", "settingsHacks", "settingsAdvanced"];
+ 
+ ConfigConsts._TEMPLATE_ENTITY_OWNERSHIP = {
+-	name: "Default Ownership",
++	name: "默认权限",
+ 	default: 0,
+ 	type: "enum",
+ };
+@@ -4198,10 +4198,10 @@
+ };
+ 
+ // region Metric
+-ConfigConsts._DISP_METRIC_POUNDS = `1 pound \u2248 0.5 kilograms`;
+-ConfigConsts._DISP_METRIC_FEET = `5 feet \u2248 1.5 meters`;
+-ConfigConsts._DISP_METRIC_MILES = `1 mile \u2248 1.6 kilometers`;
+-ConfigConsts._DISP_METRIC_CUBIC_FEET = `1 cubic foot \u2248 28 liters`;
++ConfigConsts._DISP_METRIC_POUNDS = `1 磅 \u2248 0.5 千克`;
++ConfigConsts._DISP_METRIC_FEET = `5 尺 \u2248 1.5 米`;
++ConfigConsts._DISP_METRIC_MILES = `1 里 \u2248 1.6 千米`;
++ConfigConsts._DISP_METRIC_CUBIC_FEET = `1 立方尺 \u2248 28 升`;
+ // endregion
+ 
+ // region Private constants
+@@ -4305,12 +4305,12 @@
+ ConfigConsts.C_IMPORT_CLASS_HP_INCREASE_MODE__DO_NOT_INCREASE = 5;
+ 
+ ConfigConsts.C_IMPORT_CLASS_HP_INCREASE_MODE___NAMES = {
+-	[ConfigConsts.C_IMPORT_CLASS_HP_INCREASE_MODE__TAKE_AVERAGE]: "Take Average",
+-	[ConfigConsts.C_IMPORT_CLASS_HP_INCREASE_MODE__MIN]: "Minimum Value",
+-	[ConfigConsts.C_IMPORT_CLASS_HP_INCREASE_MODE__MAX]: "Maximum Value",
+-	[ConfigConsts.C_IMPORT_CLASS_HP_INCREASE_MODE__ROLL]: "Roll",
+-	[ConfigConsts.C_IMPORT_CLASS_HP_INCREASE_MODE__ROLL_CUSTOM]: "Roll (Custom Formula)",
+-	[ConfigConsts.C_IMPORT_CLASS_HP_INCREASE_MODE__DO_NOT_INCREASE]: "Do Not Increase HP",
++	[ConfigConsts.C_IMPORT_CLASS_HP_INCREASE_MODE__TAKE_AVERAGE]: "平均值",
++	[ConfigConsts.C_IMPORT_CLASS_HP_INCREASE_MODE__MIN]: "最大值",
++	[ConfigConsts.C_IMPORT_CLASS_HP_INCREASE_MODE__MAX]: "最小值",
++	[ConfigConsts.C_IMPORT_CLASS_HP_INCREASE_MODE__ROLL]: "随机",
++	[ConfigConsts.C_IMPORT_CLASS_HP_INCREASE_MODE__ROLL_CUSTOM]: "随机（自定义公式）",
++	[ConfigConsts.C_IMPORT_CLASS_HP_INCREASE_MODE__DO_NOT_INCREASE]: "不增加HP",
+ };
+ 
+ ConfigConsts.C_IMPORT_CLASS_FEATURE_MODE_DEDUPLICATE = 0;
+@@ -4328,7 +4328,7 @@
+ 
+ // Used in both rendering and data fetching, so cannot point to `cdn.` -- we work around this in
+ //   "local URL redirect" URL-handling in `Vetools.js`.
+-ConfigConsts.C_DATA_SOURCES_BASE_SITE_URL = "https://5e.tools/";
++ConfigConsts.C_DATA_SOURCES_BASE_SITE_URL = "https://5e.kiwee.top/";
+ ConfigConsts.C_DATA_SOURCES_BASE_MEDIA_URL_IMG = "https://cdn.5e.tools/2024/img/";
+ ConfigConsts.C_DATA_SOURCES_BASE_MEDIA_URL_AUDIO = "https://cdn.5e.tools/2024/audio/";
+ ConfigConsts.C_DATA_SOURCES_BASE_MEDIA_URL_FONTS = "https://cdn.5e.tools/2024/fonts/";

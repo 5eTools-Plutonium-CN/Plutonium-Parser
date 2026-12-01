@@ -1,0 +1,47 @@
+--- a/fvtt/lootgen/lootgen-ui-fvtt.js
++++ b/fvtt/lootgen/lootgen-ui-fvtt.js
+@@ -14,7 +14,7 @@
+ 			SharedConsts.MODULE_ID,
+ 			"LootGeneratorSourceSelector__open",
+ 			{
+-				name: "Open Loot Generator",
++				name: "打开战利品生成器",
+ 				editable: [],
+ 				onDown: () => {
+ 					this._pOpen().then(null);
+@@ -64,7 +64,7 @@
+ 				id: Consts.DEFAULT_APP_ID,
+ 				classes: ["ve-app"],
+ 				window: {
+-					title: "Loot Generator",
++					title: "战利品生成器",
+ 					resizable: true,
+ 					contentClasses: ["ve-app-window", "ve-p-0"],
+ 				},
+@@ -224,7 +224,7 @@
+ 				</div>`,
+ 			author: game.userId,
+ 			speaker: {
+-				alias: "Loot Generator",
++				alias: "战利品生成器",
+ 			},
+ 			whisper: game.users.contents.filter(it => it.isGM || it === game.user).map(it => it.id),
+ 		});
+@@ -412,7 +412,7 @@
+ 		const btnOk = veT`<button class="ve-btn ve-btn-primary ve-mr-2">OK</button>`
+ 			.vee.onn("click", () => doClose(true, pathBuilder.getFolderPathStrings()));
+ 
+-		const btnCancel = veT`<button class="ve-btn ve-btn-default">Cancel</button>`
++		const btnCancel = veT`<button class="ve-btn ve-btn-default">取消</button>`
+ 			.vee.onn("click", () => doClose(false));
+ 
+ 		veT(eleModalInner)`<div class="ve-flex-col ve-w-100 ve-h-100 ve-pt-2">
+@@ -469,7 +469,7 @@
+ 			const btnOk = veT`<button class="ve-btn ve-btn-primary ve-mr-2">OK</button>`
+ 				.vee.onn("click", () => doClose(true));
+ 
+-			const btnCancel = veT`<button class="ve-btn ve-btn-default">Cancel</button>`
++			const btnCancel = veT`<button class="ve-btn ve-btn-default">取消</button>`
+ 				.vee.onn("click", () => doClose(false));
+ 
+ 			veT(eleModalInner)`<div class="ve-flex-col ve-w-100 ve-h-100 ve-pt-2">

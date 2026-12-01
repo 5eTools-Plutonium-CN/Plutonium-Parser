@@ -44,7 +44,7 @@
     "outputFileName": null,
     "mode": "5et",
     "file": "5et/render.js",
-    "line": "globalThis.Renderer = function () {",
+    "line": "globalThis.Renderer = class {",
     "includeInBundle": false
   },
   {
@@ -60,7 +60,7 @@
     "outputFileName": null,
     "mode": "5et",
     "file": "5et/render-markdown.js",
-    "line": "let RendererMarkdown$1 = class RendererMarkdown {",
+    "line": "let RendererMarkdown$1 = class RendererMarkdown extends Renderer {",
     "includeInBundle": false
   },
   {
@@ -107,12 +107,20 @@
     "order": 14,
     "outputFileName": null,
     "mode": "5et",
+    "file": "5et/utils-dataloader.js",
+    "line": "class DataLoaderConst {",
+    "includeInBundle": false
+  },
+  {
+    "order": 15,
+    "outputFileName": null,
+    "mode": "5et",
     "file": "5et/filter-classes-raw.js",
     "line": "class PageFilterClassesRaw extends PageFilterClassesBase {",
     "includeInBundle": false
   },
   {
-    "order": 15,
+    "order": 16,
     "outputFileName": null,
     "mode": "5et",
     "file": "5et/blocklist-ui.js",
@@ -120,7 +128,7 @@
     "includeInBundle": false
   },
   {
-    "order": 16,
+    "order": 17,
     "outputFileName": null,
     "mode": "5et",
     "file": "5et/filter-actions.js",
@@ -128,7 +136,7 @@
     "includeInBundle": false
   },
   {
-    "order": 17,
+    "order": 18,
     "outputFileName": null,
     "mode": "5et",
     "file": "5et/filter-backgrounds.js",
@@ -136,7 +144,7 @@
     "includeInBundle": false
   },
   {
-    "order": 18,
+    "order": 19,
     "outputFileName": null,
     "mode": "5et",
     "file": "5et/filter-bastions.js",
@@ -144,7 +152,7 @@
     "includeInBundle": false
   },
   {
-    "order": 19,
+    "order": 20,
     "outputFileName": null,
     "mode": "5et",
     "file": "5et/filter-bestiary.js",
@@ -152,7 +160,7 @@
     "includeInBundle": false
   },
   {
-    "order": 20,
+    "order": 21,
     "outputFileName": null,
     "mode": "5et",
     "file": "5et/filter-charcreationoptions.js",
@@ -160,7 +168,7 @@
     "includeInBundle": false
   },
   {
-    "order": 21,
+    "order": 22,
     "outputFileName": null,
     "mode": "5et",
     "file": "5et/filter-common.js",
@@ -168,7 +176,7 @@
     "includeInBundle": false
   },
   {
-    "order": 22,
+    "order": 23,
     "outputFileName": null,
     "mode": "5et",
     "file": "5et/filter-conditionsdiseases.js",
@@ -176,7 +184,7 @@
     "includeInBundle": false
   },
   {
-    "order": 23,
+    "order": 24,
     "outputFileName": null,
     "mode": "5et",
     "file": "5et/filter-cultsboons.js",
@@ -184,7 +192,7 @@
     "includeInBundle": false
   },
   {
-    "order": 24,
+    "order": 25,
     "outputFileName": null,
     "mode": "5et",
     "file": "5et/filter-decks.js",
@@ -192,7 +200,7 @@
     "includeInBundle": false
   },
   {
-    "order": 25,
+    "order": 26,
     "outputFileName": null,
     "mode": "5et",
     "file": "5et/filter-deities.js",
@@ -200,7 +208,7 @@
     "includeInBundle": false
   },
   {
-    "order": 26,
+    "order": 27,
     "outputFileName": null,
     "mode": "5et",
     "file": "5et/filter-feats.js",
@@ -208,7 +216,7 @@
     "includeInBundle": false
   },
   {
-    "order": 27,
+    "order": 28,
     "outputFileName": null,
     "mode": "5et",
     "file": "5et/filter-items.js",
@@ -216,7 +224,7 @@
     "includeInBundle": false
   },
   {
-    "order": 28,
+    "order": 29,
     "outputFileName": null,
     "mode": "5et",
     "file": "5et/filter-languages.js",
@@ -224,7 +232,7 @@
     "includeInBundle": false
   },
   {
-    "order": 29,
+    "order": 30,
     "outputFileName": null,
     "mode": "5et",
     "file": "5et/filter-objects.js",
@@ -232,7 +240,7 @@
     "includeInBundle": false
   },
   {
-    "order": 30,
+    "order": 31,
     "outputFileName": null,
     "mode": "5et",
     "file": "5et/filter-optionalfeatures.js",
@@ -240,7 +248,7 @@
     "includeInBundle": false
   },
   {
-    "order": 31,
+    "order": 32,
     "outputFileName": null,
     "mode": "5et",
     "file": "5et/filter-psionics.js",
@@ -248,7 +256,7 @@
     "includeInBundle": false
   },
   {
-    "order": 32,
+    "order": 33,
     "outputFileName": null,
     "mode": "5et",
     "file": "5et/filter-races.js",
@@ -256,7 +264,7 @@
     "includeInBundle": false
   },
   {
-    "order": 33,
+    "order": 34,
     "outputFileName": null,
     "mode": "5et",
     "file": "5et/filter-recipes.js",
@@ -264,7 +272,7 @@
     "includeInBundle": false
   },
   {
-    "order": 34,
+    "order": 35,
     "outputFileName": null,
     "mode": "5et",
     "file": "5et/filter-rewards.js",
@@ -272,7 +280,7 @@
     "includeInBundle": false
   },
   {
-    "order": 35,
+    "order": 36,
     "outputFileName": null,
     "mode": "5et",
     "file": "5et/filter-spells.js",
@@ -280,7 +288,7 @@
     "includeInBundle": false
   },
   {
-    "order": 36,
+    "order": 37,
     "outputFileName": null,
     "mode": "5et",
     "file": "5et/filter-tables.js",
@@ -288,7 +296,7 @@
     "includeInBundle": false
   },
   {
-    "order": 37,
+    "order": 38,
     "outputFileName": null,
     "mode": "5et",
     "file": "5et/filter-trapshazards.js",
@@ -296,7 +304,7 @@
     "includeInBundle": false
   },
   {
-    "order": 38,
+    "order": 39,
     "outputFileName": null,
     "mode": "5et",
     "file": "5et/filter-variantrules.js",
@@ -304,7 +312,7 @@
     "includeInBundle": false
   },
   {
-    "order": 39,
+    "order": 40,
     "outputFileName": null,
     "mode": "5et",
     "file": "5et/filter-vehicles.js",
@@ -312,15 +320,15 @@
     "includeInBundle": false
   },
   {
-    "order": 40,
+    "order": 41,
     "outputFileName": null,
     "mode": "5et",
     "file": "5et/list2.js",
-    "line": "class ListHelpers {",
+    "line": "class _ListHelpers {",
     "includeInBundle": false
   },
   {
-    "order": 41,
+    "order": 42,
     "outputFileName": null,
     "mode": "5et",
     "file": "5et/foundry/foundry-utils.js",
@@ -328,7 +336,7 @@
     "includeInBundle": false
   },
   {
-    "order": 42,
+    "order": 43,
     "outputFileName": null,
     "mode": "5et",
     "file": "5et/utils-brew/utils-brew-content-migrator.js",
@@ -336,7 +344,7 @@
     "includeInBundle": false
   },
   {
-    "order": 43,
+    "order": 44,
     "outputFileName": null,
     "mode": "5et",
     "file": "5et/consts.js",
@@ -344,7 +352,7 @@
     "includeInBundle": false
   },
   {
-    "order": 44,
+    "order": 45,
     "outputFileName": null,
     "mode": "5et",
     "file": "5et/utils-brew.js",
@@ -352,19 +360,11 @@
     "includeInBundle": false
   },
   {
-    "order": 45,
+    "order": 46,
     "outputFileName": null,
     "mode": "5et",
     "file": "5et/utils-config.js",
     "line": "let VetoolsConfig$1 = class VetoolsConfig {",
-    "includeInBundle": false
-  },
-  {
-    "order": 46,
-    "outputFileName": null,
-    "mode": "5et",
-    "file": "5et/utils-dataloader.js",
-    "line": "class _DataLoaderConst {",
     "includeInBundle": false
   },
   {
@@ -484,7 +484,7 @@
     "outputFileName": "fvtt/base/app-task-runner.js",
     "mode": "fvtt",
     "file": "fvtt/base/app-task-runner.js",
-    "line": "class AppTaskRunner extends HandlebarsApplicationMixin$l(ApplicationV2$l) {",
+    "line": "class AppTaskRunner extends HandlebarsApplicationMixin$n(ApplicationV2$n) {",
     "includeInBundle": true
   },
   {
@@ -500,7 +500,7 @@
     "outputFileName": "fvtt/base/import-list-base.js",
     "mode": "fvtt",
     "file": "fvtt/base/import-list-base.js",
-    "line": "class ImportList extends MixinHidableApplication(HandlebarsApplicationMixin$k(ApplicationV2$k)) {",
+    "line": "class ImportList extends MixinHidableApplication(HandlebarsApplicationMixin$m(ApplicationV2$m)) {",
     "includeInBundle": true
   },
   {
@@ -769,6 +769,14 @@
   },
   {
     "order": 97,
+    "outputFileName": "fvtt/folder-path-builder.js",
+    "mode": "fvtt",
+    "file": "fvtt/folder-path-builder.js",
+    "line": "class FolderPathBuilderRowBase extends BaseComponent {",
+    "includeInBundle": true
+  },
+  {
+    "order": 98,
     "outputFileName": "fvtt/importer/importer-adventure-book.js",
     "mode": "fvtt",
     "file": "fvtt/importer/importer-adventure-book.js",
@@ -776,7 +784,7 @@
     "includeInBundle": true
   },
   {
-    "order": 98,
+    "order": 99,
     "outputFileName": "fvtt/importer/import-special-packages.js",
     "mode": "fvtt",
     "file": "fvtt/importer/import-special-packages.js",
@@ -784,7 +792,7 @@
     "includeInBundle": true
   },
   {
-    "order": 99,
+    "order": 100,
     "outputFileName": "fvtt/data/data-pipelines-lists.js",
     "mode": "fvtt",
     "file": "fvtt/data/data-pipelines-lists.js",
@@ -792,7 +800,7 @@
     "includeInBundle": true
   },
   {
-    "order": 100,
+    "order": 101,
     "outputFileName": "fvtt/importer/choose-importer.js",
     "mode": "fvtt",
     "file": "fvtt/importer/choose-importer.js",
@@ -800,7 +808,7 @@
     "includeInBundle": true
   },
   {
-    "order": 101,
+    "order": 102,
     "outputFileName": "fvtt/menu/menu-collection-tools.js",
     "mode": "fvtt",
     "file": "fvtt/menu/menu-collection-tools.js",
@@ -808,31 +816,271 @@
     "includeInBundle": true
   },
   {
-    "order": 102,
-    "outputFileName": null,
-    "mode": "5et",
-    "file": "5et/lootgen/lootgen-output.js",
-    "line": "const TOOLTIP_NOTHING = `Failed to generate a result! This is normally due to all potential matches being filtered out. You may want to adjust your filters to be more permissive.`;",
-    "includeInBundle": false
-  },
-  {
     "order": 103,
     "outputFileName": null,
     "mode": "5et",
-    "file": "5et/lootgen/lootgen-render.js",
-    "line": "class LootGenRender {",
+    "file": "5et/encounterbuilder/consts/encounterbuilder-consts.js",
+    "line": "const BUDGET_MODE_XP = \"xp\";",
     "includeInBundle": false
   },
   {
     "order": 104,
     "outputFileName": null,
     "mode": "5et",
-    "file": "5et/lootgen/lootgen-ui.js",
-    "line": "class LootGenUi extends BaseComponent {",
+    "file": "5et/encounterbuilder/cache/encounterbuilder-cache-base.js",
+    "line": "class EncounterBuilderCacheBase {",
     "includeInBundle": false
   },
   {
     "order": 105,
+    "outputFileName": null,
+    "mode": "5et",
+    "file": "5et/encounterbuilder/encounterbuilder-models-creaturegroup.js",
+    "line": "class EncounterBuilderCreatureGroupRegistry {",
+    "includeInBundle": false
+  },
+  {
+    "order": 106,
+    "outputFileName": null,
+    "mode": "5et",
+    "file": "5et/encounterbuilder/encounterbuilder-models-other.js",
+    "line": "class EncounterBuilderSpendInfo {",
+    "includeInBundle": false
+  },
+  {
+    "order": 107,
+    "outputFileName": null,
+    "mode": "5et",
+    "file": "5et/encounterbuilder/encounterbuilder-component.js",
+    "line": "class EncounterBuilderComponent extends BaseComponent {",
+    "includeInBundle": false
+  },
+  {
+    "order": 108,
+    "outputFileName": null,
+    "mode": "5et",
+    "file": "5et/encounterbuilder/randomizer/encounterbuilder-randomizer-base.js",
+    "line": "class EncounterBuilderRandomizerBase {",
+    "includeInBundle": false
+  },
+  {
+    "order": 109,
+    "outputFileName": null,
+    "mode": "5et",
+    "file": "5et/encounterbuilder/templater/encounterbuilder-templater-models.js",
+    "line": "class CreatureSlot {",
+    "includeInBundle": false
+  },
+  {
+    "order": 110,
+    "outputFileName": null,
+    "mode": "5et",
+    "file": "5et/encounterbuilder/templater/encounterbuilder-templater-sizer.js",
+    "line": "class _EncounterSizeInfo {",
+    "includeInBundle": false
+  },
+  {
+    "order": 111,
+    "outputFileName": null,
+    "mode": "5et",
+    "file": "5et/encounterbuilder/templater/encounterbuilder-templater-base.js",
+    "line": "class _CategorizedCreatureSlotBundles {",
+    "includeInBundle": false
+  },
+  {
+    "order": 112,
+    "outputFileName": null,
+    "mode": "5et",
+    "file": "5et/encounterbuilder/templater/encounterbuilder-templater-random.js",
+    "line": "class EncounterBuilderTemplaterRandom extends EncounterBuilderTemplaterBase {",
+    "includeInBundle": false
+  },
+  {
+    "order": 113,
+    "outputFileName": null,
+    "mode": "5et",
+    "file": "5et/encounterbuilder/templater/encounterbuilder-templater-templated.js",
+    "line": "class _ResolvedEncounterShape {",
+    "includeInBundle": false
+  },
+  {
+    "order": 114,
+    "outputFileName": null,
+    "mode": "5et",
+    "file": "5et/encounterbuilder/encounterbuilder-consts.js",
+    "line": "const ENCOUNTER_SHAPE_RANDOM_NAME = \"Random\";",
+    "includeInBundle": false
+  },
+  {
+    "order": 115,
+    "outputFileName": null,
+    "mode": "5et",
+    "file": "5et/encounterbuilder/randomizer/encounterbuilder-randomizer-templated.js",
+    "line": "class EncounterBuilderRandomizerTemplated extends EncounterBuilderRandomizerBase {",
+    "includeInBundle": false
+  },
+  {
+    "order": 116,
+    "outputFileName": null,
+    "mode": "5et",
+    "file": "5et/encounterbuilder/adjuster/encounterbuilder-adjuster-base.js",
+    "line": "class EncounterBuilderAdjusterBase {",
+    "includeInBundle": false
+  },
+  {
+    "order": 117,
+    "outputFileName": null,
+    "mode": "5et",
+    "file": "5et/encounterbuilder/templater/encounterbuilder-templater-seeded.js",
+    "line": "class EncounterBuilderTemplaterSeeded extends EncounterBuilderTemplaterBase {",
+    "includeInBundle": false
+  },
+  {
+    "order": 118,
+    "outputFileName": null,
+    "mode": "5et",
+    "file": "5et/encounterbuilder/adjuster/encounterbuilder-adjuster-slots.js",
+    "line": "class EncounterbuilderAdjusterTemplated extends EncounterBuilderAdjusterBase {",
+    "includeInBundle": false
+  },
+  {
+    "order": 119,
+    "outputFileName": null,
+    "mode": "5et",
+    "file": "5et/encounterbuilder/ttk/encounterbuilder-ttk-base.js",
+    "line": "class EncounterBuilderTtkBase {",
+    "includeInBundle": false
+  },
+  {
+    "order": 120,
+    "outputFileName": null,
+    "mode": "5et",
+    "file": "5et/encounterbuilder/ttk/encounterbuilder-ttk-classic.js",
+    "line": "const _APPROX_OUTPUT_FIGHTER_CHAMPION = [",
+    "includeInBundle": false
+  },
+  {
+    "order": 121,
+    "outputFileName": null,
+    "mode": "5et",
+    "file": "5et/encounterbuilder/ttk/encounterbuilder-ttk-one.js",
+    "line": "const _APPROX_OUTPUT_FIGHTER_PSI_WARRIOR = [",
+    "includeInBundle": false
+  },
+  {
+    "order": 122,
+    "outputFileName": null,
+    "mode": "5et",
+    "file": "5et/encounterbuilder/rules/encounterbuilder-rules-base.js",
+    "line": "class TierHtmlProviderBase {",
+    "includeInBundle": false
+  },
+  {
+    "order": 123,
+    "outputFileName": null,
+    "mode": "5et",
+    "file": "5et/encounterbuilder/partymeta/encounter-partymeta-base.js",
+    "line": "class EncounterPartyMetaUtils {",
+    "includeInBundle": false
+  },
+  {
+    "order": 124,
+    "outputFileName": null,
+    "mode": "5et",
+    "file": "5et/encounterbuilder/consts/encounterbuilder-consts-classic.js",
+    "line": "const TIER_TRIVIAL = \"trivial\";",
+    "includeInBundle": false
+  },
+  {
+    "order": 125,
+    "outputFileName": null,
+    "mode": "5et",
+    "file": "5et/encounterbuilder/partymeta/encounter-partymeta-classic.js",
+    "line": "class EncounterPartyMetaClassic extends EncounterPartyMetaBase {",
+    "includeInBundle": false
+  },
+  {
+    "order": 126,
+    "outputFileName": null,
+    "mode": "5et",
+    "file": "5et/encounterbuilder/encounterbuilder-ui-thermometer.js",
+    "line": "class EncounterbuilderUiThermometer extends BaseComponent {",
+    "includeInBundle": false
+  },
+  {
+    "order": 127,
+    "outputFileName": null,
+    "mode": "5et",
+    "file": "5et/encounterbuilder/rules/encounterbuilder-rules-classic.js",
+    "line": "class _TierHtmlProviderClassic extends TierHtmlProviderBase {",
+    "includeInBundle": false
+  },
+  {
+    "order": 128,
+    "outputFileName": null,
+    "mode": "5et",
+    "file": "5et/encounterbuilder/consts/encounterbuilder-consts-one.js",
+    "line": "const TIER_LOW = \"low\";",
+    "includeInBundle": false
+  },
+  {
+    "order": 129,
+    "outputFileName": null,
+    "mode": "5et",
+    "file": "5et/encounterbuilder/partymeta/encounter-partymeta-one.js",
+    "line": "class EncounterPartyMetaOne extends EncounterPartyMetaBase {",
+    "includeInBundle": false
+  },
+  {
+    "order": 130,
+    "outputFileName": null,
+    "mode": "5et",
+    "file": "5et/encounterbuilder/rules/encounterbuilder-rules-one.js",
+    "line": "class _TierHtmlProviderOne extends TierHtmlProviderBase {",
+    "includeInBundle": false
+  },
+  {
+    "order": 131,
+    "outputFileName": null,
+    "mode": "5et",
+    "file": "5et/encounterbuilder/consts/encounterbuilder-consts-mcdmfleemortals.js",
+    "line": "const TIER_EASY = \"easy\";",
+    "includeInBundle": false
+  },
+  {
+    "order": 132,
+    "outputFileName": null,
+    "mode": "5et",
+    "file": "5et/encounterbuilder/partymeta/encounter-partymeta-mcdmfleemortals.js",
+    "line": "class EncounterPartyMetaMcdmFleeMortals extends EncounterPartyMetaBase {",
+    "includeInBundle": false
+  },
+  {
+    "order": 133,
+    "outputFileName": null,
+    "mode": "5et",
+    "file": "5et/encounterbuilder/rules/encounterbuilder-rules-mcdmfleemortals.js",
+    "line": "class _TierHtmlProviderMcdmFleeMortals extends TierHtmlProviderBase {",
+    "includeInBundle": false
+  },
+  {
+    "order": 134,
+    "outputFileName": null,
+    "mode": "5et",
+    "file": "5et/encounterbuilder/encounterbuilder-shapeslookup.js",
+    "line": "class EncounterBuilderShapesLookup {",
+    "includeInBundle": false
+  },
+  {
+    "order": 135,
+    "outputFileName": null,
+    "mode": "5et",
+    "file": "5et/render-wrapped.js",
+    "line": "class WrappedRenderer {",
+    "includeInBundle": false
+  },
+  {
+    "order": 136,
     "outputFileName": "fvtt/lootgen/lootgen-fvtt.js",
     "mode": "fvtt",
     "file": "fvtt/lootgen/lootgen-fvtt.js",
@@ -840,7 +1088,7 @@
     "includeInBundle": true
   },
   {
-    "order": 106,
+    "order": 137,
     "outputFileName": "fvtt/patcher/patcher-texteditor.js",
     "mode": "fvtt",
     "file": "fvtt/patcher/patcher-texteditor.js",
@@ -848,7 +1096,95 @@
     "includeInBundle": true
   },
   {
-    "order": 107,
+    "order": 138,
+    "outputFileName": "fvtt/core/util-renderer-wrapped.js",
+    "mode": "fvtt",
+    "file": "fvtt/core/util-renderer-wrapped.js",
+    "line": "class UtilRendererWrapped {",
+    "includeInBundle": true
+  },
+  {
+    "order": 139,
+    "outputFileName": null,
+    "mode": "5et",
+    "file": "5et/encounterbuilder/party/encounterbuilder-party-base.js",
+    "line": "class EncounterBuilderPartyBase extends BaseComponent {",
+    "includeInBundle": false
+  },
+  {
+    "order": 140,
+    "outputFileName": null,
+    "mode": "5et",
+    "file": "5et/encounterbuilder/encounterbuilder-playerssimple.js",
+    "line": "class EncounterBuilderRenderableCollectionPlayersSimple extends RenderableCollectionGenericRows {",
+    "includeInBundle": false
+  },
+  {
+    "order": 141,
+    "outputFileName": null,
+    "mode": "5et",
+    "file": "5et/encounterbuilder/party/encounterbuilder-party-custom.js",
+    "line": "class EncounterBuilderPartyCustom extends EncounterBuilderPartyBase {",
+    "includeInBundle": false
+  },
+  {
+    "order": 142,
+    "outputFileName": "fvtt/encounterbuilder/encounterbuilder-party-fvtt.js",
+    "mode": "fvtt",
+    "file": "fvtt/encounterbuilder/encounterbuilder-party-fvtt.js",
+    "line": "class EncounterBuilderPartyFvtt extends EncounterBuilderPartyBase {",
+    "includeInBundle": true
+  },
+  {
+    "order": 143,
+    "outputFileName": null,
+    "mode": "5et",
+    "file": "5et/encounterbuilder/encounterbuilder-ui-creatures.js",
+    "line": "class RenderableCollectionViewerCreatures extends RenderableCollectionGenericRows {",
+    "includeInBundle": false
+  },
+  {
+    "order": 144,
+    "outputFileName": null,
+    "mode": "5et",
+    "file": "5et/encounterbuilder/encounterbuilder-ui.js",
+    "line": "class _RenderableCollectionCustomShapeGroups extends RenderableCollectionGenericRows {",
+    "includeInBundle": false
+  },
+  {
+    "order": 145,
+    "outputFileName": "fvtt/encounterbuilder/encounter-generator-utils.js",
+    "mode": "fvtt",
+    "file": "fvtt/encounterbuilder/encounter-generator-utils.js",
+    "line": "class EncounterGeneratorUtils {",
+    "includeInBundle": true
+  },
+  {
+    "order": 146,
+    "outputFileName": "fvtt/encounterbuilder/encounterbuilder-ui-fvtt.js",
+    "mode": "fvtt",
+    "file": "fvtt/encounterbuilder/encounterbuilder-ui-fvtt.js",
+    "line": "class _EncounterBuilderUiFvttUtils {",
+    "includeInBundle": true
+  },
+  {
+    "order": 147,
+    "outputFileName": null,
+    "mode": "5et",
+    "file": "5et/lootgen/lootgen-output.js",
+    "line": "const TOOLTIP_NOTHING = `Failed to generate a result! This is normally due to all potential matches being filtered out. You may want to adjust your filters to be more permissive.`;",
+    "includeInBundle": false
+  },
+  {
+    "order": 148,
+    "outputFileName": null,
+    "mode": "5et",
+    "file": "5et/lootgen/lootgen-ui.js",
+    "line": "class LootGenUi extends BaseComponent {",
+    "includeInBundle": false
+  },
+  {
+    "order": 149,
     "outputFileName": "fvtt/lootgen/lootgen-ui-fvtt.js",
     "mode": "fvtt",
     "file": "fvtt/lootgen/lootgen-ui-fvtt.js",
@@ -856,15 +1192,15 @@
     "includeInBundle": true
   },
   {
-    "order": 108,
+    "order": 150,
     "outputFileName": "fvtt/world/world-data-source-selector.js",
     "mode": "fvtt",
     "file": "fvtt/world/world-data-source-selector.js",
-    "line": "class WorldDataSourceSelector extends HandlebarsApplicationMixin$7(ApplicationV2$7) {",
+    "line": "class WorldDataSourceSelector extends HandlebarsApplicationMixin$8(ApplicationV2$8) {",
     "includeInBundle": true
   },
   {
-    "order": 109,
+    "order": 151,
     "outputFileName": "fvtt/world/world-content-blocklist.js",
     "mode": "fvtt",
     "file": "fvtt/world/world-content-blocklist.js",
@@ -872,7 +1208,7 @@
     "includeInBundle": true
   },
   {
-    "order": 110,
+    "order": 152,
     "outputFileName": "fvtt/world/content-updater.js",
     "mode": "fvtt",
     "file": "fvtt/world/content-updater.js",
@@ -880,15 +1216,15 @@
     "includeInBundle": true
   },
   {
-    "order": 111,
+    "order": 153,
     "outputFileName": "fvtt/world/import-special-image-preloader.js",
     "mode": "fvtt",
     "file": "fvtt/world/import-special-image-preloader.js",
-    "line": "class ImportSpecialImagePreloader extends HandlebarsApplicationMixin$4(ApplicationV2$4) {",
+    "line": "class ImportSpecialImagePreloader extends HandlebarsApplicationMixin$5(ApplicationV2$5) {",
     "includeInBundle": true
   },
   {
-    "order": 112,
+    "order": 154,
     "outputFileName": "fvtt/menu/menu-collection-tools-2.js",
     "mode": "fvtt",
     "file": "fvtt/menu/menu-collection-tools-2.js",
@@ -896,7 +1232,7 @@
     "includeInBundle": true
   },
   {
-    "order": 113,
+    "order": 155,
     "outputFileName": "fvtt/menu/util-renderer-migrate.js",
     "mode": "fvtt",
     "file": "fvtt/menu/util-renderer-migrate.js",
@@ -904,7 +1240,7 @@
     "includeInBundle": true
   },
   {
-    "order": 114,
+    "order": 156,
     "outputFileName": "fvtt/menu/menu-collection-tools-3.js",
     "mode": "fvtt",
     "file": "fvtt/menu/menu-collection-tools-3.js",
@@ -912,7 +1248,7 @@
     "includeInBundle": true
   },
   {
-    "order": 115,
+    "order": 157,
     "outputFileName": "fvtt/menu/util-socket-show-sheet.js",
     "mode": "fvtt",
     "file": "fvtt/menu/util-socket-show-sheet.js",
@@ -920,7 +1256,7 @@
     "includeInBundle": true
   },
   {
-    "order": 116,
+    "order": 158,
     "outputFileName": "fvtt/menu/menu-collection-tools-4.js",
     "mode": "fvtt",
     "file": "fvtt/menu/menu-collection-tools-4.js",
@@ -928,7 +1264,7 @@
     "includeInBundle": true
   },
   {
-    "order": 117,
+    "order": 159,
     "outputFileName": "fvtt/menu/rivet-bridge.js",
     "mode": "fvtt",
     "file": "fvtt/menu/rivet-bridge.js",
@@ -936,7 +1272,7 @@
     "includeInBundle": true
   },
   {
-    "order": 118,
+    "order": 160,
     "outputFileName": "fvtt/menu/styler-core.js",
     "mode": "fvtt",
     "file": "fvtt/menu/styler-core.js",
@@ -944,7 +1280,7 @@
     "includeInBundle": true
   },
   {
-    "order": 119,
+    "order": 161,
     "outputFileName": "fvtt/menu/styler-theme.js",
     "mode": "fvtt",
     "file": "fvtt/menu/styler-theme.js",
@@ -952,7 +1288,7 @@
     "includeInBundle": true
   },
   {
-    "order": 120,
+    "order": 162,
     "outputFileName": "fvtt/menu/tab-renamer.js",
     "mode": "fvtt",
     "file": "fvtt/menu/tab-renamer.js",
@@ -960,7 +1296,7 @@
     "includeInBundle": true
   },
   {
-    "order": 121,
+    "order": 163,
     "outputFileName": "fvtt/menu/actor-multiattack.js",
     "mode": "fvtt",
     "file": "fvtt/menu/actor-multiattack.js",
@@ -968,7 +1304,7 @@
     "includeInBundle": true
   },
   {
-    "order": 122,
+    "order": 164,
     "outputFileName": "fvtt/menu/token-display.js",
     "mode": "fvtt",
     "file": "fvtt/menu/token-display.js",
@@ -976,7 +1312,7 @@
     "includeInBundle": true
   },
   {
-    "order": 123,
+    "order": 165,
     "outputFileName": "fvtt/patcher/patcher-token.js",
     "mode": "fvtt",
     "file": "fvtt/patcher/patcher-token.js",
@@ -984,7 +1320,7 @@
     "includeInBundle": true
   },
   {
-    "order": 124,
+    "order": 166,
     "outputFileName": "fvtt/patcher/patcher-chat-message.js",
     "mode": "fvtt",
     "file": "fvtt/patcher/patcher-chat-message.js",
@@ -992,7 +1328,7 @@
     "includeInBundle": true
   },
   {
-    "order": 125,
+    "order": 167,
     "outputFileName": "fvtt/patcher/patcher-settings-config.js",
     "mode": "fvtt",
     "file": "fvtt/patcher/patcher-settings-config.js",
@@ -1000,7 +1336,7 @@
     "includeInBundle": true
   },
   {
-    "order": 126,
+    "order": 168,
     "outputFileName": "fvtt/patcher/patcher-canvas-animation.js",
     "mode": "fvtt",
     "file": "fvtt/patcher/patcher-canvas-animation.js",
@@ -1008,7 +1344,7 @@
     "includeInBundle": true
   },
   {
-    "order": 127,
+    "order": 169,
     "outputFileName": "fvtt/patcher/patcher-jquery.js",
     "mode": "fvtt",
     "file": "fvtt/patcher/patcher-jquery.js",
@@ -1016,7 +1352,7 @@
     "includeInBundle": true
   },
   {
-    "order": 128,
+    "order": 170,
     "outputFileName": "fvtt/patcher/integration-window-utils.js",
     "mode": "fvtt",
     "file": "fvtt/patcher/integration-window-utils.js",
@@ -1024,7 +1360,7 @@
     "includeInBundle": true
   },
   {
-    "order": 129,
+    "order": 171,
     "outputFileName": "fvtt/patcher/patcher-token-chat-actor.js",
     "mode": "fvtt",
     "file": "fvtt/patcher/patcher-token-chat-actor.js",
@@ -1032,7 +1368,7 @@
     "includeInBundle": true
   },
   {
-    "order": 130,
+    "order": 172,
     "outputFileName": "fvtt/integration/search-and-integrations.js",
     "mode": "fvtt",
     "file": "fvtt/integration/search-and-integrations.js",
@@ -1040,7 +1376,7 @@
     "includeInBundle": true
   },
   {
-    "order": 131,
+    "order": 173,
     "outputFileName": "fvtt/app/changelog-bugreport.js",
     "mode": "fvtt",
     "file": "fvtt/app/changelog-bugreport.js",
@@ -1048,7 +1384,7 @@
     "includeInBundle": true
   },
   {
-    "order": 132,
+    "order": 174,
     "outputFileName": "fvtt/importer/importer-feature-vehicle-object.js",
     "mode": "fvtt",
     "file": "fvtt/importer/importer-feature-vehicle-object.js",

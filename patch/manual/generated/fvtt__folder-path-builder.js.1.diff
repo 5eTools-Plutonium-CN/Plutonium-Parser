@@ -1,0 +1,11 @@
+--- a/fvtt/folder-path-builder.js
++++ b/fvtt/folder-path-builder.js
+@@ -496,7 +496,7 @@
+ 
+ 		const wrpFolderPathBuilder = veT`<div class="ve-w-100 ve-h-100 ve-min-h-0 ve-flex-col"></div>`;
+ 
+-		const btnSave = veT`<button class="ve-btn ve-btn-5et ve-btn-primary ve-w-100">Save</button>`
++		const btnSave = veT`<button class="ve-btn ve-btn-5et ve-btn-primary ve-w-100">保存</button>`
+ 			.vee.onn("click", async () => {
+ 				if (btnSave.vee.prop("disabled")) return;
+ 

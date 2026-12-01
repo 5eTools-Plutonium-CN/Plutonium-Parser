@@ -1,0 +1,30 @@
+--- a/fvtt/core/util-foundry.js
++++ b/fvtt/core/util-foundry.js
+@@ -101,16 +101,25 @@
+ 	]);
+ 
+ 	static getMinimumRolesEnum ({isGmOnly = false} = {}) {
++		function roleToCn(role) {
++			switch (role) {
++				case "player": return "玩家";
++				case "trusted": return "受信者";
++				case "assistant": return "顾问";
++				case "gamemaster": return "房主";
++				default: return role.toTitleCase()
++			}
++		}
+ 		return [
+ 			...Object.entries(CONST.USER_ROLES)
+ 				.filter(([name]) => !isGmOnly || this._GM_ROLES.has(name))
+ 				.map(([name, value]) => ({
+ 					value,
+-					name: name.toTitleCase(),
++					name: roleToCn(name),
+ 				})),
+ 			{
+ 				value: CONST.USER_ROLES.GAMEMASTER + 1,
+-				name: `Cheater (Disable Feature)`,
++				name: `黑客 (禁用此功能)`,
+ 			},
+ 		];
+ 	}
