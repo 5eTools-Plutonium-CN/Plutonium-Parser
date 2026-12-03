@@ -1,0 +1,80 @@
+--- a/fvtt/lootgen/lootgen-ui-fvtt.js
++++ b/fvtt/lootgen/lootgen-ui-fvtt.js
+@@ -14,7 +14,7 @@
+ 			SharedConsts.MODULE_ID,
+ 			"LootGeneratorSourceSelector__open",
+ 			{
+-				name: "Open Loot Generator",
++				name: "打开战利品生成器",
+ 				editable: [],
+ 				onDown: () => {
+ 					this._pOpen().then(null);
+@@ -31,7 +31,7 @@
+ 
+ 	static async _pOpen () {
+ 		const appSourceSelector = new LootGeneratorSourceSelector({
+-			title: `Loot Generator: Select Sources`,
++			title: `战利品生成器：选择来源`,
+ 			filterNamespace: `LootGeneratorSourceSelector_filter`,
+ 			savedSelectionKey: `LootGeneratorSourceSelector_savedSelection`,
+ 			pipelinesToDisplay: await DataPipelinesListLootGenerator.pGetPipelines(),
+@@ -64,7 +64,7 @@
+ 				id: Consts.DEFAULT_APP_ID,
+ 				classes: ["ve-app"],
+ 				window: {
+-					title: "Loot Generator",
++					title: "战利品生成器",
+ 					resizable: true,
+ 					contentClasses: ["ve-app-window", "ve-p-0"],
+ 				},
+@@ -224,7 +224,7 @@
+ 				</div>`,
+ 			author: game.userId,
+ 			speaker: {
+-				alias: "Loot Generator",
++				alias: "战利品生成器",
+ 			},
+ 			whisper: game.users.contents.filter(it => it.isGM || it === game.user).map(it => it.id),
+ 		});
+@@ -297,13 +297,13 @@
+ 
+ class LootGenOutputFvtt extends LootGenOutput {
+ 	_getEleTitleSplit () {
+-		const btnImportToJournal = veT`<button title="Import to Journal" class="ve-btn ve-btn-xs ve-btn-default"><i class="fas fa-fw fa-book-open ve-mr-0"></i></button>`
++		const btnImportToJournal = veT`<button title="导入至日志" class="ve-btn ve-btn-xs ve-btn-default"><i class="fas fa-fw fa-book-open ve-mr-0"></i></button>`
+ 			.vee.onn("click", () => this._pImportToJournal());
+ 
+-		const btnImportToFolder = veT`<button title="Import to Items Folder" class="ve-btn ve-btn-xs ve-btn-default"><i class="fas fa-fw fa-folder ve-mr-0"></i></button>`
++		const btnImportToFolder = veT`<button title="导入至物品文件夹" class="ve-btn ve-btn-xs ve-btn-default"><i class="fas fa-fw fa-folder ve-mr-0"></i></button>`
+ 			.vee.onn("click", async () => this.constructor._pImportToFolder({loot: await this._pGetFoundryForm()}));
+ 
+-		const btnImportToCompendium = veT`<button title="Import to Compendium" class="ve-btn ve-btn-xs ve-btn-default"><i class="fas fa-fw fa-book-atlas ve-mr-0"></i></button>`
++		const btnImportToCompendium = veT`<button title="导入至合集包" class="ve-btn ve-btn-xs ve-btn-default"><i class="fas fa-fw fa-book-atlas ve-mr-0"></i></button>`
+ 			.vee.onn("click", () => this._pImportToCompendium());
+ 
+ 		return veT`<div class="ve-flex-v-center ve-btn-group">
+@@ -412,7 +412,7 @@
+ 		const btnOk = veT`<button class="ve-btn ve-btn-primary ve-mr-2">OK</button>`
+ 			.vee.onn("click", () => doClose(true, pathBuilder.getFolderPathStrings()));
+ 
+-		const btnCancel = veT`<button class="ve-btn ve-btn-default">Cancel</button>`
++		const btnCancel = veT`<button class="ve-btn ve-btn-default">取消</button>`
+ 			.vee.onn("click", () => doClose(false));
+ 
+ 		veT(eleModalInner)`<div class="ve-flex-col ve-w-100 ve-h-100 ve-pt-2">
+@@ -469,7 +469,7 @@
+ 			const btnOk = veT`<button class="ve-btn ve-btn-primary ve-mr-2">OK</button>`
+ 				.vee.onn("click", () => doClose(true));
+ 
+-			const btnCancel = veT`<button class="ve-btn ve-btn-default">Cancel</button>`
++			const btnCancel = veT`<button class="ve-btn ve-btn-default">取消</button>`
+ 				.vee.onn("click", () => doClose(false));
+ 
+ 			veT(eleModalInner)`<div class="ve-flex-col ve-w-100 ve-h-100 ve-pt-2">
+@@ -529,4 +529,4 @@
+ 
+ /**
+  * Allows the GM to choose which source pipelines should be available in source lists.
+- */
+\ No newline at end of file
++ */

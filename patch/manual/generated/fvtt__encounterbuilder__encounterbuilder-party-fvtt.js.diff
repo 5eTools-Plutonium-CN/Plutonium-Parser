@@ -1,0 +1,20 @@
+--- a/fvtt/encounterbuilder/encounterbuilder-party-fvtt.js
++++ b/fvtt/encounterbuilder/encounterbuilder-party-fvtt.js
+@@ -2,7 +2,7 @@
+ 	static PARTY_ID = "foundryPartySheet";
+ 
+ 	partyId = this.constructor.PARTY_ID;
+-	displayName = "Party Sheet";
++	displayName = "小队表";
+ 
+ 	_fnsOnUpdateActorIds = [];
+ 	_fnsCleanup = [];
+@@ -129,7 +129,7 @@
+ 
+ 		const stg = veT`<div class="ve-flex-col">
+ 			<h4 class="ve-mb-2 ve-mt-0 ve-flex-v-center">
+-				<span class="ve-mr-1">Group Actor</span>
++				<span class="ve-mr-1">群组角色</span>
+ 				${btnRefresh}
+ 			</h4>
+ 			${wrpSelActorId}

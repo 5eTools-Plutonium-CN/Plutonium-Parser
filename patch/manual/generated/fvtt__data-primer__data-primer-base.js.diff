@@ -1,0 +1,512 @@
+--- a/fvtt/data-primer/data-primer-base.js
++++ b/fvtt/data-primer/data-primer-base.js
+@@ -1397,16 +1397,16 @@
+ 
+ 		const out = [];
+ 
+-		const lowName = ent.name.toLowerCase().trim();
++		const lowName = ent.ENG_name.toLowerCase().trim();
+ 
+-		const noBrackets = ent.name
++		const noBrackets = ent.ENG_name
+ 			.replace(/\([^)]+\)/g, "")
+ 			.replace(/\s+/g, " ")
+ 			.trim();
+-		if (noBrackets !== ent.name) out.push({...ent, name: noBrackets});
++		if (noBrackets !== ent.ENG_name) out.push({...ent, name: noBrackets});
+ 
+-		const splitColon = ent.name.split(":")[0].trim();
+-		const isSplitColonName = splitColon !== ent.name;
++		const splitColon = ent.ENG_name.split(":")[0].trim();
++		const isSplitColonName = splitColon !== ent.ENG_name;
+ 		if (isSplitColonName) {
+ 			out.push({...ent, name: splitColon});
+ 
+@@ -1417,16 +1417,16 @@
+ 		}
+ 
+ 		if (this._FEATURE_SRD_ALIAS_WITH_CLASSNAME.has(lowName)) {
+-			out.push({...ent, name: `${ent.name} (${ent.className})`});
++			out.push({...ent, name: `${ent.ENG_name} (${ent.className})`});
+ 		}
+ 
+ 		if (lowName.startsWith("mystic arcanum")) {
+-			out.push({...ent, name: `${ent.name} (${ent.className})`});
++			out.push({...ent, name: `${ent.ENG_name} (${ent.className})`});
+ 		}
+ 
+ 		if (!isSplitColonName) {
+ 			out.push({...ent, name: `Channel Divinity: ${ent.name}`});
+-			out.push({...ent, name: `Ki: ${ent.name}`});
++			out.push({...ent, name: `Ki: ${ent.ENG_name}`});
+ 		}
+ 
+ 		return out;
+@@ -1911,11 +1911,30 @@
+ 
+ class UtilDamageTypes {
+ 	static VALID_DAMAGE_TYPES = null;
++	static DAMAGE_TYPE_MAPPING = {
++		necrotic: "暗蚀",
++		piercing: "穿刺",
++		poison: "毒素",
++		bludgeoning: "钝击",
++		radiant: "光耀",
++		cold: "寒冷",
++		slashing: "挥砍",
++		fire: "火焰",
++		thunder: "雷鸣",
++		force: "力场",
++		acid: "强酸",
++		lightning: "闪电",
++		psychic: "心灵",
++	};
+ 
+ 	static init () {
+ 		if (!Dnd5eUtil.isDnd5e()) return;
+ 
+-		UtilDamageTypes.VALID_DAMAGE_TYPES = Object.keys(MiscUtil.get(CONFIG, "DND5E", "damageTypes") || {});
++		const baseTypes = Object.keys(MiscUtil.get(CONFIG, "DND5E", "damageTypes") || {});
++		const translatedTypes = baseTypes
++			.map(type => UtilDamageTypes.DAMAGE_TYPE_MAPPING[type])
++			.filter(type => type != null);
++		UtilDamageTypes.VALID_DAMAGE_TYPES = [...new Set([...baseTypes, ...translatedTypes])];
+ 	}
+ 
+ 	/* -------------------------------------------- */
+@@ -1925,13 +1944,16 @@
+ 	static getDamageTypes (str) {
+ 		if (!str?.length || !this.VALID_DAMAGE_TYPES?.length) return [];
+ 
+-		this._RE_DAMAGE_TYPE ||= new RegExp(`\\b(?<dmgType>${UtilDamageTypes.VALID_DAMAGE_TYPES.join("|")})\\b`, "ig");
++		this._RE_DAMAGE_TYPE ||= new RegExp(`(?<dmgType>${UtilDamageTypes.VALID_DAMAGE_TYPES.join("|")})(?:\\b|伤害)`, "ig");
+ 
+ 		const damageTypes = new Set();
+ 
+ 		str
+ 			.replace(this._RE_DAMAGE_TYPE, (...m) => {
+-				const {dmgType} = m.at(-1);
++				let {dmgType} = m.at(-1);
++				const originalType = Object.entries(UtilDamageTypes.DAMAGE_TYPE_MAPPING)
++					.find(([, translated]) => translated === dmgType)?.[0];
++				if (originalType) dmgType = originalType;
+ 				damageTypes.add(dmgType.toLowerCase());
+ 				return "";
+ 			});
+@@ -1940,6 +1962,8 @@
+ 			!damageTypes.size
+ 			&& (
+ 				/regains?(?: [^.!?]+)? hit points?/.test(str)
++				||
++				/获得生命值/.test(str)
+ 			)
+ 		) {
+ 			damageTypes.add("healing");
+@@ -1970,6 +1994,7 @@
+ 	sur: "survival",
+ };
+ 
++// 这个不能动
+ const TOOL_ABV_TO_FULL = {
+ 	art: "artisan's tools",
+ 	alchemist: "alchemist's supplies",
+@@ -2012,7 +2037,7 @@
+ 	shawm: "shawm",
+ 	viol: "viol",
+ 
+-	navg: "navigator's tools",
++	navg: "领航工具",
+ 
+ 	pois: "poisoner's kit",
+ 
+@@ -2072,172 +2097,216 @@
+ 
+ // Taken from 5etools' JSON schema
+ const TOOL_PROFICIENCY_TO_ITEM_UID__LEGACY = {
+-	"artisan's tools": "artisan's tools|phb",
+-	"alchemist's supplies": "alchemist's supplies|phb",
+-	"brewer's supplies": "brewer's supplies|phb",
+-	"calligrapher's supplies": "calligrapher's supplies|phb",
+-	"carpenter's tools": "carpenter's tools|phb",
+-	"cartographer's tools": "cartographer's tools|phb",
+-	"cobbler's tools": "cobbler's tools|phb",
+-	"cook's utensils": "cook's utensils|phb",
+-	"glassblower's tools": "glassblower's tools|phb",
+-	"jeweler's tools": "jeweler's tools|phb",
+-	"leatherworker's tools": "leatherworker's tools|phb",
+-	"mason's tools": "mason's tools|phb",
+-	"painter's supplies": "painter's supplies|phb",
+-	"potter's tools": "potter's tools|phb",
+-	"smith's tools": "smith's tools|phb",
+-	"tinker's tools": "tinker's tools|phb",
+-	"weaver's tools": "weaver's tools|phb",
+-	"woodcarver's tools": "woodcarver's tools|phb",
+-
+-	"disguise kit": "disguise kit|phb",
+-	"forgery kit": "forgery kit|phb",
+-
+-	"gaming set": "gaming set|phb",
+-	"dragonchess set": "dragonchess set|phb",
+-	"dice set": "dice set|phb",
+-	"three-dragon ante set": "three-dragon ante set|phb",
+-	"playing card set": "playing card set|phb",
+-
+-	"herbalism kit": "herbalism kit|phb",
+-
+-	"musical instrument": "musical instrument|phb",
+-	"bagpipes": "bagpipes|phb",
+-	"drum": "drum|phb",
+-	"dulcimer": "dulcimer|phb",
+-	"flute": "flute|phb",
+-	"horn": "horn|phb",
+-	"lute": "lute|phb",
+-	"lyre": "lyre|phb",
+-	"pan flute": "pan flute|phb",
+-	"shawm": "shawm|phb",
+-	"viol": "viol|phb",
+-
+-	"navigator's tools": "navigator's tools|phb",
+-	"poisoner's kit": "poisoner's kit|phb",
+-	"thieves' tools": "thieves' tools|phb",
++	"artisan's tools": "工匠工具|phb",
++	"alchemist's supplies": "炼金工具|phb",
++	"brewer's supplies": "酿酒工具|phb",
++	"calligrapher's supplies": "书法工具|phb",
++	"carpenter's tools": "木匠工具|phb",
++	"cartographer's tools": "制图工具|phb",
++	"cobbler's tools": "鞋匠工具|phb",
++	"cook's utensils": "厨师工具|phb",
++	"glassblower's tools": "玻璃匠工具|phb",
++	"jeweler's tools": "珠宝匠工具|phb",
++	"leatherworker's tools": "皮匠工具|phb",
++	"mason's tools": "石匠工具|phb",
++	"painter's supplies": "画家工具|phb",
++	"potter's tools": "陶匠工具|phb",
++	"smith's tools": "铁匠工具|phb",
++	"tinker's tools": "修理工具|phb",
++	"weaver's tools": "织布工具|phb",
++	"woodcarver's tools": "木雕工具|phb",
++
++	"disguise kit": "易容工具|phb",
++	"forgery kit": "文书伪造工具|phb",
++
++	"gaming set": "赌具|phb",
++	"dragonchess set": "龙棋组|phb",
++	"dice set": "骰子组|phb",
++	"three-dragon ante set": "整副三龙牌|phb",
++	"playing card set": "整副纸牌|phb",
++
++	"herbalism kit": "草药工具|phb",
++
++	"musical instrument": "乐器|phb",
++	"bagpipes": "风笛|phb",
++	"drum": "鼓|phb",
++	"dulcimer": "扬琴|phb",
++	"flute": "长笛|phb",
++	"horn": "号角|phb",
++	"lute": "鲁特琴|phb",
++	"lyre": "里拉琴|phb",
++	"pan flute": "排箫|phb",
++	"shawm": "芦笛|phb",
++	"viol": "提琴|phb",
++
++	"navigator's tools": "领航工具|phb",
++	"poisoner's kit": "毒药工具|phb",
++	"thieves' tools": "盗贼工具|phb",
+ };
+ 
+ const TOOL_PROFICIENCY_TO_ITEM_UID__MODERN = {
+-	"artisan's tools": "artisan's tools|xphb",
+-	"alchemist's supplies": "alchemist's supplies|xphb",
+-	"brewer's supplies": "brewer's supplies|xphb",
+-	"calligrapher's supplies": "calligrapher's supplies|xphb",
+-	"carpenter's tools": "carpenter's tools|xphb",
+-	"cartographer's tools": "cartographer's tools|xphb",
+-	"cobbler's tools": "cobbler's tools|xphb",
+-	"cook's utensils": "cook's utensils|xphb",
+-	"glassblower's tools": "glassblower's tools|xphb",
+-	"jeweler's tools": "jeweler's tools|xphb",
+-	"leatherworker's tools": "leatherworker's tools|xphb",
+-	"mason's tools": "mason's tools|xphb",
+-	"painter's supplies": "painter's supplies|xphb",
+-	"potter's tools": "potter's tools|xphb",
+-	"smith's tools": "smith's tools|xphb",
+-	"tinker's tools": "tinker's tools|xphb",
+-	"weaver's tools": "weaver's tools|xphb",
+-	"woodcarver's tools": "woodcarver's tools|xphb",
+-
+-	"disguise kit": "disguise kit|xphb",
+-	"forgery kit": "forgery kit|xphb",
+-
+-	"gaming set": "gaming set|xphb",
+-	"dragonchess set": "dragonchess set|xphb",
+-	"dice set": "dice set|xphb",
+-	"three-dragon ante set": "three-dragon ante set|xphb",
+-	"playing card set": "playing cards|xphb",
+-
+-	"herbalism kit": "herbalism kit|xphb",
+-
+-	"musical instrument": "musical instrument|xphb",
+-	"bagpipes": "bagpipes|xphb",
+-	"drum": "drum|xphb",
+-	"dulcimer": "dulcimer|xphb",
+-	"flute": "flute|xphb",
+-	"horn": "horn|xphb",
+-	"lute": "lute|xphb",
+-	"lyre": "lyre|xphb",
+-	"pan flute": "pan flute|xphb",
+-	"shawm": "shawm|xphb",
+-	"viol": "viol|xphb",
+-
+-	"navigator's tools": "navigator's tools|xphb",
+-	"thieves' tools": "thieves' tools|xphb",
+-	"poisoner's kit": "poisoner's kit|xphb",
++	"artisan's tools": "工匠工具|xphb",
++	"alchemist's supplies": "炼金工具|xphb",
++	"brewer's supplies": "酿酒工具|xphb",
++	"calligrapher's supplies": "书法工具|xphb",
++	"carpenter's tools": "木匠工具|xphb",
++	"cartographer's tools": "制图工具|xphb",
++	"cobbler's tools": "鞋匠工具|xphb",
++	"cook's utensils": "厨师工具|xphb",
++	"glassblower's tools": "玻璃匠工具|xphb",
++	"jeweler's tools": "珠宝匠工具|xphb",
++	"leatherworker's tools": "皮匠工具|xphb",
++	"mason's tools": "石匠工具|xphb",
++	"painter's supplies": "画家工具|xphb",
++	"potter's tools": "陶匠工具|xphb",
++	"smith's tools": "铁匠工具|xphb",
++	"tinker's tools": "修理工具|xphb",
++	"weaver's tools": "织布工具|xphb",
++	"woodcarver's tools": "木雕工具|xphb",
++
++	"disguise kit": "易容工具|xphb",
++	"forgery kit": "文书伪造工具|xphb",
++
++	"gaming set": "赌具|xphb",
++	"dragonchess set": "龙棋组|xphb",
++	"dice set": "骰子组|xphb",
++	"three-dragon ante set": "整副三龙牌|xphb",
++	"playing card set": "整副纸牌|xphb",
++
++	"herbalism kit": "草药工具|xphb",
++
++	"musical instrument": "乐器|xphb",
++	"bagpipes": "风笛|xphb",
++	"drum": "鼓|xphb",
++	"dulcimer": "扬琴|xphb",
++	"flute": "长笛|xphb",
++	"horn": "号角|xphb",
++	"lute": "鲁特琴|xphb",
++	"lyre": "里拉琴|xphb",
++	"pan flute": "排箫|xphb",
++	"shawm": "芦笛|xphb",
++	"viol": "提琴|xphb",
++
++	"navigator's tools": "领航工具|xphb",
++	"thieves' tools": "盗贼工具|xphb",
++	"poisoner's kit": "毒药工具|xphb",
+ };
+ 
+ /* -------------------------------------------- */
+ 
+ const VALID_TOOL_PROFICIENCIES__ARTISAN = {
+ 	"alchemist's supplies": "alchemist",
++	"炼金工具": "alchemist",
+ 	"brewer's supplies": "brewer",
++	"酿酒工具": "brewer",
+ 	"calligrapher's supplies": "calligrapher",
++	"书法工具": "calligrapher",
+ 	"carpenter's tools": "carpenter",
++	"木匠工具": "carpenter",
+ 	"cartographer's tools": "cartographer",
++	"制图工具": "cartographer",
+ 	"cobbler's tools": "cobbler",
++	"鞋匠工具": "cobbler",
+ 	"cook's utensils": "cook",
++	"厨师工具": "cook",
+ 	"glassblower's tools": "glassblower",
++	"玻璃匠工具": "glassblower",
+ 	"jeweler's tools": "jeweler",
++	"珠宝匠工具": "jeweler",
+ 	"leatherworker's tools": "leatherworker",
++	"皮匠工具": "leatherworker",
+ 	"mason's tools": "mason",
++	"石匠工具": "mason",
+ 	"painter's supplies": "painter",
++	"画家工具": "painter",
+ 	"potter's tools": "potter",
++	"陶匠工具": "potter",
+ 	"smith's tools": "smith",
++	"铁匠工具": "smith",
+ 	"tinker's tools": "tinker",
++	"修补工具": "tinker",
+ 	"weaver's tools": "weaver",
++	"织布工具": "weaver",
+ 	"woodcarver's tools": "woodcarver",
++	"木雕工具": "woodcarver",
+ };
+ 
+ const VALID_TOOL_PROFICIENCIES__GAMING = {
+ 	"dice set": "dice",
++	"骰子组": "dice",
+ 	"dragonchess set": "chess",
++	"龙棋组": "chess",
+ 	"playing card set": "card",
++	"纸牌": "card",
+ };
+ 
+ const VALID_TOOL_PROFICIENCIES__MUSICAL = {
+ 	"bagpipes": "bagpipes",
++	"风笛": "bagpipes",
+ 	"drum": "drum",
++	"鼓": "drum",
+ 	"dulcimer": "dulcimer",
++	"扬琴": "dulcimer",
+ 	"flute": "flute",
++	"长笛": "flute",
+ 	"lute": "lute",
++	"鲁特琴": "lute",
+ 	"lyre": "lyre",
++	"里拉琴": "lyre",
+ 	"horn": "horn",
++	"号角": "horn",
+ 	"pan flute": "panflute",
++	"排箫": "panflute",
+ 	"shawm": "shawm",
++	"芦笛": "shawm",
+ 	"viol": "viol",
++	"提琴": "viol",
+ };
+ 
+ const VALID_TOOL_PROFICIENCIES__VEHICLE = {
+ 	"vehicles (air)": "air",
++	"载具 (空中)": "air",
+ 	"vehicles (land)": "land",
++	"载具 (陆地)": "land",
+ 	"vehicles (water)": "water",
++	"载具 (水中)": "water",
+ 	"vehicles (space)": "space",
++	"载具 (太空)": "space",
+ };
+ 
+ const VALID_TOOL_PROFICIENCIES = {
+ 	"artisan's tools": "art",
++	"工匠工具": "art",
+ 	...VALID_TOOL_PROFICIENCIES__ARTISAN,
+ 
+ 	"disguise kit": "disg",
++	"易容工具": "disg",
+ 
+ 	"forgery kit": "forg",
++	"文书伪造工具": "forg",
+ 
+ 	"gaming set": "game",
++	"赌具": "game",
+ 	...VALID_TOOL_PROFICIENCIES__GAMING,
+ 
+ 	"herbalism kit": "herb",
++	"草药工具": "herb",
+ 
+ 	"musical instrument": "music",
++	"乐器": "music",
+ 	...VALID_TOOL_PROFICIENCIES__MUSICAL,
+ 
+ 	"navigator's tools": "navg",
++	"领航工具": "navg",
+ 
+ 	"poisoner's kit": "pois",
++	"毒药工具": "pois",
+ 
+ 	"thieves' tools": "thief",
++	"盗贼工具": "thief",
+ 
+ 	"vehicles": "vehicle",
++	"载具": "vehicle",
+ 	...VALID_TOOL_PROFICIENCIES__VEHICLE,
+ };
+ 
+@@ -2246,33 +2315,60 @@
+ const VALID_LANGUAGES = {
+ 	// Legacy and modern
+ 	"common": "common",
++	"通用语": "common",
+ 	"aarakocra": "aarakocra",
++	"鸟羽人语": "aarakocra",
++	"鸟羽人": "aarakocra", // TODO(kiwee) 同义词，临时方案
+ 	"abyssal": "abyssal",
++	"深渊语": "abyssal",
+ 	"aquan": "aquan",
++	"水族语": "aquan",
+ 	"auran": "auran",
++	"气族语": "auran",
+ 	"celestial": "celestial",
++	"天界语": "celestial",
+ 	"deep speech": "deep",
++	"深潜语": "deep",
+ 	"draconic": "draconic",
++	"龙语": "draconic",
+ 	"druidic": "druidic",
++	"德鲁伊语": "druidic",
+ 	"dwarvish": "dwarvish",
++	"矮人语": "dwarvish",
+ 	"elvish": "elvish",
++	"精灵语": "elvish",
+ 	"giant": "giant",
++	"巨人语": "giant",
+ 	"gith": "gith",
++	"吉斯语": "gith",
+ 	"gnomish": "gnomish",
++	"侏儒语": "gnomish",
+ 	"goblin": "goblin",
++	"地精语": "goblin",
+ 	"gnoll": "gnoll",
++	"鬣狗语": "gnoll",
+ 	"halfling": "halfling",
++	"半身人语": "halfling",
+ 	"ignan": "ignan",
++	"火族语": "ignan",
+ 	"infernal": "infernal",
++	"炼狱语": "infernal",
+ 	"orc": "orc",
++	"兽人语": "orc",
+ 	"primordial": "primordial",
++	"原初语": "primordial",
+ 	"sylvan": "sylvan",
++	"木族语": "sylvan",
+ 	"terran": "terran",
++	"土族语": "terran",
+ 	"thieves' cant": "cant",
++	"盗贼黑话": "cant",
+ 	"undercommon": "undercommon",
++	"地底通用语": "undercommon",
+ 
+ 	// Modern only
+ 	"common sign language": "sign",
++	"通用手语": "sign",
+ };
+ 
+ /* -------------------------------------------- */
+@@ -2390,6 +2486,22 @@
+ 	"plate armor": "plate armor|phb",
+ 	"shield": "shield|phb",
+ 	// endregion
++
++	//region Chinese
++	"布甲": "布甲|phb",
++	"皮甲": "皮甲|phb",
++	"镶钉皮甲": "镶钉皮甲|phb",
++	"兽皮甲": "兽皮甲|phb",
++	"链甲衫": "链甲衫|phb",
++	"鳞甲": "鳞甲|phb",
++	"胸甲": "胸甲|phb",
++	"半身板甲": "半身板甲|phb",
++	"环甲": "环甲|phb",
++	"链甲": "链甲|phb",
++	"板条甲": "板条甲|phb",
++	"板甲": "板甲|phb",
++	"盾牌": "盾牌|phb",
++	//endregion
+ };
+ 
+ const ARMOR_PROFICIENCY_TO_ITEM_UID__MODERN = {

@@ -1,0 +1,10 @@
+--- a/fvtt/data-converter/data-converter-item.js
++++ b/fvtt/data-converter/data-converter-item.js
+@@ -1877,6 +1877,7 @@
+ 	"leatherworker's tools": "leatherworker",
+ 	"mason's tools": "mason",
+ 	"navigator's tools": "navg",
++	"领航工具": "navg",
+ 	"painter's supplies": "painter",
+ 	"poisoner's kit": "pois",
+ 	"potter's tools": "potter",

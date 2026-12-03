@@ -1,0 +1,156 @@
+--- a/fvtt/importer/choose-importer.js
++++ b/fvtt/importer/choose-importer.js
+@@ -104,7 +104,7 @@
+ 				});
+ 
+ 			const tStart = Date.now();
+-			const msgStart = `Importing ${allContentFlat.length} ${mode.ImportList.DISPLAY_NAME_TYPE_PLURAL} to compendium ${packLabel}...`;
++			const msgStart = `正在向${packLabel}导入${allContentFlat.length}个${mode.ImportList.DISPLAY_NAME_TYPE_PLURAL}...`;
+ 			ui.notifications.info(msgStart);
+ 			console.warn(...LGT, msgStart);
+ 
+@@ -113,7 +113,7 @@
+ 			}
+ 
+ 			const tDelta = Math.round((Date.now() - tStart) / 1000);
+-			const msgEnd = `Imported ${allContentFlat.length} ${mode.ImportList.DISPLAY_NAME_TYPE_PLURAL} to compendium ${packLabel} in ${tDelta}s.`;
++			const msgEnd = `已向${packLabel}的${tDelta}中导入了${allContentFlat.length}个${mode.ImportList.DISPLAY_NAME_TYPE_PLURAL}。`;
+ 			ui.notifications.info(msgEnd);
+ 			console.warn(...LGT, msgEnd);
+ 		}
+@@ -219,7 +219,7 @@
+ 				SharedConsts.MODULE_ID,
+ 				`ChooseImporter__openLastUsed__${meta.propGame}`,
+ 				{
+-					name: `Open Last Used Importer (${meta.propGame.toTitleCase()})`,
++					name: `打开上次使用的(${meta.propGame.toTitleCase()})导入器`,
+ 					editable: [],
+ 					onDown: () => this._pDoReopenLastUsedImporter({hookName: meta.hookName}),
+ 					restricted: true,
+@@ -332,7 +332,7 @@
+ 
+ 	static _getButtonImportHtml () { return `${UtilUi.getModuleFaIcon()} ${Config.get("ui", "isStreamerMode") ? "" : "Plutonium "}Import`; }
+ 	static _getButtonImportQuickHtml () { return `<span class="fas fa-fw fa-heart"></span>`; }
+-	static _getButtonImportQuickTitle () { return `Re-open your last-used importer for this directory.`; }
++	static _getButtonImportQuickTitle () { return `重新打开上次使用的导入器。`; }
+ 
+ 	static getDirButtonQuick (hookName) {
+ 		return veT`<button class="imp__btn-open ve-mx-0 ve-w-initial ve-flex-vh-center"></button>`
+@@ -548,7 +548,7 @@
+ 			id: Consts.DEFAULT_APP_ID,
+ 			classes: ["ve-app"],
+ 			window: {
+-				title: MiscUtil.get(opts.mode, "wizardTitleWindow") || `Import Wizard${opts.actor || opts.table || opts.pack ? ": Importing to " : ""}${opts.actor ? `Actor "` : opts.table ? `Table "` : opts.pack ? `Compendium "` : ""}${opts.actor?.name || opts.table?.name || opts.pack?.metadata?.label || ""}${opts.actor || opts.table || opts.pack ? `"` : ""}`,
++				title: MiscUtil.get(opts.mode, "wizardTitleWindow") || `导入向导${opts.actor || opts.table || opts.pack ? ": 导入到 " : ""}${opts.actor ? `Actor "` : opts.table ? `Table "` : opts.pack ? `Compendium "` : ""}${opts.actor?.name || opts.table?.name || opts.pack?.metadata?.label || ""}${opts.actor || opts.table || opts.pack ? `"` : ""}`,
+ 				resizable: true,
+ 				contentClasses: ["ve-app-window"],
+ 			},
+@@ -803,7 +803,7 @@
+ 		this._deferredHooks.push(this._onRender_pHkMode_pOptionallyRunDeferred.bind(this));
+ 
+ 		veT(elePanel)`
+-			<h4 class="imp-wiz__head-panel">1: Choose Importer</h4>
++			<h4 class="imp-wiz__head-panel">1: 选择导入器</h4>
+ 
+ 			<div class="ve-flex-col ve-w-100 ve-h-100 ve-overflow-y-auto ve-overflow-x-hidden">
+ 				${this._rowMetasMode.map(it => it.eleRow)}
+@@ -830,8 +830,8 @@
+ 
+ 			this._rowMetasMode.forEach(meta => meta.btn.vee.toggleClass("ve-btn--active", meta.modeId === mode.id));
+ 
+-			this._elePanel2Head.vee.txt(`${this._predefinedMode ? 1 : 2}: Choose Data Source`);
+-			this._elePanel3Head.vee.txt(`${this._predefinedMode ? 2 : 3}: ${MiscUtil.get(this._predefinedMode, "wizardTitlePanel3") || "Configure and Import"}`);
++			this._elePanel2Head.vee.txt(`${this._predefinedMode ? 1 : 2}: 选择数据来源`);
++			this._elePanel3Head.vee.txt(`${this._predefinedMode ? 2 : 3}: ${MiscUtil.get(this._predefinedMode, "wizardTitlePanel3") || "配置并导入"}`);
+ 			const ovrLoading2 = await UtilApplications.pGetAddAppLoadingOverlay(this._elePanel2WrpLoader);
+ 			const ovrLoading3 = await UtilApplications.pGetAddAppLoadingOverlay(this._elePanel3WrpLoader);
+ 			try {
+@@ -846,8 +846,8 @@
+ 				await this._pFillUi();
+ 				if (UtilApplications.isClosed(this)) return;
+ 
+-				this._elePanel2Head.vee.txt(`${this._predefinedMode ? 1 : 2}: ${mode.singleName ? `Choose ${mode.singleName} Data Source` : `Choose Data Source for ${mode.name}`}`);
+-				this._elePanel3Head.vee.txt(`${this._predefinedMode ? 2 : 3}: ${mode.singleName ? `Configure and Import ${mode.singleName}` : `Configure and Import ${mode.name}`}`);
++				this._elePanel2Head.vee.txt(`${this._predefinedMode ? 1 : 2}: ${mode.singleName ? `选择${mode.singleName}数据来源` : `选择${mode.name}数据来源`}`);
++				this._elePanel3Head.vee.txt(`${this._predefinedMode ? 2 : 3}: ${mode.singleName ? `配置并导入 ${mode.singleName}` : `配置并导入${mode.name}`}`);
+ 
+ 				const isDisplayPackages = mode.hasPackages && Config.get("importAdventure", "isUseLegacyImporter");
+ 				this._elePanel3WrpTabs.vee.toggle(isDisplayPackages);
+@@ -909,7 +909,7 @@
+ 	}
+ 
+ 	_onRender_fillPanel2 (elePanel) {
+-		this._elePanel2Head = veT`<h4 class="imp-wiz__head-panel">${this._predefinedMode ? 1 : 2}: Choose Data Source</h4>`;
++		this._elePanel2Head = veT`<h4 class="imp-wiz__head-panel">${this._predefinedMode ? 1 : 2}: 选择数据来源</h4>`;
+ 
+ 		this._elePanel2WrpList = veT`<div class="ve-flex-col ve-w-100 ve-h-100"></div>`;
+ 
+@@ -924,7 +924,7 @@
+ 	}
+ 
+ 	_onRender_fillPanel3 (elePanel) {
+-		this._elePanel3Head = veT`<h4 class="imp-wiz__head-panel">${this._predefinedMode ? 2 : 3}: Configure and Import</h4>`;
++		this._elePanel3Head = veT`<h4 class="imp-wiz__head-panel">${this._predefinedMode ? 2 : 3}: 配置并导入</h4>`;
+ 
+ 		this._elePanel3WrpConfig = veT`<div class="ve-flex-col ve-w-100 ve-h-100 ve-pb-3"></div>`; // Add padding to dodge the resize handle
+ 
+@@ -998,7 +998,7 @@
+ 		const btnOpenConfig = this._pFillUi_getBtnOpenConfig();
+ 
+ 		this._elePanel3_tab1 = veT`<div class="ve-flex-col ve-w-100 ve-h-100 ve-min-h-0">
+-			<div class="ve-mb-1">Import From:</div>
++			<div class="ve-mb-1">从...导入:</div>
+ 			<div class="ve-flex-col ve-w-100 ve-min-h-0 ve-max-h-40 ve-overflow-y-auto ve-mb-1">
+ 				${this._stgNone}
+ 				${this._stgUpload}
+@@ -1143,7 +1143,7 @@
+ 			const pack = getSelectedCompendium();
+ 			if (!pack && isCompendium) {
+ 				setCompendiumImport(false);
+-				ui.notifications.warn(`No unlocked/compatible compendiums found for type "${this._importList.constructor.FOLDER_TYPE}." You need to create one first! (If you have created one already, you may need to re-open the Wizard.)`);
++				ui.notifications.warn(`没有找到"${this._importList.constructor.FOLDER_TYPE}."类型的未解锁或兼容的合集包。你需要先创建一个！（如果你已经创建好了，你需要重新打开一下导入向导。）`);
+ 				return;
+ 			}
+ 
+@@ -1159,10 +1159,10 @@
+ 			StorageUtil.pSet(this.constructor._getPackSelectionKey(this._importList), selCompendium.vee.val()).then(null);
+ 		};
+ 
+-		const btnImportFolder = veT`<button class="ve-btn ve-btn-5et ve-btn-default imp-wiz__btn-tab-head imp-wiz__btn-tab-head--left ve-w-50 ve-ml-2 ${isImportToCompendium ? "" : "ve-btn--active"}">Import to Folder</button>`
++		const btnImportFolder = veT`<button class="ve-btn ve-btn-5et ve-btn-default imp-wiz__btn-tab-head imp-wiz__btn-tab-head--left ve-w-50 ve-ml-2 ${isImportToCompendium ? "" : "ve-btn--active"}">导入至文件夹</button>`
+ 			.vee.onn("click", () => setCompendiumImport(false));
+ 
+-		const btnImportCompendium = veT`<button class="ve-btn ve-btn-5et ve-btn-default imp-wiz__btn-tab-head imp-wiz__btn-tab-head--right ve-w-50 ve-mr-2 ${isImportToCompendium ? "" : "ve-btn--active"}">Import to Compendium</button>`
++		const btnImportCompendium = veT`<button class="ve-btn ve-btn-5et ve-btn-default imp-wiz__btn-tab-head imp-wiz__btn-tab-head--right ve-w-50 ve-mr-2 ${isImportToCompendium ? "" : "ve-btn--active"}">导入至合集包</button>`
+ 			.vee.onn("click", () => setCompendiumImport(true));
+ 
+ 		const selCompendium = UtilCompendium.getSelCompendium({availablePacks: availPacks})
+@@ -1199,8 +1199,8 @@
+ 		const cbKeepOpen = ComponentUiUtil.getCbBool(this.__comp, "isRemainOpen");
+ 
+ 		const wrpSharedConfig = veT`<div class="ve-w-100 ve-flex-col ve-mb-1">
+-			${!this._isAlwaysCloseWindow ? veT`<label class="ve-w-100 ve-mb-1 ve-split-v-center" title="If this Import Wizard window should be kept open after clicking &quot;Open Importer&quot;">
+-				<div>Keep Window Open</div>${cbKeepOpen}
++			${!this._isAlwaysCloseWindow ? veT`<label class="ve-w-100 ve-mb-1 ve-split-v-center" title="是否在点击&quot;打开导入器&quot;后保持该窗口开启">
++				<div>保持窗口开启</div>${cbKeepOpen}
+ 			</label>` : ""}
+ 		</div>`;
+ 
+@@ -1248,7 +1248,7 @@
+ 	}
+ 
+ 	_pFillUi_getBtnOpenImporter () {
+-		return veT`<button class="ve-btn ve-btn-5et ve-btn-default ve-w-100 ve-mr-2">${this._predefinedMode?.wizardTitleButtonOpenImporter || "Open Importer"}</button>`
++		return veT`<button class="ve-btn ve-btn-5et ve-btn-default ve-w-100 ve-mr-2">${this._predefinedMode?.wizardTitleButtonOpenImporter || "打开导入器"}</button>`
+ 			.vee.onn("click", async () => {
+ 				const pipelines = await this._appSourceSelector.pGetSelectedPipelines();
+ 				if (!pipelines.length) return ui.notifications.error(`No source selected!`);
+@@ -1257,7 +1257,7 @@
+ 	}
+ 
+ 	_pFillUi_getBtnOpenConfig () {
+-		return veT`<button class="ve-btn ve-btn-5et ve-btn-default" title="Open ${Config.get("ui", "isStreamerMode") ? "" : "Plutonium "}Config for This Importer"><span class="fas fa-fw fa-gears"></span></button>`
++		return veT`<button class="ve-btn ve-btn-5et ve-btn-default" title="Open ${Config.get("ui", "isStreamerMode") ? "" : "Plutonium "}中此导入器的配置"><span class="fas fa-fw fa-gears"></span></button>`
+ 			.vee.onn("click", evt => Config.pOpen({evt, initialVisibleGroup: this._importList.configGroup}));
+ 	}
+ 

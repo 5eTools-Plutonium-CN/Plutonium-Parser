@@ -1,0 +1,108 @@
+--- a/fvtt/charactermancer/charactermancer-race-util.js
++++ b/fvtt/charactermancer/charactermancer-race-util.js
+@@ -43,7 +43,7 @@
+ 		this._sizes = opts.sizes || [Parser.SZ_MEDIUM];
+ 	}
+ 
+-	get modalTitle () { return `Choose Size`; }
++	get modalTitle () { return `选择体型`; }
+ 
+ 	render (wrp) {
+ 		if (this._sizes.length === 1) {
+@@ -213,7 +213,7 @@
+ 	static async _pGetPipelinesCustomUrl () {
+ 		return [
+ 			new DataPipeline({
+-				name: "Custom URL",
++				name: "自定义URL",
+ 				filterTypes: [DataPipelineConsts.SOURCE_TYP_CUSTOM],
+ 
+ 				dataSource: new DataSourceUrlCustom(
+@@ -232,7 +232,7 @@
+ 	static async _pGetPipelinesUploadFile () {
+ 		return [
+ 			new DataPipeline({
+-				name: "Upload File",
++				name: "上传的文件",
+ 				filterTypes: [DataPipelineConsts.SOURCE_TYP_CUSTOM],
+ 
+ 				dataSource: new DataSourceFile(
+@@ -326,7 +326,7 @@
+ 							? [...filterTypesPartnered]
+ 							: [...filterTypes],
+ 						filterStatus: status,
+-						filterMisc: name?.startsWith("Sample - ") ? ["Sample"] : [],
++						filterMisc: name?.startsWith("Sample - ") ? ["范例"] : [],
+ 						abbreviations,
+ 						isWorldSelectable: true,
+ 
+@@ -656,7 +656,7 @@
+ 		return Renderer.stripTags(MiscUtil.copyFast(cell));
+ 	}
+ 
+-	get modalTitle () { return `Characteristics`; }
++	get modalTitle () { return `性格`; }
+ 
+ 	render (wrp) {
+ 		const wrpsProp = Charactermancer_Background_Characteristics._PROP_METAS.map((propMeta, ixPt) => {
+@@ -863,10 +863,10 @@
+ 	{prop: "flaw"},
+ ];
+ Charactermancer_Background_Characteristics._PROP_TO_FULL = {
+-	"personalitytrait": "Personality Traits",
+-	"ideal": "Ideal",
+-	"bond": "Bond",
+-	"flaw": "Flaw",
++	"personalitytrait": "个人特质",
++	"ideal": "理想",
++	"bond": "牵挂",
++	"flaw": "缺陷",
+ };
+ Charactermancer_Background_Characteristics._PROP_TO_ACTOR_DETAILS_PROP = {
+ 	"personalitytrait": "trait",
+@@ -930,7 +930,7 @@
+ 			});
+ 	}
+ 
+-	get modalTitle () { return `Customize Background: Features`; }
++	get modalTitle () { return `自定义背景: 特性`; }
+ 
+ 	get mode () { return this._state.mode; }
+ 
+@@ -960,7 +960,7 @@
+ 		);
+ 		this._addHookBase("mode", () => this._state.pulseFeatures = !this._state.pulseFeatures);
+ 
+-		const btnAddManual = veT`<button class="ve-btn ve-btn-5et ve-btn-xs ve-ml-1"><span class="glyphicon glyphicon-plus"></span> Add Feature</button>`
++		const btnAddManual = veT`<button class="ve-btn ve-btn-5et ve-btn-xs ve-ml-1"><span class="glyphicon glyphicon-plus"></span> 添加特性</button>`
+ 			.vee.onn("click", () => {
+ 				const nxt = this._getDefaultState_manualEntryMeta();
+ 				this._state.manualEntryMetas = [...this._state.manualEntryMetas, nxt];
+@@ -1059,12 +1059,12 @@
+ 
+ 					const iptText = ComponentUiUtil.getIptEntries(comp, "entries");
+ 
+-					const btnDelete = veT`<button class="ve-btn ve-btn-5et ve-btn-xs ve-btn-danger ve-ml-1" title="Delete"><span class="glyphicon glyphicon-trash"></span></button>`
++					const btnDelete = veT`<button class="ve-btn ve-btn-5et ve-btn-xs ve-btn-danger ve-ml-1" title="删除"><span class="glyphicon glyphicon-trash"></span></button>`
+ 						.vee.onn("click", () => this._state.manualEntryMetas = this._state.manualEntryMetas.filter(it => it !== featureMeta));
+ 
+ 					const wrpRow = veT`<div class="ve-flex-col ve-py-1 ve-w-100 stripe-even">
+ 						<div class="ve-split-v-center ve-mb-1">
+-							<label class="ve-flex-v-center ve-w-100"><div class="ve-mr-1 ve-text-right ve-pr-1 ve-no-shrink ve-w-50p">Name</div>${iptName}</label>
++							<label class="ve-flex-v-center ve-w-100"><div class="ve-mr-1 ve-text-right ve-pr-1 ve-no-shrink ve-w-50p">名字</div>${iptName}</label>
+ 							${btnDelete}
+ 						</div>
+ 						<label class="ve-flex-v-center ve-w-100"><div class="ve-mr-1 ve-text-right ve-pr-1 ve-no-shrink ve-w-50p">Text</div>${iptText}</label>
+@@ -1291,9 +1291,9 @@
+ Charactermancer_Background_Features._MODE_MANUAL = 2;
+ 
+ Charactermancer_Background_Features._MODE_TO_FULL = {
+-	[Charactermancer_Background_Features._MODE_DEFAULT]: "Add Features from This Background",
+-	[Charactermancer_Background_Features._MODE_OTHER_BACKGROUND]: "Customize your Background: Add Feature(s) from Another Background",
+-	[Charactermancer_Background_Features._MODE_MANUAL]: "Customize your Background: Add Custom Feature(s)",
++	[Charactermancer_Background_Features._MODE_DEFAULT]: "从此背景添加特性",
++	[Charactermancer_Background_Features._MODE_OTHER_BACKGROUND]: "自定义你的背景: 从其他背景添加特性",
++	[Charactermancer_Background_Features._MODE_MANUAL]: "自定义你的背景: 添加自定义特性",
+ };
+ 
+ class DataPostLoaderBackgroundFeature extends DataPostLoaderBase {

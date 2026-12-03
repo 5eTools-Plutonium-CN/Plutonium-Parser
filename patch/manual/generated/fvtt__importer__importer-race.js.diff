@@ -1,0 +1,29 @@
+--- a/fvtt/importer/importer-race.js
++++ b/fvtt/importer/importer-race.js
+@@ -976,7 +976,7 @@
+ 	static get DEFAULT_OPTIONS () { return this._getDefaultOptions(); }
+ 
+ 	static get ID () { return "races-and-subraces"; }
+-	static get DISPLAY_NAME_TYPE_PLURAL () { return "Species & Subspecies"; }
++	static get DISPLAY_NAME_TYPE_PLURAL () { return "种族 & 子种族"; }
+ 	static get PROPS () { return ["race"]; }
+ 
+ 	static _ = ImplementationRegistryImportList.get().register(this);
+@@ -1108,7 +1108,7 @@
+ class ImporterRaceFeature extends ImporterFeature {
+ 	_gameProp = "items";
+ 	_configGroup = "importRaceFeature";
+-	_defaultFolderPath = ["Species Features"];
++	_defaultFolderPath = ["种族特性"];
+ 	static _DataConverter = DataConverterRaceFeature;
+ }
+ 
+@@ -1121,7 +1121,7 @@
+ 	static get DEFAULT_OPTIONS () { return this._getDefaultOptions(); }
+ 
+ 	static get ID () { return "race-and-subrace-features"; }
+-	static get DISPLAY_NAME_TYPE_PLURAL () { return "Species & Subspec. Features"; }
++	static get DISPLAY_NAME_TYPE_PLURAL () { return "种族&子种族特性"; }
+ 	static get PROPS () { return ["raceFeature"]; }
+ 
+ 	static _ = ImplementationRegistryImportList.get().register(this);

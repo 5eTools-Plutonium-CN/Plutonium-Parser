@@ -1,0 +1,93 @@
+--- a/fvtt/encounterbuilder/encounterbuilder-ui-fvtt.js
++++ b/fvtt/encounterbuilder/encounterbuilder-ui-fvtt.js
+@@ -43,7 +43,7 @@
+ 			folderNames: encounterActorFolderNames,
+ 		});
+ 
+-		const taskRunnerLineMeta = taskRunner.addLogLine(`Creating encounter &quot;<i>${encounterActorName.qq()}</i>&quot;...`);
++		const taskRunnerLineMeta = taskRunner.addLogLine(`正在创建遭遇 &quot;<i>${encounterActorName.qq()}</i>&quot;...`);
+ 		const actorEncounter = await UtilDocuments.pCreateDocument(
+ 			Actor,
+ 			{
+@@ -139,8 +139,8 @@
+ 						}),
+ 					}),
+ 				],
+-				titleInitial: "Importing Encounter...",
+-				titleComplete: "Import Encounter Complete",
++				titleInitial: "导入遭遇中...",
++				titleComplete: "遭遇导入完成",
+ 				isStopOnError: true,
+ 			})
+ 		).pRun();
+@@ -160,7 +160,7 @@
+ 	}
+ 
+ 	_getBtnImport ({rdState}) {
+-		return veT`<button class="ve-btn ve-btn-primary ve-w-100 ve-mr-2">Import</button>`
++		return veT`<button class="ve-btn ve-btn-primary ve-w-100 ve-mr-2">导入</button>`
+ 			.vee.onn("click", async () => {
+ 				await this.constructor.pImportEncounter({
+ 					creatureGroups: this._comp.creatureGroups,
+@@ -176,7 +176,7 @@
+ 	}
+ 
+ 	_getBtnOpenCreatureImporterFolderPath () {
+-		return veT`<button class="ve-btn ve-btn-5et ve-btn-default ve-btn-xs"><span class="fas fa-fw fa-sitemap ve-mr-1"></span> Edit Folder Path</button>`
++		return veT`<button class="ve-btn ve-btn-5et ve-btn-default ve-btn-xs"><span class="fas fa-fw fa-sitemap ve-mr-1"></span> 编辑文件夹路径</button>`
+ 			.vee.onn("click", async () => {
+ 				const importer = new ImporterCreature();
+ 				await importer.pInit();
+@@ -200,7 +200,7 @@
+ 		const btnOpenConfig = this._getBtnOpenConfig();
+ 		const btnOpenCreatureImporterFolderPath = this._getBtnOpenCreatureImporterFolderPath();
+ 
+-		const iptName = ComponentUiUtil.getIptStr(this, "encounterName", {placeholder: "Encounter Name"})
++		const iptName = ComponentUiUtil.getIptStr(this, "encounterName", {placeholder: "遭遇名"})
+ 			.vee.addClass("ve-w-100");
+ 
+ 		const dispAutoName = veT`<div class="ve-w-100 ve-h-22p ve-muted ve-text-right ve-overflow-x-hidden ve-overflow-ellipsis ecgen-foundry__disp-name-generated"></div>`;
+@@ -242,8 +242,8 @@
+ 		const stgSettingsTabs = veT`<div class="ve-flex-col ve-w-100 ve-mb-2"></div>`;
+ 		const [tabFolderSettings, tabCreatureImporterSettings] = this._renderTabs(
+ 			[
+-				new TabUiUtil.TabMeta({name: "Actor/Folder Settings", hasBorder: true}),
+-				new TabUiUtil.TabMeta({name: "Creature Importer Settings", hasBorder: true}),
++				new TabUiUtil.TabMeta({name: "角色/文件夹设置", hasBorder: true}),
++				new TabUiUtil.TabMeta({name: "生物导入设置", hasBorder: true}),
+ 			],
+ 			{
+ 				eleParent: stgSettingsTabs,
+@@ -253,12 +253,12 @@
+ 		veT(tabFolderSettings.wrpTab)`
+ 			<div class="ve-flex-col ve-w-100 ve-pt-2">
+ 				<label class="ve-flex-v-center ve-mb-2">
+-					<div class="ve-no-shrink ve-mr-2 ve-w-140p ve-text-right">Encounter Name Mode:</div>
++					<div class="ve-no-shrink ve-mr-2 ve-w-140p ve-text-right">遭遇名模式:</div>
+ 					${selNameMode}
+ 				</label>
+ 
+ 				<label class="ve-flex-v-center">
+-					<div class="ve-no-shrink ve-mr-2 ve-w-140p ve-text-right">Encounter Name:</div>
++					<div class="ve-no-shrink ve-mr-2 ve-w-140p ve-text-right">遭遇名:</div>
+ 					${iptName}
+ 					${dispAutoName}
+ 				</label>
+@@ -272,7 +272,7 @@
+ 		veT(tabCreatureImporterSettings.wrpTab)`
+ 			<div class="ve-flex-col ve-w-100 ve-pt-2">
+ 				<div class="ve-split-v-center">
+-					<div>Folder Path</div>
++					<div>文件夹路径</div>
+ 					${btnOpenCreatureImporterFolderPath}
+ 				</div>
+ 			</div>
+@@ -887,7 +887,7 @@
+ 			partyComps,
+ 			encounterShapesLookup,
+ 			rendererWrapped,
+-			headerTextSettings: "Encounter Settings",
++			headerTextSettings: "遭遇设置",
+ 		});
+ 
+ 		const savedState = await StorageUtil.pGetForPage(_STORAGE_KEY_STATE_UI);

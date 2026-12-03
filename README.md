@@ -17,9 +17,20 @@ bash build.sh
 
 1. `update_plutonium.js` 下载上游模组到 `plutonium_origin/`。
 2. `split-script.js` 从 `plutonium_origin/js/Bundle.js` 拆出 FVTT 分块，写入 `plutonium-cn/js/splited/`；同时把 5etools 镜像复制到 `plutonium-cn/js/5et/`，并更新 `patch/manifest.json`。
-3. `apply-manual-patches.js` 按 `patch/manual-patches.json` 重放保存的手工修改。
-4. `merge-bundle-inline-fvtt.js` 按 manifest 顺序生成 `plutonium-cn/js/Bundle.js`，然后检查锚点顺序和 JavaScript 语法。
-5. `build.sh` 将 `plutonium-cn/` 打包到 `dist/`。它当前按 Foundry v14 命名产物。
+3. `check-manual-patches.js` 在临时副本中全量检查补丁；存在失效项时列出全部文件和原因并停止构建。
+4. `apply-manual-patches.js` 按 `patch/manual-patches.json` 重放保存的手工修改。
+5. `merge-bundle-inline-fvtt.js` 按 manifest 顺序生成 `plutonium-cn/js/Bundle.js`，然后检查锚点顺序和 JavaScript 语法。
+6. `build.sh` 将 `plutonium-cn/` 打包到 `dist/`。它当前按 Foundry v14 命名产物。
+
+## 发布 GitHub Release
+
+先准备包含目标仓库的本地 clone（默认路径为 `Plutonium-CN-Next/`），并安装、登录 GitHub CLI（`gh auth login`）。发布命令会重新运行 `build.sh`，按 `plutonium-cn/module.json` 的 `version` 查找 CHANGELOG 版本段，向目标仓库复制 `module.json` 并以版本号提交、推送，然后创建同名 GitHub Release，上传 `dist/` 中的编译 JSON、ZIP 和这份 `module.json`。版本为 `x.y.z.cn.1` 时，Release notes 也会附上 `x.y.z` 的更新段。
+
+```bash
+npm run publish-release
+```
+
+目标仓库不在默认位置时，可设置 `PLUTONIUM_RELEASE_REPO=/path/to/Plutonium-CN-Next`。脚本只提交目标仓库里的 `module.json`，保留其他已有修改；若 CHANGELOG 尚未更名，暂时兼容读取旧文件名 `CHAGELOG.md`。
 
 `build-bundle.js` 会依次执行第 2 至第 4 步。每次拆分会清空并重建 `plutonium-cn/js/splited/`；不要把那里当作唯一的修改存档。
 
@@ -42,6 +53,25 @@ node scripts/generate-manual-patches.js fvtt/charactermancer/charactermancer-add
 ```
 
 路径相对于 `plutonium-cn/js/splited/`。不提供路径时，脚本会扫描 manifest 中所有 FVTT 分块。它会将新差异保存到 `patch/manual/generated/`，追加到 `manual-patches.json`，再从上游基线重放全部补丁并与手动文件比较；重放不一致时会报错。
+
+### 更新上游后的补丁修复
+
+上游改动可能让精确文本替换或 diff 上下文失效。构建会先全量预检所有补丁，列出全部失败项；预检在临时副本中运行，不会修改拆分文件。可单独运行：
+
+```bash
+node scripts/check-manual-patches.js
+```
+
+处理方式：
+
+- **文本替换失效**：根据新上游代码更新 `manual-patches.json` 中该规则的 `search`，并保留期望的 `replace`；然后运行 `node scripts/build-bundle.js`。
+- **diff 失效**：先在新拆分文件中移植旧修改，并人工检查/解决冲突。可用 `git apply --reject --directory=plutonium-cn/js/splited patch/对应补丁.diff` 应用能够匹配的 hunk；未匹配部分会写入 `.rej` 文件供手动合并。确认当前拆分文件已包含需要保留的全部修改后，再刷新该文件的补丁：
+
+  ```bash
+  node scripts/generate-manual-patches.js --refresh fvtt/对应路径/文件.js
+  ```
+
+`--refresh` 会以当前上游基线（以及文本替换规则）为起点，为已手工合并的文件重新生成 diff，并替换该文件旧的 diff 引用。**运行前必须先完成手动合并**；脚本不会猜测冲突处应保留哪一边。刷新成功后运行 `node scripts/build-bundle.js` 验证完整构建。
 
 `manual-patches.json` 支持两种修改：
 

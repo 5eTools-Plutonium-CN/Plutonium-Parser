@@ -1,0 +1,62 @@
+--- a/fvtt/importer/importer-character.js
++++ b/fvtt/importer/importer-character.js
+@@ -391,7 +391,7 @@
+ 		this._lastMeta = null;
+ 	}
+ 
+-	get modalTitle () { return "Ability Score Increase"; }
++	get modalTitle () { return "属性值提升"; }
+ 
+ 	render (wrp) {
+ 		let stgSelGroup = null;
+@@ -450,7 +450,7 @@
+ 			},
+ 		);
+ 
+-		stgGroup.vee.appends(`<div class="ve-mb-1">Choose ${Parser.numberToText(count)} ability score${count === 1 ? "" : "s"} to increase by ${amount}:</div>`);
++		stgGroup.vee.appends(`<div class="ve-mb-1">选择${Parser.numberToText(count)}项属性提升${amount}点:</div>`);
+ 		this._lastMeta.ele.vee.addClass("ve-no-shrink").vee.appendTo(stgGroup);
+ 	}
+ 
+@@ -1153,7 +1153,7 @@
+ 
+ 	_gameProp = "items";
+ 	_configGroup = "importFeat";
+-	_defaultFolderPath = ["Feats"];
++	_defaultFolderPath = ["专长"];
+ 	static _DataConverter = DataConverterFeat;
+ 
+ 	_doPopulateFlags ({feature: feat, actor, importOpts, flags, flagsDnd5e}) {
+@@ -1170,8 +1170,8 @@
+ 	static get DEFAULT_OPTIONS () { return this._getDefaultOptions(); }
+ 
+ 	static get ID () { return "feats"; }
+-	static get DISPLAY_NAME_TYPE_SINGLE () { return "Feat"; }
+-	static get DISPLAY_NAME_TYPE_PLURAL () { return "Feats"; }
++	static get DISPLAY_NAME_TYPE_SINGLE () { return "专长"; }
++	static get DISPLAY_NAME_TYPE_PLURAL () { return "专长"; }
+ 	static get PROPS () { return ["feat"]; }
+ 
+ 	static _ = ImplementationRegistryImportList.get().register(this);
+@@ -1191,18 +1191,18 @@
+ 	_prepareContext_cols_other () {
+ 		return [
+ 			{
+-				name: "Category",
++				name: "分类",
+ 				width: "1-5",
+ 				field: "category",
+ 				rowClassName: "ve-text-center",
+ 			},
+ 			{
+-				name: "Ability",
++				name: "属性",
+ 				width: 2,
+ 				field: "ability",
+ 			},
+ 			{
+-				name: "Prerequisite",
++				name: "先决条件",
+ 				width: "3-5",
+ 				field: "prerequisite",
+ 			},

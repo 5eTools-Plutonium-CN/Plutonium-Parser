@@ -1,0 +1,13 @@
+--- a/fvtt/core/vetools-core.js
++++ b/fvtt/core/vetools-core.js
+@@ -226,6 +226,10 @@
+ 		StorageUtil.pSet = GameStorage.pSetUser.bind(GameStorage);
+ 		StorageUtil.pGet = GameStorage.pGetUser.bind(GameStorage);
+ 		StorageUtil.pRemove = GameStorage.pRemoveUser.bind(GameStorage);
++		StorageUtil.getPageKey = StorageUtil.getPageKey || ((key, page) => `${key}_${page || UrlUtil.getCurrentPage()}`);
++		StorageUtil.pGetForPage = StorageUtil.pGetForPage || function (key, {page = null} = {}) { return this.pGet(this.getPageKey(key, page)); };
++		StorageUtil.pSetForPage = StorageUtil.pSetForPage || function (key, value, {page = null} = {}) { return this.pSet(this.getPageKey(key, page), value); };
++		StorageUtil.pRemoveForPage = StorageUtil.pRemoveForPage || function (key, {page = null} = {}) { return this.pRemove(this.getPageKey(key, page)); };
+ 
+ 		// region Add synthetic hash builders
+ 		["monster", "vehicle", "object", "trap", "race", "background"].forEach(prop => {

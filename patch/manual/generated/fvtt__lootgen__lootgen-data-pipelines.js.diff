@@ -1,0 +1,14 @@
+--- a/fvtt/lootgen/lootgen-data-pipelines.js
++++ b/fvtt/lootgen/lootgen-data-pipelines.js
+@@ -21,10 +21,6 @@
+ }
+ 
+ class DataPipelinesListLootGenerator extends DataPipelinesListGeneric {
+-	static _NAME = "Loot Generator";
++	static _NAME = "战利品生成器";
+ 	static _CONFIG = new DataPipelineConfigLootGenerator();
+ }
+-
+-const {HandlebarsApplicationMixin: HandlebarsApplicationMixin$9, ApplicationV2: ApplicationV2$9} = foundry.applications.api;
+-
+-const _IMG = `icons/containers/chest/chest-worn-oak-tan.webp`;

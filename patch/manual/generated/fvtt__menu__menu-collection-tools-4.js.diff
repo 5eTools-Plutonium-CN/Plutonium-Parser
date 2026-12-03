@@ -1,0 +1,164 @@
+--- a/fvtt/menu/menu-collection-tools-4.js
++++ b/fvtt/menu/menu-collection-tools-4.js
+@@ -14,8 +14,8 @@
+ 	// Each `Class` should have a static `pHandleButtonClick` method
+ 	static _TOOL_LIST = [
+ 		new MenuToolInfo({
+-			name: "Plutonium Import",
+-			streamerName: "Import",
++			name: "Plutonium 导入",
++			streamerName: "导入",
+ 			Class: ChooseImporter,
+ 			getIconClass: () => UtilUi.getModuleFaIconClass(),
+ 			getMinRole: () => Config.get("import", "minimumRole"),
+@@ -28,7 +28,7 @@
+ 			},
+ 		}),
+ 		new MenuToolInfo({
+-			name: "Charactermancer",
++			name: "角色构筑器",
+ 			Class: ShillCharactermancer,
+ 			getMinRole: () => Config.get("import", "minimumRole"),
+ 			iconClass: "fa-hat-wizard",
+@@ -36,7 +36,7 @@
+ 			fnCheckRequirements: () => Config.get("ui", "isShillPremiumFeatures"),
+ 		}),
+ 		new MenuToolInfo({
+-			name: "Equipment Shop",
++			name: "装备商店",
+ 			Class: EquipmentApp,
+ 			fnCheckRequirements: () => Dnd5eUtil.isDnd5e(),
+ 			iconClass: "fa-cart-shopping",
+@@ -44,7 +44,7 @@
+ 			isRequireOwner: true,
+ 		}),
+ 		new MenuToolInfo({
+-			name: "Polymorpher",
++			name: "变形工具",
+ 			Class: ActorPolymorpher,
+ 			fnCheckRequirements: (sheet) => ActorPolymorpher.isActorSupported(sheet.document),
+ 			iconClass: "fa-paw",
+@@ -52,21 +52,21 @@
+ 			isRequireOwner: true,
+ 		}),
+ 		new MenuToolInfo({
+-			name: "Item Cleaner",
++			name: "物品清理器",
+ 			Class: ActorItemCleaner,
+ 			iconClass: "fa-trash-can",
+ 			getMinRole: () => Config.get("tools", "minimumRoleActorTools"),
+ 			isRequireOwner: true,
+ 		}),
+ 		new MenuToolInfo({
+-			name: "Prepared Spell Mass-Toggler",
++			name: "预备法术批量切换器",
+ 			Class: ActorSpellPreparedToggler,
+ 			iconClass: "fa-square-check",
+ 			getMinRole: () => Config.get("tools", "minimumRoleActorTools"),
+ 			isRequireOwner: true,
+ 		}),
+ 		new MenuToolInfo({
+-			name: "Set as Rivet Target",
++			name: "设为 Rivet 目标",
+ 			fnCheckRequirements: (sheet) => ChooseImporter.isActorSupported(sheet.document),
+ 			pFnOnClick: (evt, app) => {
+ 				Config.setRivetTargetDocument({actor: app.actor});
+@@ -76,7 +76,7 @@
+ 			isRequireOwner: true,
+ 		}),
+ 		new MenuToolInfo({
+-			name: "Show Players",
++			name: "向玩家显示",
+ 			Class: ShowSheet,
+ 			iconClass: "fa-eye",
+ 			getMinRole: () => Config.get("tools", "minimumRoleShowPlayers"),
+@@ -95,8 +95,8 @@
+ 
+ 	static _TOOL_LIST = [
+ 		new MenuToolInfo({
+-			name: "Plutonium Import",
+-			streamerName: "Import",
++			name: "Plutonium 导入",
++			streamerName: "导入",
+ 			Class: ChooseImporter,
+ 			getIconClass: () => UtilUi.getModuleFaIconClass(),
+ 			getMinRole: () => Config.get("import", "minimumRole"),
+@@ -108,7 +108,7 @@
+ 			},
+ 		}),
+ 		new MenuToolInfo({
+-			name: "Show Players",
++			name: "向玩家显示",
+ 			Class: ShowSheet,
+ 			iconClass: "fa-eye",
+ 			getMinRole: () => Config.get("tools", "minimumRoleShowPlayers"),
+@@ -125,7 +125,7 @@
+ class TableResultCleaner extends DocumentEmbeddedDocumentCleaner {
+ 	constructor (table) {
+ 		super({
+-			title: "Row Cleaner",
++				title: "行清理器",
+ 			doc: table,
+ 			embedType: "TableResult",
+ 			embedProp: "results",
+@@ -172,8 +172,8 @@
+ 
+ 	static _TOOL_LIST = [
+ 		new MenuToolInfo({
+-			name: "Plutonium Import",
+-			streamerName: "Import",
++			name: "Plutonium 导入",
++			streamerName: "导入",
+ 			Class: ChooseImporter,
+ 			getIconClass: () => UtilUi.getModuleFaIconClass(),
+ 			getMinRole: () => Config.get("import", "minimumRole"),
+@@ -185,7 +185,7 @@
+ 			},
+ 		}),
+ 		new MenuToolInfo({
+-			name: "Row Cleaner",
++			name: "表格行清理器",
+ 			Class: TableResultCleaner,
+ 			iconClass: "fa-trash-can",
+ 			getMinRole: () => Config.get("tools", "minimumRoleTableTools"),
+@@ -225,14 +225,14 @@
+ 	// Each `Class` should have a static `pHandleButtonClick` method
+ 	static _TOOL_LIST = [
+ 		new MenuToolInfo({
+-			name: "Plutonium Import",
++			name: "Plutonium 导入",
+ 			streamerName: "Import",
+ 			Class: ChooseImporter,
+ 			getIconClass: () => UtilUi.getModuleFaIconClass(),
+ 			getMinRole: () => Config.get("import", "minimumRole"),
+ 		}),
+ 		new MenuToolInfo({
+-			name: "Set as Rivet Target",
++			name: "设为 Rivet 目标",
+ 			pFnOnClick: (evt, app) => {
+ 				Config.setRivetTargetDocument({pack: app.collection});
+ 			},
+@@ -240,7 +240,7 @@
+ 			getMinRole: () => Config.get("rivet", "minimumRole"),
+ 		}),
+ 		new MenuToolInfo({
+-			name: "Copy ID",
++			name: "复制 ID",
+ 			pFnOnClick: async (evt, app) => {
+ 				await MiscUtil.pCopyTextToClipboard(app.collection.metadata.id);
+ 				ui.notifications.info(`Copied ID "${app.collection.metadata.id}"!`, {console: false});
+@@ -248,12 +248,12 @@
+ 			iconClass: "fa-passport",
+ 		}),
+ 		new MenuToolInfo({
+-			name: "Import All",
++			name: "全部导入",
+ 			Class: MenuTitleCompendiumMassImporter,
+ 			iconClass: "fas fa-download",
+ 		}),
+ 		new MenuToolInfo({
+-			name: "Delete All",
++			name: "全部删除",
+ 			Class: MenuTitleCompendiumCleaner,
+ 			iconClass: "fa-trash-can",
+ 		}),

@@ -1,0 +1,11 @@
+--- a/fvtt/core/config-consts.js
++++ b/fvtt/core/config-consts.js
+@@ -3826,7 +3826,7 @@
+ 				},
+ 			},
+ 			encounterBuilder: {
+-				name: "Encounter Builder",
++				name: "遭遇构筑器",
+ 				settings: {
+ 					minimumRole: ConfigConsts._template_getMinimumRole({
+ 						name: "Minimum Permission Level",

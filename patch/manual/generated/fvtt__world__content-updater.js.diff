@@ -1,0 +1,45 @@
+--- a/fvtt/world/content-updater.js
++++ b/fvtt/world/content-updater.js
+@@ -1,5 +1,5 @@
+ class ContentUpdaterConsts {
+-	static APP_TITLE = "Content Updater";
++	static APP_TITLE = "内容更新器";
+ 
+ 	static DOC_TYPE_METAS = {
+ 		Actor: new _DocTypeMeta({
+@@ -418,7 +418,7 @@
+ 				this._state.defaultSelections = this._getDefaultState_defaultSelections();
+ 			});
+ 
+-		const btnSave = veT`<button class="ve-btn ve-btn-5et">Save</button>`
++		const btnSave = veT`<button class="ve-btn ve-btn-5et">保存</button>`
+ 			.vee.onn("click", async () => {
+ 				await StorageUtil.pSet(
+ 					this.constructor._STORAGE_KEY,
+@@ -700,7 +700,7 @@
+ class ContentUpdaterConfigurationManager {
+ 	static async pShow () {
+ 		const {eleModalInner, doClose, doAutoResize} = await UtilApplications.pGetShowApplicationModal({
+-			title: `Configure Content Updater`,
++			title: `设置内容更新器`,
+ 		});
+ 
+ 		const comp = new _ContentUpdaterConfigurationManagerComp();
+@@ -743,7 +743,7 @@
+ 		const btnConfigureDefaultSelection = veT`<button class="ve-btn ve-btn-default ve-btn-sm">Configure Skipped Fields</button>`
+ 			.vee.onn("click", () => DefaultSelectionManager.pShow());
+ 
+-		const btnSave = veT`<button class="ve-btn ve-btn-5et">Save</button>`
++		const btnSave = veT`<button class="ve-btn ve-btn-5et">保存</button>`
+ 			.vee.onn("click", async () => {
+ 				await StorageUtil.pSet(
+ 					this.constructor._STORAGE_KEY,
+@@ -3169,7 +3169,7 @@
+ 
+ 	static async _pOpen () {
+ 		const appSourceSelector = new ContentUpdaterSourceSelector({
+-			title: `Content Updater: Select Sources`,
++			title: `内容更新器: 选择来源`,
+ 			filterNamespace: `ContentUpdaterSourceSelector_filter`,
+ 			savedSelectionKey: `ContentUpdaterSourceSelector_savedSelection`,
+ 			pipelinesToDisplay: await DataPipelinesListBlocklist.pGetPipelines(),

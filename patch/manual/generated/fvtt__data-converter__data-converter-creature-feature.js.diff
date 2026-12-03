@@ -1,0 +1,37 @@
+--- a/fvtt/data-converter/data-converter-creature-feature.js
++++ b/fvtt/data-converter/data-converter-creature-feature.js
+@@ -169,6 +169,7 @@
+ 		]
+ 			.forEach(basePath => {
+ 				const valItem = foundry.utils.getProperty(itemDataItem, basePath);
++				if (valItem === undefined) return;
+ 				foundry.utils.setProperty(itemDataAction, basePath, valItem);
+ 			});
+ 		//   - System
+@@ -203,6 +204,7 @@
+ 		]
+ 			.forEach(systemPath => {
+ 				const valItem = foundry.utils.getProperty(itemDataItem.system, systemPath);
++				if (valItem === undefined) return;
+ 				foundry.utils.setProperty(itemDataAction.system, systemPath, valItem);
+ 			});
+ 
+@@ -393,7 +395,7 @@
+ 	 * @param opts {DataConverterCreatureFeatureGetDocumentJsonOptions}
+ 	 */
+ 	static async _pGetDocumentJson_monsterTrait (entry, opts) {
+-		const isLegendaryResistance = /legendary resistance/gi.test(entry.name || "");
++		const isLegendaryResistance = /(?:legendary resistance|传奇抗性)/gi.test(entry.name || "");
+ 
+ 		if (isLegendaryResistance) {
+ 			return this._pGetDocumentJson_pGetDocumentData({
+@@ -888,7 +890,7 @@
+ 					const outProp = UtilEntityCreatureFeature.getNamespacedProp(prop);
+ 
+ 					(mon[prop] || legendaryMeta?.[prop] || [])
+-						.filter(ent => ent.name && ent.entries)
++						.filter(ent => ent.ENG_name && ent.entries)
+ 						.forEach(ent => {
+ 							(json[outProp] ||= []).push(
+ 								DataConverterCreatureFeature.getFauxFeature(
+		

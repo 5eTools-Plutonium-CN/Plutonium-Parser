@@ -1,0 +1,116 @@
+--- a/fvtt/charactermancer/charactermancer-additionalspells.js
++++ b/fvtt/charactermancer/charactermancer-additionalspells.js
+@@ -113,6 +113,7 @@
+ 				switch (additionType) {
+ 					// Special cases
+ 					case "name":
++					case "ENG_name":
+ 					case "ability": outMeta[additionType] = additionMeta; break;
+ 
+ 					// This is passed directly in to the spell flattener; skip it here
+@@ -565,6 +566,7 @@
+ 						vetConsumes: spellMeta.vetConsumes,
+ 						isConsumesSelf: spellMeta.isConsumesSelf,
+ 						castAtLevel: spellMeta.castAtLevel,
++						parentClassIdentifier: opts.parentClassIdentifier,
+ 					},
+ 				}),
+ 			);
+@@ -621,7 +623,7 @@
+ 		});
+ 	}
+ 
+-	get modalTitle () { return `Additional Spells${this._sourceHintText ? ` (${this._sourceHintText})` : ""}`; }
++	get modalTitle () { return `额外的法术${this._sourceHintText ? ` (${this._sourceHintText})` : ""}`; }
+ 
+ 	set curLevel (val) { this._state.curLevel = val; }
+ 	set targetLevel (val) { this._state.targetLevel = val; }
+@@ -719,20 +721,20 @@
+ 			.sort((a, b) => SortUtil.ascSort(a.requiredLevel || 0, b.requiredLevel || 0) || SortUtil.ascSort(a.requiredCasterLevel || 0, b.requiredCasterLevel || 0));
+ 
+ 		const wrpInnatePreparedHeaders = isInnatePreparedList ? veT`<div class="ve-flex-v-center ve-py-1">
+-			<div class="ve-col-3 ve-text-center">Level</div>
+-			<div class="ve-col-9">Spells</div>
++			<div class="ve-col-3 ve-text-center">环阶</div>
++			<div class="ve-col-9">法术</div>
+ 		</div>` : null;
+ 
+ 		const wrpExpandedHeaders = isExpandedList ? veT`<div class="ve-flex-v-center ve-py-1">
+-			<div class="ve-col-3 ve-text-center">Spell Level</div>
+-			<div class="ve-col-9">Spells</div>
++			<div class="ve-col-3 ve-text-center">法术环阶</div>
++			<div class="ve-col-9">法术</div>
+ 		</div>` : null;
+ 
+ 		const rowsInnatePrepared = isInnatePreparedList ? this._render_getRows(ix, sortedSpells, {isExpandedMatch: false}) : null;
+ 		const rowsExpanded = isExpandedList ? this._render_getRows(ix, sortedSpells, {isExpandedMatch: true}) : null;
+ 
+-		const wrpNoneAvailableInnatePrepared = isInnatePreparedList ? veT`<div class="ve-small ve-flex-v-center ve-my-1 ve-w-100 ve-italic ve-muted">No spells at this level</div>` : null;
+-		const wrpNoneAvailableExpanded = isExpandedList ? veT`<div class="ve-small ve-flex-v-center ve-my-1 ve-w-100 ve-italic ve-muted">No spells at this level</div>` : null;
++		const wrpNoneAvailableInnatePrepared = isInnatePreparedList ? veT`<div class="ve-small ve-flex-v-center ve-my-1 ve-w-100 ve-italic ve-muted">此环阶无法术</div>` : null;
++		const wrpNoneAvailableExpanded = isExpandedList ? veT`<div class="ve-small ve-flex-v-center ve-my-1 ve-w-100 ve-italic ve-muted">此环阶无法术</div>` : null;
+ 
+ 		const hkSpellsAvailable = () => {
+ 			const isInnatePreparedAvailable = !!this._getFlatInnatePreparedSpellsInRange(ix).length;
+@@ -752,14 +754,14 @@
+ 		hkSpellsAvailable();
+ 
+ 		const stgInnatePrepared = isInnatePreparedList ? veT`<div class="ve-flex-col">
+-			<div class="ve-bold ve-my-0">Innate/Prepared/Known Spells</div>
++			<div class="ve-bold ve-my-0">天生/准备/已知法术</div>
+ 			${wrpInnatePreparedHeaders}
+ 			${rowsInnatePrepared}
+ 			${wrpNoneAvailableInnatePrepared}
+ 		</div>` : null;
+ 
+ 		const stgExpanded = isExpandedList ? veT`<div class="ve-flex-col">
+-			<div class="ve-bold ve-my-0">Expanded Spell List</div>
++			<div class="ve-bold ve-my-0">扩展法术列表</div>
+ 			${wrpExpandedHeaders}
+ 			${rowsExpanded}
+ 			${wrpNoneAvailableExpanded}
+@@ -770,7 +772,7 @@
+ 		const wrpChooseAbility = isChooseAbility ? this._render_getSelChooseAbility(ix) : null;
+ 
+ 		const stgAbility = isChooseAbility ? veT`<div class="ve-split-v-center ve-mt-1">
+-			<div class="ve-bold ve-my-0 ve-no-shrink ve-mr-2">Ability Score</div>
++			<div class="ve-bold ve-my-0 ve-no-shrink ve-mr-2">属性值</div>
+ 			${wrpChooseAbility}
+ 		</div>` : null;
+ 
+@@ -881,7 +883,7 @@
+ 						dispSpell.vee.html(
+ 							this._state[flat.key] != null && this._state.ixSet === ix
+ 								? `<div>${Renderer.get().render(`{@spell ${this._state[flat.key].toTitleCase()}}`)}</div>`
+-								: `<div class="ve-italic ve-muted">(select a spell)</div>`,
++								: `<div class="ve-italic ve-muted">(选择一个法术)</div>`,
+ 						);
+ 					};
+ 					this._addHookBase(flat.key, hkChosenSpell);
+@@ -890,7 +892,7 @@
+ 					}
+ 					hkChosenSpell();
+ 
+-					const btnFilter = veT`<button class="ve-btn ve-btn-default ve-btn-xxs ve-mx-1" title="Choose a Spell"><span class="fas fa-fw fa-magnifying-glass"></span></button>`
++					const btnFilter = veT`<button class="ve-btn ve-btn-default ve-btn-xxs ve-mx-1" title="选择一个法术"><span class="fas fa-fw fa-magnifying-glass"></span></button>`
+ 						.vee.onn("click", async () => {
+ 							const selecteds = await this._modalFilterSpells.pGetUserSelection({filterExpression: flat.filterExpression});
+ 							if (selecteds == null || !selecteds.length) return;
+@@ -920,7 +922,7 @@
+ 
+ 				flatsFilterAll.forEach(flat => {
+ 					const ptFilter = this._modalFilterSpells.getRenderedFilterExpression({filterExpression: flat.filterExpression});
+-					const elePt = veT`<div class="ve-flex-v-center"><i class="ve-mr-2 ve-muted">Spells matching:</i> ${ptFilter ? `${ptFilter} ` : ""}</div>`.vee.appendTo(colSpells);
++					const elePt = veT`<div class="ve-flex-v-center"><i class="ve-mr-2 ve-muted">匹配的法术:</i> ${ptFilter ? `${ptFilter} ` : ""}</div>`.vee.appendTo(colSpells);
+ 					const eleSep = veT`<div class="ve-mr-1">,</div>`.vee.appendTo(colSpells);
+ 
+ 					metasRenderedFlats.push({
+@@ -963,7 +965,7 @@
+ 							return veT`<div class="ve-flex-v-center ve-mr-2 ve-no-wrap">${displayValue}${cb.vee.addClass("ve-ml-1")}</div>`;
+ 						});
+ 
+-						const elePt = veT`<div class="ve-flex-v-center ve-flex-wrap"><i class="ve-mr-1 ve-muted ve-no-wrap">Choose ${group.count === 1 ? "" : `${group.count} `}from:</i>${elePtsInline}</div>`.vee.appendTo(colSpells);
++						const elePt = veT`<div class="ve-flex-v-center ve-flex-wrap"><i class="ve-mr-1 ve-muted ve-no-wrap">选择${group.count}个:</i>${elePtsInline}</div>`.vee.appendTo(colSpells);
+ 						const eleSep = veT`<div class="ve-mr-1">,</div>`.vee.appendTo(colSpells);
+ 
+ 						metasRenderedFlats.push({

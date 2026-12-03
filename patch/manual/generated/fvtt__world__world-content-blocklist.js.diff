@@ -1,0 +1,38 @@
+--- a/fvtt/world/world-content-blocklist.js
++++ b/fvtt/world/world-content-blocklist.js
+@@ -6,7 +6,7 @@
+ 			SharedConsts.MODULE_ID,
+ 			this._SETTINGS_KEY,
+ 			{
+-				name: "World Content Blocklist",
++				name: "世界内容黑名单",
+ 				default: [],
+ 				type: Array,
+ 				scope: "world",
+@@ -138,7 +138,7 @@
+ 
+ 	static async _pOpen () {
+ 		const appSourceSelector = new WorldContentBlocklistSourceSelector({
+-			title: `World Content Blocklist: Select Sources`,
++			title: `世界内容黑名单: 选择来源`,
+ 			filterNamespace: `WorldContentBlocklistSourceSelector_filter`,
+ 			savedSelectionKey: `WorldContentBlocklistSourceSelector_savedSelection`,
+ 			pipelinesToDisplay: await DataPipelinesListBlocklist.pGetPipelines(),
+@@ -196,7 +196,7 @@
+  * A port of the 5etools "Blocklist" page.
+  */
+ class WorldContentBlocklist extends HandlebarsApplicationMixin$7(ApplicationV2$7) {
+-	static APP_TITLE = "World Content Blocklist";
++	static APP_TITLE = "世界内容黑名单";
+ 
+ 	constructor ({data}) {
+ 		super(
+@@ -252,7 +252,7 @@
+ 	}
+ 
+ 	_pRender_bot ({stgBot}) {
+-		const btnSave = veT`<button class="ve-btn ve-btn-5et ve-btn-default ve-w-100">Save</button>`
++		const btnSave = veT`<button class="ve-btn ve-btn-5et ve-btn-default ve-w-100">保存</button>`
+ 			.vee.onn("click", async () => {
+ 				await this._ui.pSave();
+ 			});

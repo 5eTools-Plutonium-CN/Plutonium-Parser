@@ -1,0 +1,87 @@
+--- a/fvtt/folder-path-builder.js
++++ b/fvtt/folder-path-builder.js
+@@ -24,7 +24,7 @@
+ 	}
+ 
+ 	_getDispIsJournalEntry () {
+-		const dispIsJournalEntry = veT`<div class="ve-muted ve-small ve-italic ve-help-subtle" title="Imported entities will be created as pages within a journal entry with this name. If you would prefer to have each page imported to its own journal entry with this name, click to open the Config, and disable the &quot;Treat Journal Entries as Folders&quot; option.">Journal Entry name</div>`
++		const dispIsJournalEntry = veT`<div class="ve-muted ve-small ve-italic ve-help-subtle" title="导入的实体将作为页面创建在此名称的日志条目中。如需将每个页面分别导入为同名日志条目，请点击打开配置，并关闭“将日志条目视为文件夹”选项。">日志条目名称</div>`
+ 			.vee.onn("click", evt => Config.pOpen({evt, initialVisibleGroup: "journalEntries"}));
+ 
+ 		this._addHookBase("isJournalEntryName", () => dispIsJournalEntry.vee.toggle(this._state.isJournalEntryName))();
+@@ -82,7 +82,7 @@
+ 	render (eleParent, parent) {
+ 		this._parent = parent;
+ 
+-		const btnToggleFreeText = ComponentUiUtil.getBtnBool(this, "isFreeText", {ele: veT`<button class="ve-btn ve-btn-default ve-btn-xs ve-mr-1 imp-folder__btn-mode">Custom</button>`});
++		const btnToggleFreeText = ComponentUiUtil.getBtnBool(this, "isFreeText", {ele: veT`<button class="ve-btn ve-btn-default ve-btn-xs ve-mr-1 imp-folder__btn-mode">自定义</button>`});
+ 
+ 		const iptName = ComponentUiUtil.getIptStr(this, "text").vee.attr("type", "text");
+ 		if (this._fnOnKeydown) iptName.vee.onn("keydown", evt => this._fnOnKeydown(evt));
+@@ -233,7 +233,7 @@
+ 
+ 	/* -------------------------------------------- */
+ 
+-	static _SEL_EXISTING_BASE_OPTION = `<option value="-1" selected>Select Existing...</option>`;
++	static _SEL_EXISTING_BASE_OPTION = `<option value="-1" selected>选择现有文件夹...</option>`;
+ 
+ 	_getSelExistingFolder (
+ 		{
+@@ -264,7 +264,7 @@
+ 				);
+ 		};
+ 
+-		const selExisting = veT`<select class="ve-w-140p ve-input-xs ve-form-control ve-italic ve-mr-1" title="Select Existing Folder Path">
++		const selExisting = veT`<select class="ve-w-140p ve-input-xs ve-form-control ve-italic ve-mr-1" title="选择现有文件夹路径">
+ 			${this.constructor._SEL_EXISTING_BASE_OPTION}
+ 		</select>`
+ 			.vee.onn("pointerdown", () => {
+@@ -335,10 +335,10 @@
+ 			},
+ 		});
+ 
+-		const btnAdd = veT`<button class="ve-btn ve-btn-5et ve-btn-default ve-btn-xs"><span class="fas fa-fw fa-folder-plus"></span> Add Path Part</button>`
++		const btnAdd = veT`<button class="ve-btn ve-btn-5et ve-btn-default ve-btn-xs"><span class="fas fa-fw fa-folder-plus"></span> 添加路径项</button>`
+ 			.vee.onn("click", () => {
+ 				const maxDepth = this._getMaxDepth();
+-				if (this._childComps.length >= maxDepth) return ui.notifications.warn(`Foundry currently supports a maximum of ${Parser.numberToText(maxDepth)} levels of directory nesting. T-too deep!`);
++				if (this._childComps.length >= maxDepth) return ui.notifications.warn(`Foundry 目前最多支持 ${Parser.numberToText(maxDepth)} 层目录嵌套，层数太多了！`);
+ 				this._render_addRow(pod);
+ 			});
+ 
+@@ -346,7 +346,7 @@
+ 
+ 		veT(eleParent)`
+ 			<div class="ve-w-100 ve-split-v-center ve-mb-1">
+-				<div>Folder Path:</div>
++				<div>文件夹路径：</div>
+ 				<div class="ipt-group ve-flex-vh-center">
+ 					${selExisting}
+ 					${btnAdd}
+@@ -435,7 +435,7 @@
+ 	_render_checkAddEmptyMessage () {
+ 		if (this._childComps.length) return;
+ 
+-		this._wrpRows.vee.appends(veT`<div class="ve-flex-v-center ve-w-100 ve-my-1"><i>(Directory root)</i></div>`);
++		this._wrpRows.vee.appends(veT`<div class="ve-flex-v-center ve-w-100 ve-my-1"><i>（目录根节点）</i></div>`);
+ 	}
+ 
+ 	/* -------------------------------------------- */
+@@ -466,7 +466,7 @@
+ 			id: Consts.DEFAULT_APP_ID,
+ 			classes: ["ve-app"],
+ 			window: {
+-				title: `Edit Folder Path${titleSuffix ? ` \u2014 ${titleSuffix}` : ""}`,
++				title: `编辑文件夹路径${titleSuffix ? ` \u2014 ${titleSuffix}` : ""}`,
+ 				resizable: true,
+ 				contentClasses: ["ve-app-window"],
+ 			},
+@@ -496,7 +496,7 @@
+ 
+ 		const wrpFolderPathBuilder = veT`<div class="ve-w-100 ve-h-100 ve-min-h-0 ve-flex-col"></div>`;
+ 
+-		const btnSave = veT`<button class="ve-btn ve-btn-5et ve-btn-primary ve-w-100">Save</button>`
++		const btnSave = veT`<button class="ve-btn ve-btn-5et ve-btn-primary ve-w-100">保存</button>`
+ 			.vee.onn("click", async () => {
+ 				if (btnSave.vee.prop("disabled")) return;
+ 

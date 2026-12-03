@@ -133,15 +133,9 @@ function getUnifiedDiff(basePath, targetPath, relativeFile) {
   }
 }
 
-function getNextDiffPath(file, filePatch) {
+function getCanonicalDiffPath(file) {
   const slug = file.replace(/[^A-Za-z0-9._-]+/g, '__');
-  const existing = new Set(getExistingDiffFiles(filePatch));
-  let index = 1;
-  while (true) {
-    const relativePath = `manual/generated/${slug}.${index}.diff`;
-    if (!existing.has(relativePath) && !fs.existsSync(path.join(PATCH_DIR, relativePath))) return relativePath;
-    index++;
-  }
+  return `manual/generated/${slug}.diff`;
 }
 
 function verifyPatchReproducesTarget({entry, inputs, filePatch, targetPath, tempRoot}) {
@@ -160,7 +154,7 @@ function verifyPatchReproducesTarget({entry, inputs, filePatch, targetPath, temp
   console.log(`补丁重放验证通过: ${entry.file}`);
 }
 
-function generateForFile(file, inputs, tempRoot) {
+function generateForFile(file, inputs, tempRoot, {obsoleteDiffFiles = []} = {}) {
   const entry = inputs.manifest.find(it => it.mode === 'fvtt' && it.file === file && it.outputFileName);
   if (!entry) throw new Error(`manifest 中没有 FVTT 分块: ${file}`);
 
@@ -172,17 +166,29 @@ function generateForFile(file, inputs, tempRoot) {
   if (!fs.existsSync(targetPath)) throw new Error(`手动分块不存在: ${targetPath}`);
 
   let filePatch = inputs.config.patches.find(it => it.file === file);
+  const previousDiffFiles = getExistingDiffFiles(filePatch || {});
+  // Always build one canonical diff from the upstream baseline. Appending diffs is
+  // fragile: later edits can invalidate earlier hunk context, and application order
+  // then becomes part of the patch format.
+  const baselinePatch = {file, replacements: filePatch?.replacements || [], diffFiles: []};
   const baselinePath = createPatchedBaseline({
     entry,
     originLines: inputs.originLines,
     manifest: inputs.manifest,
-    filePatch,
+    filePatch: baselinePatch,
     tempRoot,
   });
   const diff = getUnifiedDiff(baselinePath, targetPath, file);
   if (!diff) {
     console.log(`没有新修改: ${file}`);
-    verifyPatchReproducesTarget({entry, inputs, filePatch, targetPath, tempRoot});
+    verifyPatchReproducesTarget({entry, inputs, filePatch: baselinePatch, targetPath, tempRoot});
+    if (filePatch && previousDiffFiles.length) {
+      delete filePatch.diffFile;
+      delete filePatch.diffFiles;
+      obsoleteDiffFiles.push(...previousDiffFiles);
+      console.log(`已清理无效 diff 补丁: ${file}`);
+      return true;
+    }
     return false;
   }
 
@@ -192,25 +198,43 @@ function generateForFile(file, inputs, tempRoot) {
   }
   if (!Array.isArray(filePatch.diffFiles)) filePatch.diffFiles = [];
 
-  const diffFile = getNextDiffPath(file, filePatch);
+  const diffFile = getCanonicalDiffPath(file);
   const diffPath = path.join(PATCH_DIR, diffFile);
   fs.mkdirSync(path.dirname(diffPath), {recursive: true});
+  const previousCanonicalDiff = fs.existsSync(diffPath) ? fs.readFileSync(diffPath, 'utf8') : null;
   fs.writeFileSync(diffPath, diff, 'utf8');
-  filePatch.diffFiles.push(diffFile.replace(/\\/g, '/'));
+  const normalizedDiffFile = diffFile.replace(/\\/g, '/');
+  const nextFilePatch = {...filePatch, diffFiles: [normalizedDiffFile]};
+  delete nextFilePatch.diffFile;
   try {
-    verifyPatchReproducesTarget({entry, inputs, filePatch, targetPath, tempRoot});
+    verifyPatchReproducesTarget({entry, inputs, filePatch: nextFilePatch, targetPath, tempRoot});
   } catch (error) {
-    filePatch.diffFiles.pop();
-    fs.rmSync(diffPath, {force: true});
+    if (previousCanonicalDiff == null) fs.rmSync(diffPath, {force: true});
+    else fs.writeFileSync(diffPath, previousCanonicalDiff, 'utf8');
     throw error;
   }
-  console.log(`新增 ${diffFile}（${file}）`);
+
+  const didCanonicalDiffChange = previousCanonicalDiff !== diff;
+  const didPatchConfigChange = filePatch.diffFile != null
+    || filePatch.diffFiles?.length !== 1
+    || filePatch.diffFiles?.[0] !== normalizedDiffFile;
+  filePatch.diffFiles = [normalizedDiffFile];
+  delete filePatch.diffFile;
+  obsoleteDiffFiles.push(...previousDiffFiles.filter(it => it !== normalizedDiffFile));
+
+  if (!didCanonicalDiffChange && !didPatchConfigChange) {
+    console.log(`没有新修改: ${file}`);
+    return false;
+  }
+
+  console.log(`已生成规范补丁 ${diffFile}（${file}）`);
   return true;
 }
 
 function main() {
   const {originLines, manifest, config} = loadInputs();
-  const args = process.argv.slice(2);
+  const rawArgs = process.argv.slice(2);
+  const args = rawArgs.filter(arg => arg !== '--refresh');
   const files = args.length
     ? [...new Set(args.map(normalizeFileArgument))]
     : [...new Set(manifest.filter(it => it.mode === 'fvtt' && it.outputFileName).map(it => it.file))];
@@ -219,8 +243,18 @@ function main() {
   const tempRoot = fs.mkdtempSync(path.join(PROJECT_ROOT, '.manual-patch-generator-'));
   try {
     let hasChanges = false;
-    for (const file of files) hasChanges = generateForFile(file, {originLines, manifest, config}, tempRoot) || hasChanges;
-    if (hasChanges) fs.writeFileSync(PATCH_CONFIG_PATH, `${JSON.stringify(config, null, 2)}\n`);
+    const obsoleteDiffFiles = [];
+    for (const file of files) {
+      hasChanges = generateForFile(file, {originLines, manifest, config}, tempRoot, {obsoleteDiffFiles}) || hasChanges;
+    }
+    if (hasChanges) {
+      fs.writeFileSync(PATCH_CONFIG_PATH, `${JSON.stringify(config, null, 2)}\n`);
+      const referenced = new Set(config.patches.flatMap(patch => getExistingDiffFiles(patch)));
+      for (const diffFile of obsoleteDiffFiles) {
+        if (referenced.has(diffFile)) continue;
+        fs.rmSync(path.resolve(PATCH_DIR, diffFile), {force: true});
+      }
+    }
   } finally {
     fs.rmSync(tempRoot, {recursive: true, force: true});
   }

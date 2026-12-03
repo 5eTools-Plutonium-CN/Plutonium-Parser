@@ -4,7 +4,7 @@
     "mode": "5et",
     "file": "5et/parser.js",
     "rewrite": true,
-    "bundle": "import './5et/locale.js'\nimport './5et/parser.js'"
+    "bundle": "import './5et/locale-data.js'\nimport './5et/locale.js'\nimport './5et/parser.js'"
   },
   {
     "line": "globalThis.IS_DEPLOYED = undefined;",
@@ -595,6 +595,20 @@
     "bundle": ""
   },
   {
+    "line": "class MapNamer {",
+    "mode": "5et",
+    "file": "5et/foundry/foundry-maps.js",
+    "rewrite": true,
+    "bundle": "import {CorpusMapImageExtractor} from './5et/foundry/foundry-maps.js'"
+  },
+  {
+    "line": "class CorpusMapImageExtractorFvtt extends CorpusMapImageExtractor {",
+    "mode": "fvtt",
+    "file": "fvtt/map/corpus-map-image-extractor.js",
+    "rewrite": true,
+    "bundle": ""
+  },
+  {
     "line": "class DataPipelineConfig {",
     "mode": "fvtt",
     "file": "fvtt/data/data-pipeline-config.js",
@@ -661,6 +675,13 @@
     "line": "class PageFilterVehiclesFvtt extends MixinPageFilterThreeDi(PageFilterVehicles) {}",
     "mode": "fvtt",
     "file": "fvtt/importer/importer-vehicle-object.js",
+    "rewrite": true,
+    "bundle": ""
+  },
+  {
+    "line": "class FolderPathBuilderRowBase extends BaseComponent {",
+    "mode": "fvtt",
+    "file": "fvtt/folder-path-builder.js",
     "rewrite": true,
     "bundle": ""
   },
@@ -1022,6 +1043,13 @@
     "bundle": "import {LootGenUi} from './5et/lootgen/lootgen-ui.js';"
   },
   {
+    "line": "class DataSourceLootGeneratorOfficialAll extends DataSourceComposite {",
+    "mode": "fvtt",
+    "file": "fvtt/lootgen/lootgen-data-pipelines.js",
+    "rewrite": true,
+    "bundle": ""
+  },
+  {
     "line": "class LootGenUiFvtt extends LootGenUi {",
     "mode": "fvtt",
     "file": "fvtt/lootgen/lootgen-ui-fvtt.js",
@@ -1200,13 +1228,6 @@
     "line": "class ImportExplodableActorEntryObjectFeature extends ImportExplodableActorEntry {",
     "mode": "fvtt",
     "file": "fvtt/importer/importer-feature-vehicle-object.js",
-    "rewrite": true,
-    "bundle": ""
-  },
-  {
-    "line": "class FolderPathBuilderRowBase extends BaseComponent {",
-    "mode": "fvtt",
-    "file": "fvtt/folder-path-builder.js",
     "rewrite": true,
     "bundle": ""
   }

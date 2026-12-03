@@ -1,0 +1,83 @@
+--- a/fvtt/base/app-task-runner.js
++++ b/fvtt/base/app-task-runner.js
+@@ -1078,23 +1078,33 @@
+ 	 */
+ 	static _getSerializedTagAndText ({tag, text}) {
+ 		const asStr = JSON.stringify({tag, text});
+-
+-		let out = "";
+-		for (let i = 0; i < asStr.length; ++i) {
+-			out += asStr.charCodeAt(i).toString(16).toLowerCase();
++		// Keep the legacy encoding for ASCII-only values so existing UUIDs remain stable.
++		if (/^[\x00-\x7f]*$/.test(asStr)) {
++			let out = "";
++			for (let i = 0; i < asStr.length; ++i) out += asStr.charCodeAt(i).toString(16).padStart(2, "0");
++			return out;
+ 		}
+-		return out;
++
++		// Mark UTF-8 encoded values; unpadded UTF-16 code units are not reversible
++		// when tag text contains Chinese or other non-ASCII characters.
++		return `u${[...new TextEncoder().encode(asStr)].map(byte => byte.toString(16).padStart(2, "0")).join("")}`;
+ 	}
+ 
+ 	static _getDeserializedTagAndText (serialized, {docType = null} = {}) {
+-		if ((serialized.length % 2) !== 0) {
++		const isUtf8 = serialized.startsWith("u");
++		const data = isUtf8 ? serialized.slice(1) : serialized;
++		if ((data.length % 2) !== 0) {
+ 			console.warn(...LGT, `Expected serialized string to have an even number of characters, but ${serialized.length} were found!`);
+ 			return null;
+ 		}
+ 
+-		let str = "";
+-		for (let i = 0; i < serialized.length; i += 2) {
+-			str += String.fromCharCode(parseInt(serialized.slice(i, i + 2), 16));
++		let str;
++		if (isUtf8) {
++			const bytes = new Uint8Array(data.match(/.{2}/g).map(byte => parseInt(byte, 16)));
++			str = new TextDecoder().decode(bytes);
++		} else {
++			str = "";
++			for (let i = 0; i < data.length; i += 2) str += String.fromCharCode(parseInt(data.slice(i, i + 2), 16));
+ 		}
+ 
+ 		const parsed = JSON.parse(str);
+@@ -1541,10 +1551,11 @@
+ 	pDoPostChatMessage () {
+ 		return ChatMessage.implementation.create({
+ 			content: `<div>
+-				<p>Welcome to Plutonium!</p>
+-				<p>We would like to remind you that neither Foundry nor Forge support piracy in any shape or form, and that <b>all</b> discussion related to the use of Plutonium should be done in our <a target="_blank" href="https://discord.gg/nGvRCDs" rel="noopener noreferrer">Discord</a>.</p>
+-				<p>Additionally, if you wish to screenshot or stream your game, we recommend <span data-plut-wdt-streamer="true" class="render-roller">Streamer Mode</span>.</p>
+-				<div>${this._getHtmlBtnAccept({inner: "I Understand"})}</div>
++				<p>感谢使用 Plutonium CN!</p>
++				<p>此项目由<b>Kiwee</b>基于Plutonium进行本地化改造，中文译文由Kiwee整理自中文社区，使用数据需符合BY-NC-SA 4.0协议。</p>
++				<p>特别提醒：本人及Plutonium原版发行方均不支持任何形式的盗版行为。关于 Plutonium CN 使用的任何问题，请在我们的QQ群：1065952534 或 795410775 中讨论。</p>
++				<p>此外，如果您希望截取画面或进行直播，我们建议启用<span data-plut-wdt-streamer="true" class="render-roller">直播模式</span>。</p>
++				<div>${this._getHtmlBtnAccept({inner: "我已了解"})}</div>
+ 			</div>`,
+ 			author: game.userId,
+ 			whisper: [game.userId],
+@@ -1573,8 +1584,8 @@
+ 			evt.stopPropagation();
+ 			evt.preventDefault();
+ 
+-			await MiscUtil.pCopyTextToClipboard(`https://github.com/TheGiddyLimit/plutonium-addon-automation/releases/latest/download/module.json`);
+-			JqueryUtil.showCopiedEffect(evt.currentTarget, {text: "Copied Manifest URL!"});
++			await MiscUtil.pCopyTextToClipboard(`https://github.com/unlsycn/plutonium-addon-automation/releases/latest/download/module.json`);
++			JqueryUtil.showCopiedEffect(evt.currentTarget, {text: "已复制 Manifest URL!"});
+ 		};
+ 
+ 		this._registerHandler("click", `[data-plut-paa-copy-link]`, pHandleCopyLink);
+@@ -1583,8 +1594,8 @@
+ 	pDoPostChatMessage () {
+ 		return ChatMessage.implementation.create({
+ 			content: `<div>
+-				<p>It looks like you're running <b>${UtilCompat.getName(UtilCompat.MODULE_MIDI_QOL)}</b>.</p>
+-				<p>You might want to install Plutonium's <a rel="noopener noreferrer" href="https://github.com/TheGiddyLimit/plutonium-addon-automation">Automation Addon companion module</a> <i title="Copy Link" data-plut-paa-copy-link="true" class="fa fa-fw fa-link ve-mr-0"></i>, which improves compatibility with common automation modules.</p>
++				<p>你似乎安装了<b>${UtilCompat.getName(UtilCompat.MODULE_MIDI_QOL)}模组</b>.</p>
++				<p>你可能想要安装Plutonium CN的 <a rel="noopener noreferrer" href="https://github.com/unlsycn/plutonium-addon-automation">Automation Addon companion 模组</a> <i title="Copy Link" data-plut-paa-copy-link="true" class="fa fa-fw fa-link ve-mr-0"></i>用以增强自动化体验。</p>
+ 				<div>${this._getHtmlBtnAccept({inner: "Dismiss"})}</div>
+ 			</div>`,
+ 			author: game.userId,

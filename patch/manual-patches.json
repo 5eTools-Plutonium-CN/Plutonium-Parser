@@ -47,263 +47,330 @@
     {
       "file": "fvtt/base/entity-utils.js",
       "replacements": [],
-      "diffFile": "manual/entity-utils.diff"
+      "diffFiles": [
+        "manual/generated/fvtt__base__entity-utils.js.diff"
+      ]
     },
     {
       "file": "fvtt/base/folders-importer-base.js",
       "replacements": [],
-      "diffFile": "manual/folders-importer-base.diff"
+      "diffFiles": [
+        "manual/generated/fvtt__base__folders-importer-base.js.diff"
+      ]
     },
     {
       "file": "fvtt/base/import-list-base.js",
       "replacements": [],
-      "diffFile": "manual/import-list-base.diff"
+      "diffFiles": [
+        "manual/generated/fvtt__base__import-list-base.js.diff"
+      ]
     },
     {
       "file": "fvtt/actor/util-actors.js",
       "replacements": [],
-      "diffFile": "manual/util-actors.diff"
+      "diffFiles": [
+        "manual/generated/fvtt__actor__util-actors.js.diff"
+      ]
     },
     {
       "file": "fvtt/charactermancer/charactermancer-additionalspells.js",
       "replacements": [],
-      "diffFile": "manual/charactermancer-additionalspells.diff"
+      "diffFiles": [
+        "manual/generated/fvtt__charactermancer__charactermancer-additionalspells.js.diff"
+      ]
     },
     {
       "file": "fvtt/charactermancer/charactermancer-common.js",
       "replacements": [],
       "diffFiles": [
-        "manual/generated/fvtt__charactermancer__charactermancer-common.js.1.diff"
+        "manual/generated/fvtt__charactermancer__charactermancer-common.js.diff"
       ]
     },
     {
       "file": "fvtt/charactermancer/charactermancer-equipment.js",
       "replacements": [],
       "diffFiles": [
-        "manual/generated/fvtt__charactermancer__charactermancer-equipment.js.1.diff",
-        "manual/generated/fvtt__charactermancer__charactermancer-equipment.js.2.diff"
+        "manual/generated/fvtt__charactermancer__charactermancer-equipment.js.diff"
       ]
     },
     {
       "file": "fvtt/charactermancer/charactermancer-race-util.js",
       "replacements": [],
       "diffFiles": [
-        "manual/generated/fvtt__charactermancer__charactermancer-race-util.js.1.diff",
-        "manual/generated/fvtt__charactermancer__charactermancer-race-util.js.2.diff"
+        "manual/generated/fvtt__charactermancer__charactermancer-race-util.js.diff"
       ]
     },
     {
       "file": "fvtt/core/config-consts.js",
       "replacements": [],
       "diffFiles": [
-        "manual/generated/fvtt__core__config-consts.js.1.diff"
+        "manual/generated/fvtt__core__config-consts.js.diff"
       ]
     },
     {
       "file": "fvtt/core/config-settings.js",
       "replacements": [],
       "diffFiles": [
-        "manual/generated/fvtt__core__config-settings.js.1.diff"
+        "manual/generated/fvtt__core__config-settings.js.diff"
       ]
     },
     {
       "file": "fvtt/core/util-foundry.js",
       "replacements": [],
       "diffFiles": [
-        "manual/generated/fvtt__core__util-foundry.js.1.diff"
+        "manual/generated/fvtt__core__util-foundry.js.diff"
       ]
     },
     {
       "file": "fvtt/core/util-versions.js",
       "replacements": [],
       "diffFiles": [
-        "manual/generated/fvtt__core__util-versions.js.1.diff"
+        "manual/generated/fvtt__core__util-versions.js.diff"
       ]
     },
     {
       "file": "fvtt/data/data-bundle.js",
       "replacements": [],
       "diffFiles": [
-        "manual/generated/fvtt__data__data-bundle.js.1.diff"
+        "manual/generated/fvtt__data__data-bundle.js.diff"
       ]
     },
     {
       "file": "fvtt/data/data-pipeline-ui.js",
       "replacements": [],
       "diffFiles": [
-        "manual/generated/fvtt__data__data-pipeline-ui.js.1.diff",
-        "manual/generated/fvtt__data__data-pipeline-ui.js.2.diff"
+        "manual/generated/fvtt__data__data-pipeline-ui.js.diff"
       ]
     },
     {
       "file": "fvtt/data/data-pipelines-lists.js",
       "replacements": [],
       "diffFiles": [
-        "manual/generated/fvtt__data__data-pipelines-lists.js.1.diff"
+        "manual/generated/fvtt__data__data-pipelines-lists.js.diff"
       ]
     },
     {
       "file": "fvtt/data-converter/data-converter-actor.js",
       "replacements": [],
       "diffFiles": [
-        "manual/generated/fvtt__data-converter__data-converter-actor.js.1.diff"
+        "manual/generated/fvtt__data-converter__data-converter-actor.js.diff"
       ]
     },
     {
       "file": "fvtt/data-converter/data-converter-class-feature.js",
       "replacements": [],
       "diffFiles": [
-        "manual/generated/fvtt__data-converter__data-converter-class-feature.js.1.diff",
-        "manual/generated/fvtt__data-converter__data-converter-class-feature.js.2.diff"
+        "manual/generated/fvtt__data-converter__data-converter-class-feature.js.diff"
       ]
     },
     {
       "file": "fvtt/data-converter/data-converter-creature-feature.js",
       "replacements": [],
       "diffFiles": [
-        "manual/generated/fvtt__data-converter__data-converter-creature-feature.js.1.diff"
+        "manual/generated/fvtt__data-converter__data-converter-creature-feature.js.diff"
       ]
     },
     {
       "file": "fvtt/data-converter/data-converter-item.js",
       "replacements": [],
       "diffFiles": [
-        "manual/generated/fvtt__data-converter__data-converter-item.js.1.diff"
+        "manual/generated/fvtt__data-converter__data-converter-item.js.diff"
       ]
     },
     {
       "file": "fvtt/data-primer/data-primer-base.js",
       "replacements": [],
       "diffFiles": [
-        "manual/generated/fvtt__data-primer__data-primer-base.js.1.diff"
+        "manual/generated/fvtt__data-primer__data-primer-base.js.diff"
       ]
     },
     {
       "file": "fvtt/importer/import-special-packages.js",
       "replacements": [],
       "diffFiles": [
-        "manual/generated/fvtt__importer__import-special-packages.js.1.diff"
+        "manual/generated/fvtt__importer__import-special-packages.js.diff"
       ]
     },
     {
       "file": "fvtt/importer/importer-adventure-book.js",
       "replacements": [],
       "diffFiles": [
-        "manual/generated/fvtt__importer__importer-adventure-book.js.1.diff"
+        "manual/generated/fvtt__importer__importer-adventure-book.js.diff"
       ]
     },
     {
       "file": "fvtt/importer/importer-background.js",
       "replacements": [],
       "diffFiles": [
-        "manual/generated/fvtt__importer__importer-background.js.1.diff"
+        "manual/generated/fvtt__importer__importer-background.js.diff"
       ]
     },
     {
       "file": "fvtt/importer/importer-character.js",
       "replacements": [],
       "diffFiles": [
-        "manual/generated/fvtt__importer__importer-character.js.1.diff",
-        "manual/generated/fvtt__importer__importer-character.js.2.diff"
+        "manual/generated/fvtt__importer__importer-character.js.diff"
       ]
     },
     {
       "file": "fvtt/importer/importer-class.js",
       "replacements": [],
       "diffFiles": [
-        "manual/generated/fvtt__importer__importer-class.js.1.diff"
+        "manual/generated/fvtt__importer__importer-class.js.diff"
       ]
     },
     {
       "file": "fvtt/importer/importer-feature-vehicle-object.js",
       "replacements": [],
       "diffFiles": [
-        "manual/generated/fvtt__importer__importer-feature-vehicle-object.js.1.diff"
+        "manual/generated/fvtt__importer__importer-feature-vehicle-object.js.diff"
       ]
     },
     {
       "file": "fvtt/importer/importer-spell-creature.js",
       "replacements": [],
       "diffFiles": [
-        "manual/generated/fvtt__importer__importer-spell-creature.js.1.diff"
+        "manual/generated/fvtt__importer__importer-spell-creature.js.diff"
       ]
     },
     {
       "file": "fvtt/importer/importer-vehicle-object.js",
       "replacements": [],
       "diffFiles": [
-        "manual/generated/fvtt__importer__importer-vehicle-object.js.1.diff"
+        "manual/generated/fvtt__importer__importer-vehicle-object.js.diff"
       ]
     },
     {
       "file": "fvtt/core/util-hooks-applications.js",
       "replacements": [],
       "diffFiles": [
-        "manual/generated/fvtt__core__util-hooks-applications.js.1.diff"
+        "manual/generated/fvtt__core__util-hooks-applications.js.diff"
       ]
     },
     {
       "file": "fvtt/importer/choose-importer.js",
       "replacements": [],
       "diffFiles": [
-        "manual/generated/fvtt__importer__choose-importer.js.1.diff"
+        "manual/generated/fvtt__importer__choose-importer.js.diff"
       ]
     },
     {
       "file": "fvtt/lootgen/lootgen-ui-fvtt.js",
       "replacements": [],
       "diffFiles": [
-        "manual/generated/fvtt__lootgen__lootgen-ui-fvtt.js.1.diff"
+        "manual/generated/fvtt__lootgen__lootgen-ui-fvtt.js.diff"
       ]
     },
     {
       "file": "fvtt/menu/menu-collection-tools-2.js",
       "replacements": [],
       "diffFiles": [
-        "manual/generated/fvtt__menu__menu-collection-tools-2.js.1.diff"
+        "manual/generated/fvtt__menu__menu-collection-tools-2.js.diff"
       ]
     },
     {
       "file": "fvtt/menu/menu-collection-tools.js",
       "replacements": [],
       "diffFiles": [
-        "manual/generated/fvtt__menu__menu-collection-tools.js.1.diff"
+        "manual/generated/fvtt__menu__menu-collection-tools.js.diff"
       ]
     },
     {
       "file": "fvtt/world/content-updater.js",
       "replacements": [],
       "diffFiles": [
-        "manual/generated/fvtt__world__content-updater.js.1.diff"
+        "manual/generated/fvtt__world__content-updater.js.diff"
       ]
     },
     {
       "file": "fvtt/world/import-special-image-preloader.js",
       "replacements": [],
       "diffFiles": [
-        "manual/generated/fvtt__world__import-special-image-preloader.js.1.diff"
+        "manual/generated/fvtt__world__import-special-image-preloader.js.diff"
       ]
     },
     {
       "file": "fvtt/world/world-content-blocklist.js",
       "replacements": [],
       "diffFiles": [
-        "manual/generated/fvtt__world__world-content-blocklist.js.1.diff"
+        "manual/generated/fvtt__world__world-content-blocklist.js.diff"
       ]
     },
     {
       "file": "fvtt/world/world-data-source-selector.js",
       "replacements": [],
       "diffFiles": [
-        "manual/generated/fvtt__world__world-data-source-selector.js.1.diff",
-        "manual/generated/fvtt__world__world-data-source-selector.js.2.diff"
+        "manual/generated/fvtt__world__world-data-source-selector.js.diff"
       ]
     },
     {
       "file": "fvtt/folder-path-builder.js",
       "replacements": [],
       "diffFiles": [
-        "manual/generated/fvtt__folder-path-builder.js.1.diff"
+        "manual/generated/fvtt__folder-path-builder.js.diff"
+      ]
+    },
+    {
+      "file": "fvtt/base/app-task-runner.js",
+      "replacements": [],
+      "diffFiles": [
+        "manual/generated/fvtt__base__app-task-runner.js.diff"
+      ]
+    },
+    {
+      "file": "fvtt/encounterbuilder/encounterbuilder-ui-fvtt.js",
+      "replacements": [],
+      "diffFiles": [
+        "manual/generated/fvtt__encounterbuilder__encounterbuilder-ui-fvtt.js.diff"
+      ]
+    },
+    {
+      "file": "fvtt/lootgen/lootgen-data-pipelines.js",
+      "replacements": [],
+      "diffFiles": [
+        "manual/generated/fvtt__lootgen__lootgen-data-pipelines.js.diff"
+      ]
+    },
+    {
+      "file": "fvtt/menu/menu-collection-tools-4.js",
+      "replacements": [],
+      "diffFiles": [
+        "manual/generated/fvtt__menu__menu-collection-tools-4.js.diff"
+      ]
+    },
+    {
+      "file": "fvtt/integration/search-and-integrations.js",
+      "replacements": [],
+      "diffFiles": [
+        "manual/generated/fvtt__integration__search-and-integrations.js.diff"
+      ]
+    },
+    {
+      "file": "fvtt/core/vetools-core.js",
+      "replacements": [],
+      "diffFiles": [
+        "manual/generated/fvtt__core__vetools-core.js.diff"
+      ]
+    },
+    {
+      "file": "fvtt/encounterbuilder/encounter-generator-utils.js",
+      "replacements": [],
+      "diffFiles": [
+        "manual/generated/fvtt__encounterbuilder__encounter-generator-utils.js.diff"
+      ]
+    },
+    {
+      "file": "fvtt/importer/importer-race.js",
+      "replacements": [],
+      "diffFiles": [
+        "manual/generated/fvtt__importer__importer-race.js.diff"
+      ]
+    },
+    {
+      "file": "fvtt/encounterbuilder/encounterbuilder-party-fvtt.js",
+      "replacements": [],
+      "diffFiles": [
+        "manual/generated/fvtt__encounterbuilder__encounterbuilder-party-fvtt.js.diff"
       ]
     }
   ]

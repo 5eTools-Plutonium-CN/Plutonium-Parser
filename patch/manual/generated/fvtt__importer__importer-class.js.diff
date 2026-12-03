@@ -1,0 +1,360 @@
+--- a/fvtt/importer/importer-class.js
++++ b/fvtt/importer/importer-class.js
+@@ -1096,7 +1096,7 @@
+ 		};
+ 	}
+ 
+-	get modalTitle () { return `Select Hit Points Increase Mode`; }
++	get modalTitle () { return `选择生命值提升模式`; }
+ 
+ 	render (wrp) {
+ 		const {propMode, propCustomFormula} = this.constructor._getConfigProps({isSidekick: this._isSidekick});
+@@ -1190,7 +1190,7 @@
+ 		this._fnsOnChange = [];
+ 	}
+ 
+-	get modalTitle () { return `Select ${this._isSubclass ? "Class and Subclass" : "Class"} Levels`; }
++	get modalTitle () { return `选择${this._isSubclass ? "职业和子职" : "职业"}等级`; }
+ 
+ 	onchange (fn) {
+ 		this._fnsOnChange.push(fn);
+@@ -1252,8 +1252,8 @@
+ 		veT`<div class="ve-flex-col ve-min-h-0">
+ 			<div class="ve-flex-v-stretch ve-input-group ve-mb-1 ve-no-shrink">
+ 				<label class="ve-btn ve-btn-5et ve-col-1 ve-px-1 ve-flex-vh-center">${cbAll}</label>
+-				<button class="ve-btn ve-btn-5et ve-col-1-5">Level</button>
+-				<button class="ve-btn ve-btn-5et ve-col-9-5">Features</button>
++				<button class="ve-btn ve-btn-5et ve-col-1-5">等级</button>
++				<button class="ve-btn ve-btn-5et ve-col-9-5">特性</button>
+ 			</div>
+ 
+ 			${wrpList}
+@@ -1439,13 +1439,13 @@
+ 		};
+ 
+ 		const wrpBtnsSort = veT`<div class="ve-flex-v-stretch ve-input-group ve-no-shrink">
+-			<button class="ve-btn ve-btn-5et ve-btn-xxs ve-col-3-2 ve-pr-1 sort" data-sort="name">Name</button>
+-			<button class="ve-btn ve-btn-5et ve-btn-xxs ve-col-1-2 ve-px-1 sort" data-sort="time">Time</button>
+-			<button class="ve-btn ve-btn-5et ve-btn-xxs ve-col-1-2 ve-px-1 sort" data-sort="school">School</button>
+-			<button class="ve-btn ve-btn-5et ve-btn-xxs ve-col-0-5 ve-px-1 sort" data-sort="concentration" title="Concentration">C.</button>
+-			<button class="ve-btn ve-btn-5et ve-btn-xxs ve-col-0-5 ve-px-1 sort" data-sort="ritual" title="Ritual">R.</button>
+-			<button class="ve-btn ve-btn-5et ve-btn-xxs ve-col-2-6 ve-px-1 sort" data-sort="range">Range</button>
+-			<button class="ve-btn ve-btn-5et ve-btn-xxs ve-col-1-2 ve-px-1 sort" data-sort="source">Source</button>
++			<button class="ve-btn ve-btn-5et ve-btn-xxs ve-col-3-2 ve-pr-1 sort" data-sort="name">名字</button>
++			<button class="ve-btn ve-btn-5et ve-btn-xxs ve-col-1-2 ve-px-1 sort" data-sort="time">时间</button>
++			<button class="ve-btn ve-btn-5et ve-btn-xxs ve-col-1-2 ve-px-1 sort" data-sort="school">学派</button>
++			<button class="ve-btn ve-btn-5et ve-btn-xxs ve-col-0-5 ve-px-1 sort" data-sort="concentration" title="专注">专.</button>
++			<button class="ve-btn ve-btn-5et ve-btn-xxs ve-col-0-5 ve-px-1 sort" data-sort="ritual" title="仪式">仪.</button>
++			<button class="ve-btn ve-btn-5et ve-btn-xxs ve-col-2-6 ve-px-1 sort" data-sort="range">范围</button>
++			<button class="ve-btn ve-btn-5et ve-btn-xxs ve-col-1-2 ve-px-1 sort" data-sort="source">来源</button>
+ 			<button class="ve-btn ve-btn-5et ve-btn-xxs ve-col-1-6 ve-pl-1" disabled>&nbsp;</button>
+ 		</div>`;
+ 
+@@ -1623,16 +1623,16 @@
+ 					name="${this._spellLevel === 0 ? "btn-learn-cantrip" : "btn-learn-spell"}"
+ 					${isLearnDisabled ? `disabled` : ""}
+ 					${existingSpellMeta ? `data-plut-is-existing-spell="true"` : ""}
+-					${existingSpellMeta ? `title="(Previously Learned Spell)"` : ""}
+-				>Learn</button>
++					${existingSpellMeta ? `title="(先前学习的法术)"` : ""}
++				>学习</button>
+ 
+ 				${this._spellLevel !== 0 ? `<button
+ 					class="ve-btn ve-btn-default manc__list-row-button manc-sp__btn-prepare ${this._state[ixPrepared] || this._state[ixAlwaysPrepared] || existingSpellMeta?.isPrepared || existingSpellMeta?.isAlwaysPrepared ? "ve-active" : ""}"
+ 					name="btn-prepare"
+-					title="${isPrepareDisabledExistingSpell ? `(Previously Added Spell)` : `Prepare`}"
++					title="${isPrepareDisabledExistingSpell ? `(先前添加的法术)` : `准备`}"
+ 					${isPrepareDisabled ? `disabled` : ""}
+ 					${isPrepareDisabledExistingSpell ? `data-plut-is-existing-spell="true"` : ""}
+-				>Prep.</button>` : ""}
++				>准备</button>` : ""}
+ 			</div>
+ 		`;
+ 
+@@ -2150,6 +2150,7 @@
+ 
+ 						parentClassName: cls.name,
+ 						parentClassSource: cls.source,
++						parentClassIdentifier: UtilDocumentItem.getNameAsIdentifier(cls.ENG_name ?? cls.name),
+ 						parentSubclassName: sc?.name,
+ 						parentSubclassShortName: sc?.shortName,
+ 						parentSubclassSource: sc?.source,
+@@ -2590,7 +2591,7 @@
+ 			//   modified one.
+ 			dispSpell.vee.empty();
+ 			const spell = this._spellDatas[this._state.ixViewedSpell];
+-			if (!spell) return dispSpell.vee.appends(`<div class="ve-flex-vh-center ve-w-100 ve-h-100 ve-italic">Select a spell to view</div>`);
++			if (!spell) return dispSpell.vee.appends(`<div class="ve-flex-vh-center ve-w-100 ve-h-100 ve-italic">选择一个法术查看详情</div>`);
+ 
+ 			dispSpell.vee.appends(Renderer.hover.getHoverContent_stats(UrlUtil.PG_SPELLS, MiscUtil.copyFast(spell)));
+ 		};
+@@ -2643,9 +2644,9 @@
+ 
+ 		const getPtsPreparedLearned = () => {
+ 			return [
+-				this._state.maxLearnedCantrips ? `Cantrips learned: ${this._state.cntLearnedCantrips}/${this._state.maxLearnedCantrips}` : null,
+-				this._state.fixedLearnedProgression && this._getTotalSpellsKnown() > 0 ? `Spells learned: ${this._getCntSpellsKnown()}/${this._getTotalSpellsKnown()}` : null,
+-				this._state.maxPrepared ? `Prepared: ${this._state.cntPrepared}/${this._state.maxPrepared}` : null,
++				this._state.maxLearnedCantrips ? `已学习戏法: ${this._state.cntLearnedCantrips}/${this._state.maxLearnedCantrips}` : null,
++				this._state.fixedLearnedProgression && this._getTotalSpellsKnown() > 0 ? `已学习法术: ${this._getCntSpellsKnown()}/${this._getTotalSpellsKnown()}` : null,
++				this._state.maxPrepared ? `已准备: ${this._state.cntPrepared}/${this._state.maxPrepared}` : null,
+ 			]
+ 				.filter(Boolean);
+ 		};
+@@ -2880,7 +2881,7 @@
+ 		});
+ 	}
+ 
+-	get modalTitle () { return `Select Cantrips`; }
++	get modalTitle () { return `选择戏法`; }
+ 
+ 	pRender (wrpModalInner) {
+ 		const wrpLhs = veT`<div class="ve-flex-col ve-h-100 ve-w-50 ve-overflow-y-auto"></div>`;
+@@ -2889,7 +2890,7 @@
+ 		const dispSpell = veT`<div class="ve-flex-col"></div>`;
+ 
+ 		const pRender = this._render_pFilterBox(wrpLhs);
+-		dispSpell.vee.appends(`<i class="ve-muted ve-text-center">Select a spell to view it here.</i>`);
++		dispSpell.vee.appends(`<i class="ve-muted ve-text-center">选择一个法术在此查看详情。</i>`);
+ 
+ 		veT`<div class="ve-split ve-w-100 ve-h-100 ve-min-h-0">
+ 			${wrpLhs}
+@@ -2909,10 +2910,10 @@
+ 	}
+ 
+ 	_render_pFilterBox (wrp) {
+-		const btnFilter = veT`<button class="ve-btn ve-btn-5et veapp__btn-filter">Filter</button>`;
+-		const btnToggleFilterSummary = veT`<button class="ve-btn ve-btn-5et" title="Toggle Filter Summary Display"><span class="glyphicon glyphicon-resize-small"></span></button>`;
+-		const iptSearch = veT`<input type="search" class="ve-w-100 ve-form-control ve-h-initial" placeholder="Find spell...">`;
+-		const btnReset = veT`<button class="ve-btn ve-btn-5et veapp__btn-list-reset">Reset</button>`
++		const btnFilter = veT`<button class="ve-btn ve-btn-5et veapp__btn-filter">筛选</button>`;
++		const btnToggleFilterSummary = veT`<button class="ve-btn ve-btn-5et" title="是否显示筛选摘要"><span class="glyphicon glyphicon-resize-small"></span></button>`;
++		const iptSearch = veT`<input type="search" class="ve-w-100 ve-form-control ve-h-initial" placeholder="搜索法术...">`;
++		const btnReset = veT`<button class="ve-btn ve-btn-5et veapp__btn-list-reset">重置</button>`
+ 			.vee.onn("click", () => iptSearch.vee.val("").vee.trigger("keyup"));
+ 
+ 		const wrpMiniPills = veT`<div class="ve-fltr__mini-view ve-btn-group"></div>`;
+@@ -3156,7 +3157,7 @@
+ 		].forEach(prop => this._addHookBase(prop, hkBonuses));
+ 		hkBonuses();
+ 
+-		const btnAcceptAsi = veT`<button class="ve-btn ve-btn-primary ve-mr-2">Confirm</button>`
++		const btnAcceptAsi = veT`<button class="ve-btn ve-btn-primary ve-mr-2">确认</button>`
+ 			.vee.onn("click", async () => {
+ 				const total = [
+ 					this._state.strBonus,
+@@ -3171,7 +3172,7 @@
+ 				await this._pDoResolve(true);
+ 			});
+ 
+-		const btnSkipAsi = veT`<button class="ve-btn ve-btn-default ve-mr-3">Skip</button>`
++		const btnSkipAsi = veT`<button class="ve-btn ve-btn-default ve-mr-3">跳过</button>`
+ 			.vee.onn("click", () => this._pDoResolve(VeCt.SYM_UI_SKIP));
+ 
+ 		veT(wrpTabAsi)`
+@@ -3192,7 +3193,7 @@
+ 	}
+ 
+ 	_render_feat (wrpTabFeat) {
+-		const btnSelectFeat = veT`<button class="ve-btn ve-btn-5et ve-btn-default ve-w-100 ve-mr-2">Choose Feat</button>`
++		const btnSelectFeat = veT`<button class="ve-btn ve-btn-5et ve-btn-default ve-w-100 ve-mr-2">选择专长</button>`
+ 			.vee.onn("click", async () => {
+ 				const {DataPipelinesListFeat} = await Promise.resolve().then(function () { return DataPipelinesListFeat$1; });
+ 				const {ImportListFeat} = await Promise.resolve().then(function () { return ImportListFeat$1; });
+@@ -3204,9 +3205,9 @@
+ 						singleName: "Feat",
+ 						DataPipelinesList: DataPipelinesListFeat,
+ 
+-						wizardTitleWindow: "Select Source",
+-						wizardTitlePanel3: "Configure and Open List",
+-						wizardTitleButtonOpenImporter: "Open List",
++						wizardTitleWindow: "选择来源",
++						wizardTitlePanel3: "配置并打开列表",
++						wizardTitleButtonOpenImporter: "打开列表",
+ 					},
+ 					"classAbilityScoreIncrease",
+ 				);
+@@ -3232,13 +3233,13 @@
+ 		hkFeat();
+ 		this._addHookBase("feat", hkFeat);
+ 
+-		const btnAcceptFeat = veT`<button class="ve-btn ve-btn-5et ve-btn-primary">Confirm</button>`
++		const btnAcceptFeat = veT`<button class="ve-btn ve-btn-5et ve-btn-primary">确认</button>`
+ 			.vee.onn("click", async () => {
+-				if (!this._state.feat) return ui.notifications.error(`Please select a feat!`);
++				if (!this._state.feat) return ui.notifications.error(`请选择一个专长！`);
+ 				await this._pDoResolve(true);
+ 			});
+ 
+-		const btnSkipFeat = veT`<button class="ve-btn ve-btn-5et ve-btn-default">Skip</button>`
++		const btnSkipFeat = veT`<button class="ve-btn ve-btn-5et ve-btn-default">跳过</button>`
+ 			.vee.onn("click", () => this._pDoResolve(VeCt.SYM_UI_SKIP));
+ 
+ 		veT(wrpTabFeat)`
+@@ -3571,7 +3572,7 @@
+ 
+ 	_gameProp = "items";
+ 	_configGroup = "importClass";
+-	_defaultFolderPath = ["Classes"];
++	_defaultFolderPath = ["职业"];
+ 	static _DataConverter = DataConverterClass;
+ 
+ 	/**
+@@ -3911,7 +3912,7 @@
+ 		}
+ 
+ 		// If we're importing a new, level 1, class, then this *should* be a multiclass
+-		const identifierCls = UtilDocumentItem.getNameAsIdentifier(cls.name);
++		const identifierCls = UtilDocumentItem.getNameAsIdentifier(cls.ENG_name ?? cls.name);
+ 		const shouldBeMulticlass = existingClassItems.every(clsItem => clsItem.system.identifier !== identifierCls);
+ 
+ 		const out = await Charactermancer_Class_ProficiencyImportModeSelect.pGetUserInput();
+@@ -5043,10 +5044,10 @@
+ 
+ 		const ix = await InputUiUtil.pGetUserEnum({
+ 			values: existingItems,
+-			placeholder: "Select Existing Item...",
+-			title: `Select Existing Item to Import ${titlePart} Levels To`,
++			placeholder: "选择已有物品...",
++			title: `选择 ${titlePart} 级引入的已有物品`,
+ 			fnDisplay: fvIt => {
+-				if (fvIt == null) return `(Create New Item)`;
++				if (fvIt == null) return `(创建新物品)`;
+ 				return fvIt.name || nameUnnamed;
+ 			},
+ 			isAllowNull: true,
+@@ -5077,7 +5078,7 @@
+ 
+ 				return doClose(true, out);
+ 			});
+-		const btnCancel = veT`<button class="ve-btn ve-btn-default">Cancel</button>`
++		const btnCancel = veT`<button class="ve-btn ve-btn-default">取消</button>`
+ 			.vee.onn("click", () => doClose(false));
+ 
+ 		const selClass = ComponentUiUtil.getSelEnum(
+@@ -5167,10 +5168,10 @@
+ 		const {spellLevelLow, spellLevelHigh, deltaLevels} = casterProgressionMeta;
+ 
+ 		const doImport = await InputUiUtil.pGetUserBoolean({
+-			title: `Populate Spellbook`,
+-			htmlDescription: `<p>Do you want to populate the spellbook for this class (for class level${deltaLevels === 1 ? "" : "s"} ${deltaLevels === 1 ? dataBuilderOpts.targetLevel : `${curLevel + 1}-${dataBuilderOpts.targetLevel}`})?</p>`,
+-			textYes: "Yes",
+-			textNo: "No",
++			title: `填充法表`,
++			htmlDescription: `<p>你想要自动填充这个职业的法表吗(职业等级${deltaLevels === 1 ? dataBuilderOpts.targetLevel : `${curLevel + 1}-${dataBuilderOpts.targetLevel}`})？</p>`,
++			textYes: "是",
++			textNo: "否",
+ 		});
+ 
+ 		if (!doImport) return;
+@@ -5219,6 +5220,7 @@
+ 
+ 								parentClassName: cls.name,
+ 								parentClassSource: cls.source,
++								parentClassIdentifier: UtilDocumentItem.getNameAsIdentifier(cls.ENG_name ?? cls.name),
+ 								parentSubclassName: sc?.name,
+ 								parentSubclassShortName: sc?.shortName,
+ 								parentSubclassSource: sc?.source,
+@@ -5280,6 +5282,7 @@
+ 					availableProficiencyManager: importOpts.availableProficiencyManager,
+ 					proficiencyBonus: dataBuilderOpts.getTargetProficiencyBonus(),
+ 					abilityAbv: cls.spellcastingAbility,
++					parentClassIdentifier: UtilDocumentItem.getNameAsIdentifier(cls.ENG_name ?? cls.name),
+ 				},
+ 			);
+ 		}
+@@ -5313,6 +5316,7 @@
+ 					availableProficiencyManager: importOpts.availableProficiencyManager,
+ 					proficiencyBonus: dataBuilderOpts.getTargetProficiencyBonus(),
+ 					abilityAbv: sc.spellcastingAbility,
++					parentClassIdentifier: UtilDocumentItem.getNameAsIdentifier(cls.ENG_name ?? cls.name),
+ 				},
+ 			);
+ 		}
+@@ -5704,10 +5708,10 @@
+ 
+ 		const singleLevel = selectedLevelIndices[0] + 1;
+ 		const isSelectMissing = await InputUiUtil.pGetUserBoolean({
+-			title: "Import Lower Levels?",
+-			htmlDescription: `You have selected a single level to import (level ${singleLevel}). Would you like to import level${singleLevel === 2 ? "" : "s"} ${singleLevel === 2 ? "1" : `1-${singleLevel - 1}`} too?`,
+-			textYes: `Import Levels 1-${singleLevel}`,
+-			textNo: `Import Level ${singleLevel}`,
++			title: "导入更低的等级吗？",
++			htmlDescription: `你只选择导入一个等级(等级${singleLevel})。你要同时导入${singleLevel === 2 ? "1" : `1-${singleLevel - 1}`}级吗？`,
++			textYes: `导入1-${singleLevel}级`,
++			textNo: `只导入${singleLevel}级`,
+ 		});
+ 
+ 		if (isSelectMissing == null) {
+@@ -5754,8 +5758,8 @@
+ }
+ 
+ ImporterClass._AE_LABEL_BASE_AC = "Base/Unarmored AC";
+-ImporterClass._ITEM_NAME_UNARMED_STRIKE = "Unarmed Strike";
+-ImporterClass._RE_ITEM_IDENTIFIER_UNARMED_STRIKE = /^unarmed-strike(-|$)/;
++ImporterClass._ITEM_NAME_UNARMED_STRIKE = "徒手打击";
++ImporterClass._RE_ITEM_IDENTIFIER_UNARMED_STRIKE = /^(?:unarmed-strike|徒手打击)(-|$)/;
+ 
+ var ImporterClass$1 = /*#__PURE__*/Object.freeze({
+     __proto__: null,
+@@ -5766,7 +5770,7 @@
+ 	static get DEFAULT_OPTIONS () { return this._getDefaultOptions(); }
+ 
+ 	static get ID () { return "classes-subclasses"; }
+-	static get DISPLAY_NAME_TYPE_PLURAL () { return "Classes & Subclasses"; }
++	static get DISPLAY_NAME_TYPE_PLURAL () { return "职业&子职"; }
+ 	static get PROPS () { return ["class", "subclass"]; }
+ 
+ 	static _ = ImplementationRegistryImportList.get().register(this);
+@@ -6061,8 +6065,8 @@
+ 							: []
+ 					),
+ 				],
+-				titleInitial: "Importing...",
+-				titleComplete: "Import Complete",
++				titleInitial: "导入中...",
++				titleComplete: "导入完成",
+ 			})
+ 		).pRun();
+ 	}
+@@ -6384,7 +6388,7 @@
+ 
+ 	_gameProp = "items";
+ 	_configGroup = "importClassSubclassFeature";
+-	_defaultFolderPath = ["Class & Subclass Features"];
++	_defaultFolderPath = ["职业&子职特性"];
+ 	static _DataConverter = DataConverterClassSubclassFeature;
+ 
+ 	getFolderPathPartStrategies () {
+@@ -6415,8 +6419,8 @@
+ 	static get DEFAULT_OPTIONS () { return this._getDefaultOptions(); }
+ 
+ 	static get ID () { return "classes-subclasses-features"; }
+-	static get DISPLAY_NAME_TYPE_SINGLE () { return "Class or Subclass Feature"; }
+-	static get DISPLAY_NAME_TYPE_PLURAL () { return "Class & Subclass Features"; }
++	static get DISPLAY_NAME_TYPE_SINGLE () { return "职业&子职特性"; }
++	static get DISPLAY_NAME_TYPE_PLURAL () { return "职业&子职特性"; }
+ 	static get PROPS () { return ["classFeature", "subclassFeature"]; }
+ 
+ 	static _ = ImplementationRegistryImportList.get().register(this);
+@@ -6444,17 +6448,17 @@
+ 	_prepareContext_cols_other () {
+ 		return [
+ 			{
+-				name: "Class",
++				name: "职业",
+ 				width: 2,
+ 				field: "className",
+ 			},
+ 			{
+-				name: "Subclass",
++				name: "子职",
+ 				width: 2,
+ 				field: "subclassShortName",
+ 			},
+ 			{
+-				name: "Level",
++				name: "等级",
+ 				width: 1,
+ 				field: "level",
+ 				rowClassName: "ve-text-center",

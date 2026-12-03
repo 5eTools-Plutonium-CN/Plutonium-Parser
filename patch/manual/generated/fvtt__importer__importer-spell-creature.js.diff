@@ -1,0 +1,383 @@
+--- a/fvtt/importer/importer-spell-creature.js
++++ b/fvtt/importer/importer-spell-creature.js
+@@ -844,6 +844,12 @@
+ 			translatedDescription,
+ 		},
+ 	) {
++		const sourceItemIdentifier = opts.parentClassIdentifier
++			|| (opts.parentClassName ? UtilDocumentItem.getNameAsIdentifier(opts.parentClassName) : null);
++		const sourceItem = sourceItemIdentifier && /^[a-z0-9_-]+$/.test(sourceItemIdentifier)
++			? `class:${sourceItemIdentifier}`
++			: null;
++
+ 		return {
+ 			source: this._pGetDocumentData_getSystemBase_getSource({entry, opts}),
+ 			description: {value: this._pGetDocumentData_getDescriptionValue({opts, translatedDescription})},
+@@ -890,9 +896,8 @@
+ 			},
+ 			method: state.method,
+ 			prepared: state.prepared,
+-			sourceItem: opts.parentClassName ? `class:${UtilDocumentItem.getNameAsIdentifier(opts.parentClassName)}` : null,
+-
+ 			...(state.foundrySystem || {}),
++			sourceItem,
+ 		};
+ 	}
+ 
+@@ -1820,7 +1825,7 @@
+ class ImporterSpell extends ImporterBase {
+ 	_gameProp = "items";
+ 	_configGroup = "importSpell";
+-	_defaultFolderPath = ["Spells"];
++	_defaultFolderPath = ["法术"];
+ 	_pFnGetFluff = Renderer.spell.pGetFluff.bind(Renderer.spell);
+ 	_ClsCustomizer = ImportCustomizerSpell;
+ 	static _DataConverter = DataConverterSpell;
+@@ -2748,7 +2753,7 @@
+ 
+ 			const breathActions = action.entries[1].items.map(li => {
+ 				const cleanName = li.name.replace(/\.\s*$/, "");
+-				const itemName = `Breath Weapons: ${cleanName}`;
++				const itemName = `吐息武器：${cleanName}`;
+ 
+ 				return {
+ 					...action,
+@@ -3008,7 +3013,7 @@
+ 
+ 	_gameProp = "items";
+ 	_configGroup = "importCreatureFeature";
+-	_defaultFolderPath = ["Creature Features"];
++	_defaultFolderPath = ["生物特性"];
+ 	static _DataConverter = DataConverterCreatureFeature;
+ 
+ 	async pInit () {
+@@ -3092,7 +3097,7 @@
+ 
+ 	_gameProp = "actors";
+ 	_configGroup = "importCreature";
+-	_defaultFolderPath = ["Creatures"];
++	_defaultFolderPath = ["生物"];
+ 	_pFnGetFluff = Renderer.monster.pGetFluff.bind(Renderer.monster);
+ 	_ClsCustomizer = ImportCustomizerCreature;
+ 	static _DataConverter = DataConverterCreature;
+@@ -3280,7 +3285,7 @@
+ 				// TODO(FUTURE) could e.g. check which ranges are registered in `Object.keys(CONFIG.DND5E.senses)`
+ 				//   and parse for these; this would let us pick up e.g. `soulsight` from KaW if the user has a
+ 				//   MCDM module active
+-				const mSense = /(?<sense>blindsight|darkvision|tremorsense|truesight)\s*(?<distance>\d+)/i.exec(sens);
++				const mSense = /(?<sense>blindsight|darkvision|tremorsense|truesight|黑暗视觉|盲视|震颤感知|真实视觉)\s*(?<distance>\d+)/i.exec(sens);
+ 				if (!mSense) return true;
+ 
+ 				// This is *technically* incorrect, since we're using a "token" config option for main-sheet data, but we
+@@ -3288,10 +3293,10 @@
+ 				// Marrying the two together is (hopefully) less confusing for the user, besides.
+ 				const num = Config.getMetricNumberDistance({configGroup: "importCreature", configKey: "isTokenMetric", originalValue: Number(mSense.groups.distance), originalUnit: "feet"});
+ 				switch (mSense.groups.sense.toLowerCase()) {
+-					case "darkvision": out.senses.ranges.darkvision = num; break;
+-					case "blindsight": out.senses.ranges.blindsight = num; break;
+-					case "tremorsense": out.senses.ranges.tremorsense = num; break;
+-					case "truesight": out.senses.ranges.truesight = num; break;
++					case "darkvision": case "黑暗视觉": out.senses.ranges.darkvision = num; break;
++					case "blindsight": case "盲视": out.senses.ranges.blindsight = num; break;
++					case "tremorsense": case "震颤感知": out.senses.ranges.tremorsense = num; break;
++					case "truesight": case "真实视觉": out.senses.ranges.truesight = num; break;
+ 				}
+ 				return false;
+ 			})
+@@ -3656,6 +3661,19 @@
+ 			value: (mon.treasure || [])
+ 				.filter(val => CONFIG.DND5E.treasure?.[val]),
+ 		};
++		// CONFIG.DND5E.treasure likes {implements:{label:"器具"},...}
++		// compare with label
++		if (mon.treasure?.length && out.treasure.value.length === 0) {
++			mon.treasure.forEach(monLabel => {
++				// 遍历 CONFIG.DND5E.treasure 的所有键值对
++				Object.entries(CONFIG.DND5E.treasure).forEach(([key, treasureItem]) => {
++				// 匹配 label，将 key 加入数组
++				if (treasureItem.label === monLabel) {
++					out.treasure.value.push(key);
++				}
++				});
++			});
++		}
+ 
+ 		sys.details = out;
+ 	}
+@@ -3723,12 +3741,13 @@
+ 						return false;
+ 					}
+ 
+-					if (lClean === "all") {
++					if (lClean === "all" || lClean === "全部") {
+ 						Object.values(VALID_LANGUAGES).forEach(vl => allLangs.add(vl));
+ 						return false;
+ 					}
+ 
+-					const mTelepathyFt = /^telepathy (?<range>[\d,]+) (?<unit>feet|ft\.|miles?|mi\.)$/i.exec(langString);
++					const mTelepathyFt = /^telepathy (?<range>[\d,]+) (?<unit>feet|ft\.|miles?|mi\.)$/i.exec(langString)
++						|| /^心灵感应 ?(?<range>[\d,]+) ?(?<unit>英?尺|英?里|ft\.|mi\.)/i.exec(langString);
+ 					if (mTelepathyFt) {
+ 						const {range, unit} = mTelepathyFt.groups;
+ 						const rangeNum = Number(range.replace(/,/g, ""));
+@@ -3821,11 +3840,11 @@
+ 	}
+ 
+ 	_pImportEntry_fillData_Resources_getLegRes ({mon}) {
+-		const legResTrait = mon.trait?.find(it => /legendary resistance/gi.test(it.name || ""));
++		const legResTrait = mon.trait?.find(it => /(?:legendary resistance|传奇抗性)/gi.test(it.name || ""));
+ 
+ 		if (!legResTrait) return {value: 0, max: 0};
+ 
+-		const mCnt = /\((?<cnt>\d+)\/Day(?:, or (?<cntLair>\d+)\/Day in Lair)?\)/i.exec(legResTrait.name);
++		const mCnt = /[(（](?<cnt>\d+)\/(?:Day|日|天)(?:(?:, or |[,，]或巢穴内)(?<cntLair>\d+)\/(?:Day in Lair|日|天))?[)）]/i.exec(legResTrait.name);
+ 		if (!mCnt) return {value: 0, max: 0};
+ 
+ 		const {cnt, cntLair} = mCnt.groups;
+@@ -3965,7 +3984,8 @@
+ 			mon,
+ 			dataBuilderOpts,
+ 			addedItems: importSummariesLegendaryItems.map(importSummary => importSummary.getPrimaryDocument()),
+-			itemName: "Legendary Actions",
++			itemName: "传奇动作",
++			itemEngName: "Legendary Actions",
+ 			prop: "legendaryHeader",
+ 			entry: Renderer.monster.getLegendaryActionIntroEntry(mon, {isUseDisplayName: !!mon._fvttRenameMeta}),
+ 			importerCreatureFeature,
+@@ -3980,7 +4000,8 @@
+ 			mon,
+ 			dataBuilderOpts,
+ 			addedItems: importSummariesMythicItems.map(importSummary => importSummary.getPrimaryDocument()),
+-			itemName: "Mythic Actions",
++			itemName: "神话动作",
++			itemEngName: "Mythic Actions",
+ 			prop: "mythicHeader",
+ 			entry: {entries: mon.mythicHeader},
+ 			importerCreatureFeature,
+@@ -4038,6 +4059,7 @@
+ 			dataBuilderOpts,
+ 			addedItems,
+ 			itemName,
++			itemEngName,
+ 			entry,
+ 			prop,
+ 			importerCreatureFeature,
+@@ -4058,6 +4080,7 @@
+ 			prop,
+ 			{
+ 				name: itemName,
++				ENG_name: itemEngName,
+ 				entries: [
+ 					entry,
+ 				],
+@@ -4150,7 +4173,7 @@
+ 				mon,
+ 				"lairActions",
+ 				{
+-					name: (Renderer.stripTags(ent.name) || "Lair Actions")
++					name: (Renderer.stripTags(ent.name) || "巢穴动作")
+ 						.replace(/\s*[.?!]$/, ""),
+ 					entries,
+ 				},
+@@ -4164,7 +4187,7 @@
+ 			mon,
+ 			"lairActions",
+ 			{
+-				name: "Lair Actions",
++				name: "巢穴动作",
+ 				entries: [
+ 					ent,
+ 				],
+@@ -4189,7 +4212,7 @@
+ 			mon,
+ 			"lairActions",
+ 			{
+-				name: "Lair Actions",
++				name: "巢穴动作",
+ 				entries: ent,
+ 			},
+ 		);
+@@ -4202,7 +4225,8 @@
+ 			mon,
+ 			"regionalEffects",
+ 			{
+-				name: "Regional Effects",
++				name: "区域效应",
++				ENG_name: "Regional Effects",
+ 				entries: MiscUtil.copyFast(
+ 					CreatureRenamer.getRenamedEntries(
+ 						dataBuilderOpts.legendaryMeta.regionalEffects, mon._fvttRenameMeta,
+@@ -4432,6 +4456,7 @@
+ 			// region Remove properties which we have no interest in
+ 			// General entry properties
+ 			delete cpySpellcasting.name;
++			delete cpySpellcasting.ENG_name;
+ 			delete cpySpellcasting.type;
+ 			delete cpySpellcasting.page;
+ 			delete cpySpellcasting.id;
+@@ -5167,8 +5192,8 @@
+ 	static get DEFAULT_OPTIONS () { return this._getDefaultOptions(); }
+ 
+ 	static get ID () { return "creatures"; }
+-	static get DISPLAY_NAME_TYPE_SINGLE () { return "Creature"; }
+-	static get DISPLAY_NAME_TYPE_PLURAL () { return "Creatures"; }
++	static get DISPLAY_NAME_TYPE_SINGLE () { return "生物"; }
++	static get DISPLAY_NAME_TYPE_PLURAL () { return "生物"; }
+ 	static get PROPS () { return ["monster"]; }
+ 
+ 	static _ = ImplementationRegistryImportList.get().register(this);
+@@ -5222,7 +5247,7 @@
+ 	_prepareContext_cols_other () {
+ 		return [
+ 			{
+-				name: "Type",
++				name: "类型",
+ 				width: 5,
+ 				field: "type",
+ 			},
+@@ -5252,7 +5277,7 @@
+ 			buttonsAdditional: [
+ 				{
+ 					name: "btn-run-mods",
+-					text: "Customize and Import...",
++					text: "修改并导入...",
+ 				},
+ 			],
+ 		};
+@@ -5367,7 +5392,7 @@
+ 	static get DEFAULT_OPTIONS () { return this._getDefaultOptions(); }
+ 
+ 	static get ID () { return "creature-features"; }
+-	static get DISPLAY_NAME_TYPE_PLURAL () { return "Creature Features"; }
++	static get DISPLAY_NAME_TYPE_PLURAL () { return "生物特性"; }
+ 	static get PROPS () {
+ 		return [
+ 			...Renderer.monster.CHILD_PROPS_EXTENDED.map(prop => UtilEntityCreatureFeature.getNamespacedProp(prop)),
+@@ -5395,13 +5420,13 @@
+ 	_prepareContext_cols_other () {
+ 		return [
+ 			{
+-				name: "Type",
++				name: "类型",
+ 				width: 2,
+ 				field: "type",
+ 				rowClassName: "ve-text-center",
+ 			},
+ 			{
+-				name: "Creature",
++				name: "生物",
+ 				width: 3,
+ 				field: "monsterName",
+ 			},
+@@ -5439,7 +5464,7 @@
+ 	static get DEFAULT_OPTIONS () { return this._getDefaultOptions(); }
+ 
+ 	static get ID () { return "spells"; }
+-	static get DISPLAY_NAME_TYPE_PLURAL () { return "Spells"; }
++	static get DISPLAY_NAME_TYPE_PLURAL () { return "法术"; }
+ 	static get PROPS () { return ["spell"]; }
+ 
+ 	static _ = ImplementationRegistryImportList.get().register(this);
+@@ -5528,19 +5553,19 @@
+ 	_prepareContext_cols_other () {
+ 		return [
+ 			{
+-				name: "Level",
++				name: "环阶",
+ 				width: 1,
+ 				field: "level",
+ 				rowClassName: "ve-text-center",
+ 			},
+ 			{
+-				name: "Time",
++				name: "时间",
+ 				width: 2,
+ 				field: "time",
+ 				rowClassName: "ve-text-center",
+ 			},
+ 			{
+-				name: "School",
++				name: "学派",
+ 				width: 1,
+ 				field: "school",
+ 				titleProp: "schoolLong",
+@@ -5553,10 +5578,10 @@
+ 				width: "0-3",
+ 				field: "concentration",
+ 				rowClassName: "ve-text-center",
+-				title: "Concentration",
++				title: "专注",
+ 			},
+ 			{
+-				name: "Range",
++				name: "范围",
+ 				width: "2-5",
+ 				field: "range",
+ 				rowClassName: "ve-text-right",
+@@ -5588,7 +5613,7 @@
+ 			buttonsAdditional: [
+ 				{
+ 					name: "btn-run-mods",
+-					text: "Customize and Import...",
++					text: "修改并导入...",
+ 				},
+ 			],
+ 		};
+@@ -5703,7 +5728,7 @@
+ 
+ 	_gameProp = "items";
+ 	_configGroup = "importItem";
+-	_defaultFolderPath = ["Items"];
++	_defaultFolderPath = ["物品"];
+ 	_pFnGetFluff = Renderer.item.pGetFluff.bind(Renderer.item);
+ 	_ClsCustomizer = ImportCustomizerItem;
+ 	static _DataConverter = DataConverterItem;
+@@ -6142,7 +6167,7 @@
+ 	static get DEFAULT_OPTIONS () { return this._getDefaultOptions(); }
+ 
+ 	static get ID () { return "items"; }
+-	static get DISPLAY_NAME_TYPE_PLURAL () { return "Items"; }
++	static get DISPLAY_NAME_TYPE_PLURAL () { return "物品"; }
+ 	static get PROPS () { return ["item"]; }
+ 
+ 	static _ = ImplementationRegistryImportList.get().register(this);
+@@ -6172,18 +6197,18 @@
+ 	_prepareContext_cols_other () {
+ 		return [
+ 			{
+-				name: "Type",
++				name: "类型",
+ 				width: "3-2",
+ 				field: "type",
+ 			},
+ 			{
+-				name: "Cost",
++				name: "价格",
+ 				width: "1-4",
+ 				field: "cost",
+ 				rowClassName: "ve-text-center",
+ 			},
+ 			{
+-				name: "Weight",
++				name: "重量",
+ 				width: "1-4",
+ 				field: "weight",
+ 				rowClassName: "ve-text-center",
+@@ -6195,7 +6220,7 @@
+ 				rowClassName: "ve-text-center",
+ 			},
+ 			{
+-				name: "Rarity",
++				name: "稀有度",
+ 				width: "1-5",
+ 				field: "rarity",
+ 				titleProp: "rarityLong",
+@@ -6231,7 +6256,7 @@
+ 			buttonsAdditional: [
+ 				{
+ 					name: "btn-run-mods",
+-					text: "Customize and Import...",
++					text: "修改并导入...",
+ 				},
+ 			],
+ 		};

@@ -1,0 +1,240 @@
+--- a/fvtt/importer/importer-adventure-book.js
++++ b/fvtt/importer/importer-adventure-book.js
+@@ -608,8 +608,8 @@
+ 
+ 			const taskRunner = new AppTaskRunner({
+ 				tasks: taskList,
+-				titleInitial: "Importing...",
+-				titleComplete: "Import Complete",
++				titleInitial: "正在导入...",
++				titleComplete: "导入完成",
+ 			});
+ 
+ 			const runResult = await taskRunner.pRun();
+@@ -800,12 +800,12 @@
+ 	getFolderPathPartStrategies () {
+ 		return {
+ 			name: new FolderPathBuilderPartStrategy({
+-				label: "Name",
++				label: "名称",
+ 				getName: it => it.name,
+ 			}),
+ 			...super.getFolderPathPartStrategies(),
+ 			published: new FolderPathBuilderPartStrategy({
+-				label: "Publication Date (Full)",
++				label: "出版日期（完整）",
+ 				getName: it => {
+ 					if (!it.published) return "\u2014";
+ 					const date = new Date(it.published);
+@@ -813,14 +813,14 @@
+ 				},
+ 			}),
+ 			publishedFull: new FolderPathBuilderPartStrategy({
+-				label: "Publication Date (Short)",
++				label: "出版日期（简短）",
+ 				getName: it => {
+ 					if (!it.published) return "\u2014";
+ 					return it.published;
+ 				},
+ 			}),
+ 			publishedYear: new FolderPathBuilderPartStrategy({
+-				label: "Publication Year",
++				label: "出版年份",
+ 				getName: it => {
+ 					if (!it.published) return "\u2014";
+ 					return new Date(it.published).getFullYear();
+@@ -1513,8 +1513,8 @@
+ 	static get DEFAULT_OPTIONS () { return this._getDefaultOptions(); }
+ 
+ 	static get ID () { return "adventures"; }
+-	static get DISPLAY_NAME_TYPE_SINGLE () { return "Adventure"; }
+-	static get DISPLAY_NAME_TYPE_PLURAL () { return "Adventures"; }
++	static get DISPLAY_NAME_TYPE_SINGLE () { return "冒险"; }
++	static get DISPLAY_NAME_TYPE_PLURAL () { return "冒险"; }
+ 
+ 	static _ = ImplementationRegistryImportList.get().register(this);
+ 
+@@ -1577,7 +1577,7 @@
+ }
+ 
+ class ImporterBook extends ImporterAdventureBook {
+-	_defaultFolderPath = ["Books", {selectedProp: "name"}];
++	_defaultFolderPath = ["书籍", {selectedProp: "name"}];
+ 
+ 	_pGetJournalDataMeta ({tuple, runInfo}) {
+ 		return DataConverterBook.pGetBookJournalMeta(
+@@ -1600,8 +1600,8 @@
+ 	static get DEFAULT_OPTIONS () { return this._getDefaultOptions(); }
+ 
+ 	static get ID () { return "books"; }
+-	static get DISPLAY_NAME_TYPE_SINGLE () { return "Book"; }
+-	static get DISPLAY_NAME_TYPE_PLURAL () { return "Books"; }
++	static get DISPLAY_NAME_TYPE_SINGLE () { return "书籍"; }
++	static get DISPLAY_NAME_TYPE_PLURAL () { return "书籍"; }
+ 
+ 	static _ = ImplementationRegistryImportList.get().register(this);
+ 
+@@ -1629,7 +1629,7 @@
+ 
+ 	_gameProp = "items";
+ 	_configGroup = "importReward";
+-	_defaultFolderPath = ["Supernatural Gifts and Rewards"];
++	_defaultFolderPath = ["超自然赠礼"];
+ 	static _DataConverter = DataConverterReward;
+ }
+ 
+@@ -1642,8 +1642,8 @@
+ 	static get DEFAULT_OPTIONS () { return this._getDefaultOptions(); }
+ 
+ 	static get ID () { return "rewards"; }
+-	static get DISPLAY_NAME_TYPE_SINGLE () { return "Supernatural Gift or Reward"; }
+-	static get DISPLAY_NAME_TYPE_PLURAL () { return "Supernatural Gifts & Rewards"; }
++	static get DISPLAY_NAME_TYPE_SINGLE () { return "超自然赠礼"; }
++	static get DISPLAY_NAME_TYPE_PLURAL () { return "超自然赠礼"; }
+ 	static get PROPS () { return ["reward"]; }
+ 
+ 	static _ = ImplementationRegistryImportList.get().register(this);
+@@ -1701,7 +1701,7 @@
+ 
+ 	_gameProp = "items";
+ 	_configGroup = "importCharCreationOption";
+-	_defaultFolderPath = ["Character Creation Options"];
++	_defaultFolderPath = ["角色创建选项"];
+ 	static _DataConverter = DataConverterCharCreationOption;
+ }
+ 
+@@ -1714,8 +1714,8 @@
+ 	static get DEFAULT_OPTIONS () { return this._getDefaultOptions(); }
+ 
+ 	static get ID () { return "character-creation-options"; }
+-	static get DISPLAY_NAME_TYPE_SINGLE () { return "Character Creation Option"; }
+-	static get DISPLAY_NAME_TYPE_PLURAL () { return "Character Creation Options"; }
++	static get DISPLAY_NAME_TYPE_SINGLE () { return "角色创建选项"; }
++	static get DISPLAY_NAME_TYPE_PLURAL () { return "角色创建选项"; }
+ 	static get PROPS () { return ["charoption"]; }
+ 
+ 	static _ = ImplementationRegistryImportList.get().register(this);
+@@ -1846,7 +1846,7 @@
+ 
+ 	_gameProp = "journal";
+ 	_configGroup = "importDeity";
+-	_defaultFolderPath = ["Deities"];
++	_defaultFolderPath = ["神祇"];
+ 	static _DataConverter = DataConverterDeity;
+ }
+ 
+@@ -1859,7 +1859,7 @@
+ 	static get DEFAULT_OPTIONS () { return this._getDefaultOptions(); }
+ 
+ 	static get ID () { return "deities"; }
+-	static get DISPLAY_NAME_TYPE_PLURAL () { return "Deities"; }
++	static get DISPLAY_NAME_TYPE_PLURAL () { return "神祇"; }
+ 	static get PROPS () { return ["deity"]; }
+ 
+ 	static _ = ImplementationRegistryImportList.get().register(this);
+@@ -2003,7 +2003,7 @@
+ 
+ 	_gameProp = "journal";
+ 	_configGroup = "importRecipe";
+-	_defaultFolderPath = ["Recipes"];
++	_defaultFolderPath = ["食谱"];
+ 	_pFnGetFluff = Renderer.recipe.pGetFluff.bind(Renderer.recipe);
+ 	static _DataConverter = DataConverterRecipe;
+ }
+@@ -2017,7 +2017,7 @@
+ 	static get DEFAULT_OPTIONS () { return this._getDefaultOptions(); }
+ 
+ 	static get ID () { return "recipes"; }
+-	static get DISPLAY_NAME_TYPE_PLURAL () { return "Recipes"; }
++	static get DISPLAY_NAME_TYPE_PLURAL () { return "食谱"; }
+ 	static get PROPS () { return ["recipe"]; }
+ 
+ 	static _ = ImplementationRegistryImportList.get().register(this);
+@@ -2046,7 +2046,7 @@
+ 	_prepareContext_cols_other () {
+ 		return [
+ 			{
+-				name: "Type",
++				name: "类型",
+ 				width: 4,
+ 				field: "type",
+ 			},
+@@ -2901,15 +2901,15 @@
+ 		return {
+ 			...super.getFolderPathPartStrategies(),
+ 			corpusName: new FolderPathBuilderPartStrategy({
+-				label: "Adventure/Book Name",
++				label: "冒险/书籍名称",
+ 				getName: it => it.corpusName || "(Unnamed Adventure/Book)",
+ 			}),
+ 			chapterName: new FolderPathBuilderPartStrategy({
+-				label: "Chapter Name",
++				label: "章节名称",
+ 				getName: it => it._chapterName || "(Unnamed Chapter)",
+ 			}),
+ 			type: new FolderPathBuilderPartStrategy({
+-				label: "Type",
++				label: "类型",
+ 				getName: it => Parser.imageTypeToFull(it.imageType),
+ 			}),
+ 		};
+@@ -3188,7 +3188,7 @@
+ 	static get DEFAULT_OPTIONS () { return this._getDefaultOptions(); }
+ 
+ 	static get ID () { return "maps"; }
+-	static get DISPLAY_NAME_TYPE_PLURAL () { return "Maps"; }
++	static get DISPLAY_NAME_TYPE_PLURAL () { return "地图"; }
+ 	static get PROPS () { return ["map"]; }
+ 
+ 	static _ = ImplementationRegistryImportList.get().register(this);
+@@ -3372,7 +3372,7 @@
+ 		const documentType = "facility";
+ 
+ 		const description = await DescriptionRenderer.pGetWithDescriptionPlugins(() => {
+-			const ptLevel = ent.level == null ? "" : `<div class="ve-mb-1"><i>Level ${ent.level} Bastion Facility</i></div>`;
++			const ptLevel = ent.level == null ? "" : `<div class="ve-mb-1"><i>${ent.level}级 据点设施</i></div>`;
+ 
+ 			const entriesMeta = Renderer.facility.getFacilityRenderableEntriesMeta(ent);
+ 			const ptEntries = entriesMeta.entriesDescription.map(entry => `<div class="ve-my-1p">${Renderer.get().render(entry, 2)}</div>`).join("");
+@@ -3470,14 +3470,14 @@
+ class ImporterFacility extends ImporterBase {
+ 	_gameProp = "items";
+ 	_configGroup = "importFacility";
+-	_defaultFolderPath = ["Facilities"];
++	_defaultFolderPath = ["据点"];
+ 	static _DataConverter = DataConverterFacility;
+ 
+ 	getFolderPathPartStrategies () {
+ 		return {
+ 			...super.getFolderPathPartStrategies(),
+ 			type: new FolderPathBuilderPartStrategy({
+-				label: "Type",
++				label: "类型",
+ 				getName: it => it._lFacilityType,
+ 			}),
+ 		};
+@@ -3493,7 +3493,7 @@
+ 	static get DEFAULT_OPTIONS () { return this._getDefaultOptions(); }
+ 
+ 	static get ID () { return "facilities"; }
+-	static get DISPLAY_NAME_TYPE_PLURAL () { return "Facilities"; }
++	static get DISPLAY_NAME_TYPE_PLURAL () { return "据点"; }
+ 	static get PROPS () { return ["facility"]; }
+ 
+ 	static _ = ImplementationRegistryImportList.get().register(this);
+@@ -3524,13 +3524,13 @@
+ 	_prepareContext_cols_other () {
+ 		return [
+ 			{
+-				name: "Level",
++				name: "等级",
+ 				width: 1,
+ 				field: "level",
+ 				rowClassName: "ve-text-center",
+ 			},
+ 			{
+-				name: "Prerequisite",
++				name: "先决条件",
+ 				width: "4-5",
+ 				field: "prerequisite",
+ 			},

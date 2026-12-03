@@ -134,6 +134,9 @@ function applyFilePatch(filePatch) {
     ...(filePatch.diffFile ? [filePatch.diffFile] : []),
     ...(filePatch.diffFiles || []),
   ];
+  if (diffFiles.length > 1) {
+    throw new Error(`${filePatch.file}: 检测到多份叠加 diff。请先运行 node ./scripts/generate-manual-patches.js 合并为单份规范补丁。`);
+  }
 
   for (const diffFile of diffFiles) {
     const diffPath = resolveDiffPath(diffFile);

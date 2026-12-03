@@ -1,0 +1,83 @@
+--- a/fvtt/encounterbuilder/encounter-generator-utils.js
++++ b/fvtt/encounterbuilder/encounter-generator-utils.js
+@@ -51,20 +51,20 @@
+ ];
+ 
+ const NAMER_MODE_TO_DISPLAY = {
+-	[NAMER_MODE_CUSTOM]: "Custom",
+-	[NAMER_MODE_CREATURES]: "Creatures",
+-	[NAMER_MODE_PARTY]: "Party/Difficulty",
++	[NAMER_MODE_CUSTOM]: "自定义",
++	[NAMER_MODE_CREATURES]: "生物",
++	[NAMER_MODE_PARTY]: "小队/难度",
+ };
+ 
+ class EncounterGeneratorEncounterNamer {
+ 	static _getEncounterName_custom ({customName}) {
+-		return customName || "Encounter";
++		return customName || "遭遇";
+ 	}
+ 
+ 	/* ----- */
+ 
+ 	static _getEncounterName_creatures ({creatureGroups}) {
+-		if (!creatureGroups?.length) return "Encounter";
++		if (!creatureGroups?.length) return "遭遇";
+ 
+ 		const sortedIndexedCreatureGroups = EncounterGeneratorUtils.getSortedIndexedCreatureGroups(
+ 			creatureGroups
+@@ -76,9 +76,9 @@
+ 
+ 		const [primaryCreatureGroupInfo] = sortedIndexedCreatureGroups;
+ 		const primarySortPriorityInfo = primaryCreatureGroupInfo.creatureGroup.getSortPriorityInfo();
+-		const ptRest = sortedIndexedCreatureGroups.length === 1 ? "" : ` and ${sortedIndexedCreatureGroups.slice(1).map(it => it.creatureGroup.getCount()).sum()} others`;
++		const ptRest = sortedIndexedCreatureGroups.length === 1 ? 0 : sortedIndexedCreatureGroups.slice(1).map(it => it.creatureGroup.getCount()).sum();
+ 
+-		return `Encounter with ${primarySortPriorityInfo.count && (primarySortPriorityInfo.isNamedCreature || primarySortPriorityInfo.isNpc) ? "" : `${primarySortPriorityInfo.count}× `}${primarySortPriorityInfo.name}${ptRest}`;
++		return `与${primarySortPriorityInfo.count && (primarySortPriorityInfo.isNamedCreature || primarySortPriorityInfo.isNpc) ? "" : `${primarySortPriorityInfo.count}× `}${primarySortPriorityInfo.name}${ptRest ? `及另外${ptRest}个生物` : ""}遭遇`;
+ 	}
+ 
+ 	/* ----- */
+@@ -88,25 +88,31 @@
+ 
+ 		const encounterSpendInfo = partyMeta.getEncounterSpendInfo(creatureGroups);
+ 		const tier = partyMeta.getEncounterTier(encounterSpendInfo);
++		Parser.ENCONTER_DIFFICULTY_TO_CN
++		const tierName = {
++			trivial: "微不足道",
++			easy: "简单",
++			low: "较低",
++			medium: "中等",
++			moderate: "中等",
++			hard: "困难",
++			high: "较高",
++			deadly: "致命",
++			extreme: "极高",
++		}[tier.toLowerCase()] || tier.toTitleCase();
+ 
+-		return `${tier.toTitleCase()} Difficulty Encounter for ${this._getEncounterName_party_getPartyText({partyMeta})}`;
++		return `${tierName}难度遭遇（${this._getEncounterName_party_getPartyText({partyMeta})}）`;
+ 	}
+ 
+ 	static _getEncounterName_party_getPartyText ({partyMeta}) {
+ 		const playerMetas = (partyMeta.levelMetas || [])
+ 			.filter(({count}) => !!count)
+ 			.sort((a, b) => SortUtil.ascSort(a.level, b.level));
+-		if (!playerMetas.length) return "No PCs";
++		if (!playerMetas.length) return "无玩家角色";
+ 
+-		const ptLevels = playerMetas
+-			.map(({count, level}) => `${Parser.numberToText(count).uppercaseFirst()} Level ${level}`)
+-			.joinConjunct(", ", " and ");
+-
+-		const cntPlayers = playerMetas
+-			.map(({count}) => count)
+-			.sum();
+-
+-		return `${ptLevels} PC${cntPlayers === 1 ? "" : "s"}`;
++		return playerMetas
++			.map(({count, level}) => `${level}级角色${count}名`)
++			.join("、");
+ 	}
+ 
+ 	/* ----- */

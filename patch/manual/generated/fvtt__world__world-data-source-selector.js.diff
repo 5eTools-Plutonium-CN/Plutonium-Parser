@@ -1,0 +1,19 @@
+--- a/fvtt/world/world-data-source-selector.js
++++ b/fvtt/world/world-data-source-selector.js
+@@ -1,6 +1,6 @@
+ class WorldDataSourceSelector extends HandlebarsApplicationMixin$8(ApplicationV2$8) {
+ 	// region External
+-	static APP_TITLE = "World Data Source Selector";
++	static APP_TITLE = "世界数据源选择器";
+ 
+ 	static async pHandleButtonClick () {
+ 		return this._pOpen();
+@@ -376,7 +376,7 @@
+ 	}
+ 
+ 	_pRender_bot ({render, stgBot}) {
+-		const btnSave = veT`<button class="ve-btn ve-btn-5et ve-btn-default ve-w-100">Save</button>`
++		const btnSave = veT`<button class="ve-btn ve-btn-5et ve-btn-default ve-w-100">保存</button>`
+ 			.vee.onn("click", () => this.pSave());
+ 
+ 		veT(stgBot.vee.empty())`<div class="ve-flex-v-center">
